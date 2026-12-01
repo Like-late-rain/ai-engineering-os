@@ -1,0 +1,97 @@
+{
+  "task": "M0-03",
+  "environment": {
+    "node": "22.16.0",
+    "pnpm": "10.26.2",
+    "sqlite": "3.49.1"
+  },
+  "checks": {
+    "lint": {
+      "command": "pnpm lint",
+      "chunk_id": "ab26ba",
+      "wall_time_seconds": 0.000010333,
+      "exit_code": 0,
+      "original_token_count": 17,
+      "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    "typecheck": {
+      "command": "pnpm typecheck",
+      "chunk_id": "a187b8",
+      "wall_time_seconds": 1.477157417,
+      "exit_code": 0,
+      "original_token_count": 28,
+      "output": "\n> ai-engineering-os@0.0.0 typecheck /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && tsc --noEmit && pnpm -r typecheck\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/db@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db\n> tsc -p tsconfig.json\n\nScope: 5 of 6 workspace projects\npackages/shared typecheck$ tsc --noEmit -p tsconfig.json\npackages/tooling typecheck$ tsc --noEmit -p tsconfig.json\npackages/shared typecheck: Done\npackages/tooling typecheck: Done\napps/web typecheck$ tsc --noEmit\npackages/db typecheck$ tsc --noEmit -p tsconfig.json\npackages/db typecheck: Done\napps/web typecheck: Done\napps/server typecheck$ tsc --noEmit -p tsconfig.check.json\napps/server typecheck: Done\n",
+      "cmd": "pnpm typecheck"
+    },
+    "test": {
+      "command": "pnpm test",
+      "chunk_id": "834e12",
+      "wall_time_seconds": 2.438165542,
+      "exit_code": 0,
+      "original_token_count": 482,
+      "output": "\n> ai-engineering-os@0.0.0 test /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && vitest run\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/db@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db\n> tsc -p tsconfig.json\n\n\n RUN  v4.0.18 /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n\n(node:47114) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:47115) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:47113) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:47120) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n ✓ packages/db/test/paths.test.ts (21 tests) 26ms\n ✓ apps/web/test/vite-config.test.ts (5 tests) 177ms\n ✓ packages/shared/test/local-http.test.ts (35 tests) 12ms\n ✓ packages/db/test/constraints.test.ts (36 tests) 453ms\n ✓ packages/db/test/migrations.test.ts (16 tests) 456ms\n(node:47118) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n ✓ packages/tooling/test/environment.test.ts (26 tests) 4ms\n ✓ packages/shared/test/health.test.ts (14 tests) 4ms\n ✓ apps/web/test/health.test.ts (7 tests) 15ms\n ✓ apps/server/test/health.test.ts (12 tests) 261ms\n ✓ apps/server/test/database-health.test.ts (3 tests) 309ms\n ✓ packages/tooling/test/boundaries.test.ts (25 tests) 1033ms\n     ✓ rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  979ms\n ✓ apps/web/test/canvas.test.tsx (5 tests) 277ms\n ✓ apps/web/test/App.test.tsx (4 tests) 281ms\n\n Test Files  13 passed (13)\n      Tests  209 passed (209)\n   Start at  16:07:19\n   Duration  1.55s (transform 936ms, setup 0ms, import 3.30s, tests 3.31s, environment 2.07s)\n\n",
+      "cmd": "pnpm test"
+    },
+    "build": {
+      "command": "pnpm build",
+      "chunk_id": "9fd37f",
+      "wall_time_seconds": 0.387771167,
+      "exit_code": 0,
+      "original_token_count": 6,
+      "output": "\n> ai-engineering-os@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm -r build\n\nScope: 5 of 6 workspace projects\npackages/shared build$ tsc -p tsconfig.json\npackages/tooling build$ tsc -p tsconfig.json\npackages/shared build: Done\npackages/tooling build: Done\npackages/db build$ tsc -p tsconfig.json\napps/web build$ tsc --noEmit && vite build\npackages/db build: Done\napps/web build: vite v7.3.8 building client environment for production...\napps/web build: transforming...\napps/web build: ✓ 35 modules transformed.\napps/web build: rendering chunks...\napps/web build: computing gzip size...\napps/web build: dist/index.html                   0.52 kB │ gzip:  0.35 kB\napps/web build: dist/assets/index-Dy0Fo6XT.css   16.37 kB │ gzip:  4.56 kB\napps/web build: dist/assets/index-BexCa8NC.js   209.99 kB │ gzip: 66.85 kB\napps/web build: ✓ built in 463ms\napps/web build: Done\napps/server build$ tsc -p tsconfig.json\napps/server build: Done\n",
+      "cmd": "pnpm build"
+    }
+  },
+  "initialMigrationTests": {
+    "chunk_id": "720249",
+    "wall_time_seconds": 0.000010167,
+    "exit_code": 1,
+    "original_token_count": 925,
+    "output": "\n RUN  v4.0.18 /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n\n(node:41485) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n ❯ packages/db/test/migrations.test.ts (15 tests | 4 failed) 262ms\n     ✓ migrates a fresh database and survives a closed connection 9ms\n     ✓ repeats without changing history or business data 10ms\n     ✓ rolls back all DDL and history when a later migration fails 2ms\n     ✓ rolls back an upgrade while preserving the previously committed schema and rows 6ms\n     ✓ rejects a changed applied migration checksum 5ms\n     ✓ rejects unknown future history without rewriting the database 144ms\n     ✓ rejects non-prefix history 4ms\n     ✓ does not adopt or change an unrelated database 14ms\n     ✓ detects missing audit guards instead of reporting ready or repairing silently 7ms\n     ✓ reports a valid older schema as migration required 3ms\n     × rejects invalid definitions before starting a transaction undefined 4ms\n     × rejects invalid definitions before starting a transaction {\"version\":2,\"name\":\"gap\",\"sql\":\"SELECT 1;\"} 2ms\n     × rejects invalid definitions before starting a transaction {\"version\":1,\"name\":\"one\",\"sql\":\"\"} 1ms\n     × rejects invalid definitions before starting a transaction {\"version\":1,\"name\":\"one\",\"sql\":\"SELECT 1;\"} 1ms\n     ✓ serializes two processes migrating the same fresh database 48ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  packages/db/test/migrations.test.ts > real SQLite migrations > rejects invalid definitions before starting a transaction undefined\nAssertionError: expected function to throw an error, but it didn't\n ❯ packages/db/test/migrations.test.ts:119:56\n    117|   ])('rejects invalid definitions before starting a transaction %j', (…\n    118|     const database = emptyConnection();\n    119|     expect(() => runMigrations(database, definitions)).toThrow(Databas…\n       |                                                        ^\n    120|     expect(database.isTransaction).toBe(false);\n    121|     expect(database.prepare('SELECT name FROM sqlite_schema').all()).t…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯\n\n FAIL  packages/db/test/migrations.test.ts > real SQLite migrations > rejects invalid definitions before starting a transaction {\"version\":2,\"name\":\"gap\",\"sql\":\"SELECT 1;\"}\n FAIL  packages/db/test/migrations.test.ts > real SQLite migrations > rejects invalid definitions before starting a transaction {\"version\":1,\"name\":\"one\",\"sql\":\"\"}\n FAIL  packages/db/test/migrations.test.ts > real SQLite migrations > rejects invalid definitions before starting a transaction {\"version\":1,\"name\":\"one\",\"sql\":\"SELECT 1;\"}\nAssertionError: expected error to be instance of DatabaseError\n\n- Expected: \n[Function DatabaseError]\n\n+ Received: \nTypeError {\n  \"message\": \"definitions.entries is not a function or its return value is not iterable\",\n}\n\n ❯ packages/db/test/migrations.test.ts:119:56\n    117|   ])('rejects invalid definitions before starting a transaction %j', (…\n    118|     const database = emptyConnection();\n    119|     expect(() => runMigrations(database, definitions)).toThrow(Databas…\n       |                                                        ^\n    120|     expect(database.isTransaction).toBe(false);\n    121|     expect(database.prepare('SELECT name FROM sqlite_schema').all()).t…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯\n\n\n Test Files  1 failed (1)\n      Tests  4 failed | 11 passed (15)\n   Start at  15:59:08\n   Duration  621ms (transform 70ms, setup 0ms, import 93ms, tests 262ms, environment 0ms)\n\n"
+  },
+  "initialLint": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "3e4ea0",
+      "wall_time_seconds": 0.000011958,
+      "exit_code": 1,
+      "original_token_count": 99,
+      "output": "\n/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/test/migrations.test.ts\n   25:7  error  Unsafe assignment of an `any` value       @typescript-eslint/no-unsafe-assignment\n  207:9  error  Unsafe return of a value of type `any[]`  @typescript-eslint/no-unsafe-return\n\n✖ 2 problems (2 errors, 0 warnings)\n\n ELIFECYCLE  Command failed with exit code 1.\n"
+    }
+  },
+  "cliFirstCompletion": {
+    "chunk_id": "a1346e",
+    "wall_time_seconds": 0.000011167,
+    "exit_code": 0,
+    "original_token_count": 72,
+    "output": "(node:47546) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n{\n  \"status\": \"ready\",\n  \"appliedVersions\": [\n    1,\n    2\n  ],\n  \"schemaVersion\": 2,\n  \"sqliteVersion\": \"3.49.1\"\n}\n"
+  },
+  "cliSecond": {
+    "chunk_id": "e99564",
+    "wall_time_seconds": 0.939052208,
+    "exit_code": 0,
+    "original_token_count": 68,
+    "output": "\n> ai-engineering-os@0.0.0 db:migrate /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && node packages/db/dist/cli.js\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/db@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db\n> tsc -p tsconfig.json\n\n(node:47896) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n{\n  \"status\": \"ready\",\n  \"appliedVersions\": [],\n  \"schemaVersion\": 2,\n  \"sqliteVersion\": \"3.49.1\"\n}\n"
+  },
+  "databaseHashBeforeRepeat": {
+    "chunk_id": "7599b1",
+    "wall_time_seconds": 0.000010042,
+    "exit_code": 0,
+    "original_token_count": 17,
+    "output": "c5f146ceb7ec38ad9ad64f88c4ae0d68f602e56b16adcd1ad39d8fe5c65408ab\n"
+  },
+  "devStartup": {
+    "chunk_id": "a85551",
+    "wall_time_seconds": 5.001722917,
+    "session_id": 10514,
+    "original_token_count": 120,
+    "output": "\r\n> ai-engineering-os@0.0.0 dev /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\r\n> node scripts/serve.mjs dev\r\n\r\nLocal workspace: http://127.0.0.1:3000 (Ctrl+C stops both services)\r\n(node:48596) ExperimentalWarning: SQLite is an experimental feature and might change at any time\r\n(Use `node --trace-warnings ...` to show where the warning was created)\r\n4:08:45 PM [vite] (client) Re-optimizing dependencies because lockfile has changed\r\n\r\n  VITE v7.3.8  ready in 169 ms\r\n\r\n  ➜  Local:   http://127.0.0.1:3000/\r\n  ➜  press h + enter to show help\r\nAPI ready: http://127.0.0.1:3100/health\r\n"
+  },
+  "http": {
+    "chunk_id": "b9ffb9",
+    "wall_time_seconds": 0.000010125,
+    "exit_code": 0,
+    "original_token_count": 445,
+    "output": "{\n  \"command\": \"Node fetch/assert HTTP verification\",\n  \"exitCode\": 0,\n  \"results\": [\n    {\n      \"name\": \"apiHealth\",\n      \"url\": \"http://127.0.0.1:3100/health\",\n      \"status\": 200,\n      \"body\": {\n        \"status\": \"ok\",\n        \"service\": \"ai-engineering-os-api\",\n        \"version\": \"0.0.0\",\n        \"milestone\": \"M0-02\"\n      },\n      \"cacheControl\": \"no-store\"\n    },\n    {\n      \"name\": \"databaseReady\",\n      \"url\": \"http://127.0.0.1:3100/health/database\",\n      \"status\": 200,\n      \"body\": {\n        \"status\": \"ready\",\n        \"schemaVersion\": 2,\n        \"sqliteVersion\": \"3.49.1\"\n      },\n      \"cacheControl\": \"no-store\"\n    },\n    {\n      \"name\": \"webProxyReady\",\n      \"url\": \"http://127.0.0.1:3000/api/health/database\",\n      \"status\": 200,\n      \"body\": {\n        \"status\": \"ready\",\n        \"schemaVersion\": 2,\n        \"sqliteVersion\": \"3.49.1\"\n      },\n      \"cacheControl\": \"no-store\"\n    },\n    {\n      \"name\": \"webPage\",\n      \"url\": \"http://127.0.0.1:3000/\",\n      \"status\": 200,\n      \"body\": {\n        \"containsRoot\": true\n      },\n      \"cacheControl\": \"no-cache\"\n    },\n    {\n      \"name\": \"writeRejected\",\n      \"url\": \"http://127.0.0.1:3100/health/database\",\n      \"status\": 405,\n      \"body\": null,\n      \"cacheControl\": \"no-store\"\n    },\n    {\n      \"name\": \"noMigrationRoute\",\n      \"url\": \"http://127.0.0.1:3100/db/migrate\",\n      \"status\": 404,\n      \"body\": {\n        \"message\": \"Cannot GET /db/migrate\",\n        \"error\": \"Not Found\",\n        \"statusCode\": 404\n      },\n      \"cacheControl\": \"no-store\"\n    },\n    {\n      \"name\": \"foreignOriginRejected\",\n      \"url\": \"http://127.0.0.1:3100/health/database\",\n      \"status\": 403,\n      \"body\": {\n        \"message\": \"Local request rejected.\"\n      },\n      \"cacheControl\": \"no-store\"\n    }\n  ]\n}\n"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Specified solid token pairs; gradients/transparency use representative brightest backgrounds, not a full WCAG or screen-reader certification.",
+  "pairs": [
+    {
+      "name": "正文",
+      "foreground": "#deebf6",
+      "background": "#101b2d",
+      "ratio": 14.24
+    },
+    {
+      "name": "节点说明",
+      "foreground": "#96adc4",
+      "background": "#172b43",
+      "ratio": 6.2
+    },
+    {
+      "name": "真实连接徽标",
+      "foreground": "#52e3d3",
+      "background": "#10363a",
+      "ratio": 8.25
+    },
+    {
+      "name": "规划徽标",
+      "foreground": "#a2b1c9",
+      "background": "#202d43",
+      "ratio": 6.37
+    },
+    {
+      "name": "Web 徽标",
+      "foreground": "#a2c1ff",
+      "background": "#162a48",
+      "ratio": 7.96
+    },
+    {
+      "name": "规划说明",
+      "foreground": "#b2a8d0",
+      "background": "#1d2940",
+      "ratio": 6.52
+    },
+    {
+      "name": "API 节点说明",
+      "foreground": "#96adc4",
+      "background": "#123b46",
+      "ratio": 5.21
+    }
+  ]
+}

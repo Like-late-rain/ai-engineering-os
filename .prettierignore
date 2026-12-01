@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+**/dist/
+coverage/
+data/
+pnpm-lock.yaml
+# Preserve the user's supplied source documents verbatim.
+AGENTS.md
+START_HERE_使用说明.md
+docs/plan/
+# Raw execution logs are evidence, not formatting inputs.
+docs/evidence/**/*.log

@@ -1,0 +1,67 @@
+{
+  "scope": "fresh local source directory, shared offline cache, same host/Node; pnpm dev starts without prebuilt application artifacts",
+  "directory": "/private/tmp/ai-engineering-os-m0-02-y4ncwqjt",
+  "install": {
+    "command": [
+      "pnpm",
+      "install",
+      "--offline",
+      "--frozen-lockfile",
+      "--ignore-scripts",
+      "--store-dir",
+      "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/.pnpm-store"
+    ],
+    "exitCode": 0,
+    "output": "Scope: all 5 workspace projects\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +326\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 326, reused 326, downloaded 0, added 325\nProgress: resolved 326, reused 326, downloaded 0, added 326, done\n\ndevDependencies:\n+ @ai-engineering-os/shared 0.0.0 <- packages/shared\n+ @eslint/js 9.39.1\n+ @testing-library/dom 10.4.1\n+ @testing-library/react 16.3.0\n+ @types/node 22.18.6\n+ eslint 9.39.1\n+ jsdom 26.1.0\n+ prettier 3.6.2\n+ typescript 5.9.3\n+ typescript-eslint 8.46.4\n+ vitest 4.0.18\n\nDone in 1.4s using pnpm v10.26.2\n"
+  },
+  "apiPort": 59274,
+  "webPort": 59275,
+  "directHealth": {
+    "status": "ok",
+    "service": "ai-engineering-os-api",
+    "version": "0.0.0",
+    "milestone": "M0-02"
+  },
+  "proxiedHealth": {
+    "status": "ok",
+    "service": "ai-engineering-os-api",
+    "version": "0.0.0",
+    "milestone": "M0-02"
+  },
+  "interruptedWrapperExitCode": -15,
+  "devOutput": "\n> ai-engineering-os@0.0.0 dev /private/tmp/ai-engineering-os-m0-02-y4ncwqjt\n> node scripts/serve.mjs dev\n\nLocal workspace: http://127.0.0.1:59275 (Ctrl+C stops both services)\nAPI ready: http://127.0.0.1:59274/health\n\n  VITE v7.3.8  ready in 1330 ms\n\n  ➜  Local:   http://127.0.0.1:59275/\n(!) Failed to run dependency scan. Skipping dependency pre-bundling. Error:   Failed to scan for dependencies from entries:\n  /private/tmp/ai-engineering-os-m0-02-y4ncwqjt/apps/web/index.html\n\n  The service was stopped: write EPIPE\n    at /private/tmp/ai-engineering-os-m0-02-y4ncwqjt/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:1259:26\n    at responseCallbacks.<computed> (/private/tmp/ai-engineering-os-m0-02-y4ncwqjt/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:886:9)\n    at afterClose (/private/tmp/ai-engineering-os-m0-02-y4ncwqjt/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:877:28)\n    at /private/tmp/ai-engineering-os-m0-02-y4ncwqjt/node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/lib/main.js:2280:18\n    at onwriteError (node:internal/streams/writable:605:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:92:21)\n ELIFECYCLE  Command failed.\n",
+  "listenersAfterStop": {
+    "59274": false,
+    "59275": false
+  },
+  "testedFiles": {
+    ".npmrc": "8a14058324f48f98bb5e3587c49655daf93e30a8be7568b705d238279c6dcd3a",
+    "apps/server/src/app.ts": "d3b6918b01bca37a633b372708b42e71b9f9917b792418ca541797bf6d20b390",
+    "apps/server/src/health.controller.ts": "1e6649a517559104f9084b0fff4da28b8e0238be426dbee2dbf3208b05d8c098",
+    "apps/server/src/main.ts": "8e0fa219bcce1837f15e3a8526f74111f756d13eb0313965a672b42bf6244733",
+    "apps/server/test/health.test.ts": "d1fa13f7b3274f88649f8e20f027a7f4c40cbff31b8452c165775c1b6dc55984",
+    "apps/web/src/App.tsx": "6b3bda168facc8ad88784b35bb6a53c876eaadf940d68c51885d4ba7b1c31ec2",
+    "apps/web/src/health.ts": "f14a1ec5957a3885651ad05f9c5bf60cd5f9d253f5312d6199bb16c46e742db0",
+    "apps/web/src/main.tsx": "e43e99685f1d13ee9df8360e6f368098ac0f69e9ad7c67ca5c9905d8cb335d7b",
+    "apps/web/src/styles.css": "bafd364d4ad07585e7f6201c5ae0d53e2b8b44f85e68171e4897afa6fb6ff502",
+    "apps/web/src/use-health.ts": "8c7bf08ad8a097b2a6705e1626cd927b94ae9c028ece92d3796be554f770b063",
+    "apps/web/test/App.test.tsx": "02181e9c1615a02df1781dd591065865416fe5b851d8589bc5d86396f26f2e53",
+    "apps/web/test/health.test.ts": "f5c97c6925e360d61a03fb5f51414b5760eb7b67b2ea4a528ce857511bcab4f6",
+    "apps/web/test/vite-config.test.ts": "e84da3d18d710faff2e75e4afe36031171ec91375d3d8c811af67f8582803ca2",
+    "apps/web/vite.config.ts": "46b502774ce0eec3d08c02a8f7fad7f36b97550257c316ec6ca296b4d0c9ad14",
+    "eslint.config.mjs": "4bcb0143f178187461a6ee44a77d8b8a5735ec34482796066a3b1dfe8d60a5db",
+    "package.json": "3dc25b3eb4b275ff852c35fe9745d5823f15eb676adc66bad7f10ae0ad7d0dc1",
+    "packages/shared/src/index.ts": "8495796ca579066bc65c672eebf9bf18011368c2807da43219332ba1397a8c1c",
+    "packages/shared/src/local-http.ts": "10d545f0572f57ee7d5356608a56ea3debb59be94ecc2dbc34f0e2187b0c5be2",
+    "packages/shared/test/health.test.ts": "ad1da103b9755a70cf58288d0450fb1b0bb267613a9a0ac8b569b545c0210dda",
+    "packages/shared/test/local-http.test.ts": "c8515c9f85766810aa1e58da285dfccee401370c5e4a76c1db67d14f50b8edc6",
+    "packages/tooling/src/doctor.ts": "8eb825b340054ae242f3eaa749f01ec77b73f9c1270095306dfc8af077452585",
+    "packages/tooling/src/environment.ts": "e5a1c14e90d738602a30ca8c9efc662c41a4d2e19937fff7dd788d680ac6e9c8",
+    "packages/tooling/test/boundaries.test.ts": "d0a8ed5b76fa44d4bdd6944e675e8a7b92b6734c28b56b233b7319309a205051",
+    "packages/tooling/test/environment.test.ts": "28dcbbb1c07a461cb74daa5e64c757e6c3947e01a0dcf604a428989d20356c0a",
+    "pnpm-lock.yaml": "ea25e847cc8f7d947da4067a75dfaba4528db19cf5f10766314d155599f0c66e",
+    "pnpm-workspace.yaml": "253208fa7c1b64372c219b9e19cef15ed70ca93b66a4d5c4c4d2297a5aff8880",
+    "scripts/serve.mjs": "7e7c48c85d03779d27f351d20c05bc7782c01a1a18d6022805c56d47d5a80dff",
+    "vitest.config.ts": "d01c15282177d8ad6983195cdf570cf8c8d5cfbd36e96ad60d09e0cd4e336390"
+  }
+}

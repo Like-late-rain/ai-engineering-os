@@ -1,0 +1,15 @@
+{
+  "onlineVersion": "0.0.0",
+  "offlineVersion": "—",
+  "automaticRecovery": true,
+  "keyboardRetry": true,
+  "initialNarrowLayout": {
+    "scrollWidth": 416,
+    "viewport": 416
+  },
+  "narrowLayout": {
+    "scrollWidth": 374,
+    "viewport": 374
+  },
+  "notes": "Requested widths 375 and 337 yielded actual CSS widths 416 and 374 under the existing browser zoom. Both had no horizontal overflow; the temporary override was reset. API termination also closed the sibling Web process; the loaded page went offline, cleared the version, and recovered automatically after restart."
+}
