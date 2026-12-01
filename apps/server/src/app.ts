@@ -2,11 +2,18 @@ import 'reflect-metadata';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { Module, type INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { allowsLocalRequest, type LocalConfig } from '@ai-engineering-os/shared';
+import {
+  allowsLocalRequest,
+  workflowPostStatus,
+  type LocalConfig,
+} from '@ai-engineering-os/shared';
 import { HealthController } from './health.controller.js';
 import { databaseHealthController } from './database-health.controller.js';
 import { fileURLToPath } from 'node:url';
-import type { DatabaseScope } from '@ai-engineering-os/db';
+import { createWorkflowStore, type DatabaseScope } from '@ai-engineering-os/db';
+import { WorkflowService } from '@ai-engineering-os/orchestration';
+import { randomUUID } from 'node:crypto';
+import { workflowController } from './workflow.controller.js';
 
 export async function createApplication(
   config: LocalConfig,
@@ -14,8 +21,19 @@ export async function createApplication(
     repositoryRoot: fileURLToPath(new URL('../../../', import.meta.url)),
     databaseUrl: process.env.DATABASE_URL,
   },
+  workflow = new WorkflowService({
+    store: createWorkflowStore(databaseScope),
+    now: Date.now,
+    newId: randomUUID,
+  }),
 ): Promise<INestApplication> {
-  @Module({ controllers: [HealthController, databaseHealthController(databaseScope)] })
+  @Module({
+    controllers: [
+      HealthController,
+      databaseHealthController(databaseScope),
+      workflowController(workflow),
+    ],
+  })
   class AppModule {}
   const app = await NestFactory.create(AppModule, { logger: false, abortOnError: false });
   app.use((request: IncomingMessage, response: ServerResponse, next: () => void) => {
@@ -37,9 +55,20 @@ export async function createApplication(
       return;
     }
     if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method ?? '')) {
-      response.writeHead(405, { Allow: 'GET, HEAD, OPTIONS' });
-      response.end();
-      return;
+      const status =
+        request.method === 'POST'
+          ? workflowPostStatus(
+              request.url ?? '',
+              request.headers.origin,
+              request.headers['content-type'],
+              config,
+            )
+          : 405;
+      if (status !== 200) {
+        response.writeHead(status);
+        response.end();
+        return;
+      }
     }
     next();
   });

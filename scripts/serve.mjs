@@ -73,13 +73,17 @@ process.once('SIGTERM', () => void stop(0));
 try {
   if (mode !== 'dev' && mode !== 'preview') throw new Error('Use pnpm dev or pnpm start.');
   if (existsSync('.env')) process.loadEnvFile('.env');
-  if (mode === 'dev') await compile('packages/shared/tsconfig.json');
+  if (mode === 'dev') {
+    await compile('packages/domain/tsconfig.json');
+    await compile('packages/shared/tsconfig.json');
+  }
   const { readLocalConfig } = await import('@ai-engineering-os/shared');
   const config = readLocalConfig(process.env);
   await ensureAvailable(config.apiPort, config.host);
   await ensureAvailable(config.webPort, config.host);
   if (mode === 'dev') {
     await compile('packages/db/tsconfig.json');
+    await compile('packages/orchestration/tsconfig.json');
     await compile('apps/server/tsconfig.json');
   }
   if (

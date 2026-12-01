@@ -1,0 +1,9 @@
+{
+  "task": "M0-04",
+  "command": "pnpm lint",
+  "chunk_id": "1e4cfe",
+  "wall_time_seconds": 0.00000975,
+  "exit_code": 0,
+  "original_token_count": 17,
+  "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+}

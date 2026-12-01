@@ -58,3 +58,20 @@ export function allowsLocalRequest(request: LocalRequest, config: LocalConfig): 
     request.fetchSite === 'same-site'
   );
 }
+// Only the single local Owner action route accepts writes in M0-04.
+export function workflowPostStatus(
+  path: string,
+  origin: unknown,
+  contentType: unknown,
+  config: LocalConfig,
+  proxied = false,
+): 200 | 403 | 405 | 415 {
+  const route = proxied
+    ? /^\/api\/runs\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\/actions(?:\?.*)?$/
+    : /^\/runs\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\/actions(?:\?.*)?$/;
+  if (!route.test(path)) return 405;
+  if (origin !== config.webOrigin && origin !== config.apiOrigin) return 403;
+  if (typeof contentType !== 'string' || !/^application\/json(?:\s*;.*)?$/i.test(contentType))
+    return 415;
+  return 200;
+}

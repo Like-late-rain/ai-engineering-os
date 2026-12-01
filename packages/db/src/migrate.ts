@@ -149,10 +149,19 @@ export function verifySchemaObjects(database: DatabaseSync, version: number): vo
     ...ledgerGuards,
     ...(version >= 1 ? [...requiredTables, ...requiredIndexes] : []),
     ...(version >= 2 ? eventGuards : []),
+    ...(version >= 3 ? ['idx_workflow_events_request'] : []),
   ];
   if (
     expected.some((name) => !objects.has(name)) ||
-    database.prepare('PRAGMA foreign_key_check').all().length > 0
+    database.prepare('PRAGMA foreign_key_check').all().length > 0 ||
+    (version >= 3 &&
+      ['resume_status', 'cancellation_requested'].some(
+        (name) =>
+          !database
+            .prepare('PRAGMA table_info(runs)')
+            .all()
+            .some((column) => column.name === name),
+      ))
   ) {
     throw new DatabaseError(
       'DB_SCHEMA_INVALID',

@@ -11,6 +11,12 @@ importers:
       '@ai-engineering-os/db':
         specifier: workspace:*
         version: link:packages/db
+      '@ai-engineering-os/domain':
+        specifier: workspace:*
+        version: link:packages/domain
+      '@ai-engineering-os/orchestration':
+        specifier: workspace:*
+        version: link:packages/orchestration
       '@ai-engineering-os/shared':
         specifier: workspace:*
         version: link:packages/shared
@@ -50,6 +56,12 @@ importers:
       '@ai-engineering-os/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@ai-engineering-os/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+      '@ai-engineering-os/orchestration':
+        specifier: workspace:*
+        version: link:../../packages/orchestration
       '@ai-engineering-os/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -93,9 +105,20 @@ importers:
 
   packages/db:
     dependencies:
+      '@ai-engineering-os/domain':
+        specifier: workspace:*
+        version: link:../domain
       '@ai-engineering-os/shared':
         specifier: workspace:*
         version: link:../shared
+
+  packages/domain: {}
+
+  packages/orchestration:
+    dependencies:
+      '@ai-engineering-os/domain':
+        specifier: workspace:*
+        version: link:../domain
 
   packages/shared: {}
 

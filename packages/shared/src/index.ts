@@ -26,3 +26,4 @@ export function parseHealthResponse(value: unknown): HealthResponse | undefined 
   if (value.version.length > 32 || !/^\d+\.\d+\.\d+$/.test(value.version)) return undefined;
   return { status: 'ok', service: API_SERVICE, version: value.version, milestone: 'M0-02' };
 }
+export { workflowPostStatus } from './local-http.js';

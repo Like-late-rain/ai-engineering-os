@@ -16,13 +16,13 @@ describe('real SQLite migrations', () => {
     const scope = fixtureScope();
     expect(readDatabaseHealth(scope)).toEqual({ status: 'not_initialized', schemaVersion: 0 });
     expect(migrateManagedDatabase(scope)).toMatchObject({
-      appliedVersions: [1, 2],
-      schemaVersion: 2,
+      appliedVersions: [1, 2, 3],
+      schemaVersion: 3,
     });
     const health = readDatabaseHealth(scope);
     expect(health).toMatchObject({
       status: 'ready',
-      schemaVersion: 2,
+      schemaVersion: 3,
     });
     if (health.status !== 'ready') throw new Error('Database is not ready.');
     expect(health.sqliteVersion).toMatch(/^\d+\.\d+\.\d+$/);
@@ -49,13 +49,33 @@ describe('real SQLite migrations', () => {
     }
   });
 
+  it('upgrades populated version two without changing existing rows or events', () => {
+    const database = emptyConnection();
+    runMigrations(database, migrations.slice(0, 2));
+    seed(database);
+    database.exec(
+      "INSERT INTO workflow_events(id,run_id,seq,type,actor_json,payload_json,aggregate_version) VALUES ('legacy','r1',1,'fixture','{}','{}',0)",
+    );
+    const before = database.prepare('SELECT * FROM workflow_events').all();
+    expect(runMigrations(database).appliedVersions).toEqual([3]);
+    expect(
+      database
+        .prepare(
+          "SELECT status,version,resume_status,cancellation_requested FROM runs WHERE id='r1'",
+        )
+        .get(),
+    ).toEqual({ status: 'CREATED', version: 0, resume_status: null, cancellation_requested: 0 });
+    expect(database.prepare('SELECT * FROM workflow_events').all()).toEqual(before);
+    expect(database.prepare('SELECT count(*) AS count FROM projects').get()?.count).toBe(1);
+  });
+
   it('rolls back all DDL and history when a later migration fails', () => {
     const database = emptyConnection();
     expect(() =>
       runMigrations(database, [
         ...migrations,
         {
-          version: 3,
+          version: 4,
           name: 'failure',
           sql: 'CREATE TABLE failure_sentinel(id INTEGER); INVALID SQL;',
         },
@@ -76,7 +96,7 @@ describe('real SQLite migrations', () => {
     expect(() =>
       runMigrations(database, [
         ...migrations,
-        { version: 3, name: 'failure', sql: 'INVALID SQL;' },
+        { version: 4, name: 'failure', sql: 'INVALID SQL;' },
       ]),
     ).toThrow();
     expect(database.prepare('SELECT version FROM schema_migrations').all()).toEqual([
@@ -97,7 +117,7 @@ describe('real SQLite migrations', () => {
       runMigrations(database, [
         ...migrations,
         {
-          version: 3,
+          version: 4,
           name: 'automatic-rollback',
           sql: `CREATE TABLE failure_sentinel(id INTEGER);
             CREATE TRIGGER abort_transaction BEFORE INSERT ON failure_sentinel
@@ -124,7 +144,7 @@ describe('real SQLite migrations', () => {
     );
     expect(() => runMigrations(database, changed)).toThrow('unchanged prefix');
     expect(database.prepare('SELECT count(*) AS count FROM schema_migrations').get()?.count).toBe(
-      2,
+      3,
     );
   });
 
@@ -133,7 +153,7 @@ describe('real SQLite migrations', () => {
     const database = emptyConnection(scope);
     runMigrations(database, [
       ...migrations,
-      { version: 3, name: 'future', sql: 'CREATE TABLE future_table(id INTEGER) STRICT;' },
+      { version: 4, name: 'future', sql: 'CREATE TABLE future_table(id INTEGER) STRICT;' },
     ]);
     database.close();
     const filename = resolveDatabaseLocation(scope).filename;
@@ -236,7 +256,7 @@ describe('real SQLite migrations', () => {
         return parsed.appliedVersions.length;
       }),
     );
-    expect(results.sort()).toEqual([0, 2]);
-    expect(readDatabaseHealth(scope)).toMatchObject({ status: 'ready', schemaVersion: 2 });
+    expect(results.sort()).toEqual([0, 3]);
+    expect(readDatabaseHealth(scope)).toMatchObject({ status: 'ready', schemaVersion: 3 });
   }, 20000);
 });

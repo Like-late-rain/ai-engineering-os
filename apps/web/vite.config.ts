@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
-import { allowsLocalRequest, readLocalConfig } from '@ai-engineering-os/shared';
+import { allowsLocalRequest, readLocalConfig, workflowPostStatus } from '@ai-engineering-os/shared';
 
 const local = readLocalConfig(process.env);
 const guard = (request: IncomingMessage, response: ServerResponse, next: () => void) => {
@@ -21,9 +21,21 @@ const guard = (request: IncomingMessage, response: ServerResponse, next: () => v
     return;
   }
   if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method ?? '')) {
-    response.writeHead(405, { Allow: 'GET, HEAD, OPTIONS' });
-    response.end();
-    return;
+    const status =
+      request.method === 'POST'
+        ? workflowPostStatus(
+            request.url ?? '',
+            request.headers.origin,
+            request.headers['content-type'],
+            local,
+            true,
+          )
+        : 405;
+    if (status !== 200) {
+      response.writeHead(status);
+      response.end();
+      return;
+    }
   }
   next();
 };

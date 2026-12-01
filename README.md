@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Local-first, model-independent software delivery orchestration. **M0-03 locally verified:** SQLite migrations and a read-only database readiness endpoint now complement the NestJS API and dark interactive React canvas. The canvas still shows API connectivity; workflow features remain unavailable. State transitions and Mock Runtime are not implemented. M0 is not complete. See [database evidence](docs/evidence/M0-03.md) and [theme verification](docs/evidence/M0-02-UI-tech.md).
+Local-first, model-independent software delivery orchestration. **M0-04:** deterministic Run/Task rules, version CAS and atomic audit events now build on SQLite and the NestJS API. The dark interactive canvas still shows API connectivity; the Mock Runtime and workflow UI arrive in M0-05. M0 is not complete. See [state-machine evidence](docs/evidence/M0-04.md), [database evidence](docs/evidence/M0-03.md) and [theme verification](docs/evidence/M0-02-UI-tech.md).
 
 ## Development environment
 
@@ -20,7 +20,7 @@ Open [the local workspace](http://127.0.0.1:3000). The API is [127.0.0.1:3100/he
 
 Both services bind only to 127.0.0.1. Keep that exact hostname; `localhost` and public binding overrides are rejected. Optional `HOST`, `WEB_PORT` and `API_PORT` settings are shown in `.env.example`; root dev/start reads `.env` if present, with exported variables taking precedence. Ports must be distinct integers from 1 to 65535. Busy ports fail clearly without stopping existing services. Ctrl+C stops both services; an unexpected service exit also closes its sibling.
 
-The frontend updates through Vite. Restart `pnpm dev` after API/shared/db source changes; backend watch mode is not implemented.
+The frontend updates through Vite. Restart `pnpm dev` after server or package source changes; backend watch mode is not implemented.
 
 ```sh
 pnpm lint
@@ -48,12 +48,18 @@ The default is `DATABASE_URL=file:./data/ai-engineering-os.db`; only relative SQ
 
 `GET /health/database` returns 200 with `status: ready`, `schemaVersion` and `sqliteVersion`, or 503 with `not_initialized`, `migration_required` or a sanitized `unavailable` code. It is also available through `/api/health/database` on the Web server. Reads do not initialize a missing database or run migrations; SQLite may maintain WAL/SHM sidecars. `/health` retains its existing API-connectivity protocol. There is no HTTP SQL or migration endpoint. The page does not yet display database readiness.
 
-The DB package uses built-in `node:sqlite`, tested on Node 22.16.0 / SQLite 3.49.1 with @types/node 22.18.6. **The API is experimental on this Node version** and emits its warning; Node 24 is not yet verified. See [ADR-009](docs/decisions/ADR-009-node-sqlite.md). Six business tables and append-only event guards exist; permission enforcement, expiry checks, state transitions/CAS and event production arrive in later tasks. Artifact path/digest constraints do not verify actual file contents.
+The DB package uses built-in `node:sqlite`, tested on Node 22.16.0 / SQLite 3.49.1 with @types/node 22.18.6. **The API is experimental on this Node version** and emits its warning; Node 24 is not yet verified. See [ADR-009](docs/decisions/ADR-009-node-sqlite.md). Six business tables, append-only guards and migration 3's Run controls/request index exist. Artifact path/digest constraints do not verify actual file contents.
 
-`pnpm test:e2e` does not exist yet. State/audit transactions arrive in M0-04, the deterministic Mock demo in M0-05 and CI in M0-06. No model keys are needed for M0. No project import, task execution, model integration or formal delivery report is available yet.
+## State and audit foundation
+
+`domain` defines explicit actions and roles. `orchestration` depends only on domain ports; SQLite serializes writes, checks `expectedVersion`, and commits state plus its event together. A `requestId` is unique within a Run: exact retries return the original event; changed commands return 409. Event pagination uses `afterSeq` and a limit of 1..200. Cancellation records a request first, blocks new work, and only reaches CANCELLED after trusted stop confirmation and terminal Tasks. Expired or uncertain execution is blocked instead of blindly replayed. [ADR-010](docs/decisions/ADR-010-explicit-rework-return.md) defines the explicit return from verification to execution after rework.
+
+API routes are `GET /runs/:id`, `/runs/:id/tasks`, `/runs/:id/events`, and `POST /runs/:id/actions`; Web proxy routes add `/api`. A POST accepts only `action`, `expectedVersion`, `requestId` and optional `reason`. Use the same-origin Web proxy; both layers require the exact local Origin, JSON and the narrow action path. Cross-origin preflight remains read-only. HTTP always uses the server's `local-owner`; it cannot claim Lead/System/Worker roles or submit passing verification flags. Owner actions include plan, pause, block, resume and request_cancel when their preconditions pass. Trusted stop/recovery/verification gates default to rejection until implemented; tests inject explicitly simulated facts.
+
+These routes query existing Runs. No Run creation/import or Task write endpoint is exposed yet. This is a single-user local trust model, not login authentication against other local processes. Approval binding/expiry and retry limits are enforced, but approval creation/decision UI, automatic scheduling/recovery, full execution budgets and the real verification engine remain future work. There is no Mock or real Agent execution, SSE, model integration or formal report yet. No model keys are needed for M0. `pnpm test:e2e` is not implemented; the Mock demo arrives in M0-05 and CI in M0-06.
 
 ## Architecture and evidence
 
-Read [AGENTS.md](AGENTS.md), the [implementation plan](docs/plan/AI_Engineering_OS_实施开发方案_v1.0.md), [master prompt](docs/plan/CODEX_MASTER_PROMPT.md), [M0 task plan](docs/M0_TASK_PLAN.md) and [decisions](docs/decisions/ADR-001-local-first.md). See [M0-01 evidence](docs/evidence/M0-01.md), [M0-02 evidence](docs/evidence/M0-02.md), [the visual redesign](docs/evidence/M0-02-UI.md) and [M0-03 evidence](docs/evidence/M0-03.md) for actual results. The current test suite passes 209 tests.
+Read [AGENTS.md](AGENTS.md), the [implementation plan](docs/plan/AI_Engineering_OS_实施开发方案_v1.0.md), [master prompt](docs/plan/CODEX_MASTER_PROMPT.md), [M0 task plan](docs/M0_TASK_PLAN.md) and [decisions](docs/decisions/ADR-001-local-first.md). See [M0-01 evidence](docs/evidence/M0-01.md), [M0-02 evidence](docs/evidence/M0-02.md), [the visual redesign](docs/evidence/M0-02-UI.md), [M0-03 evidence](docs/evidence/M0-03.md) and [M0-04 evidence](docs/evidence/M0-04.md) for actual command results, failures and limitations. Completed tasks receive a reviewed local commit; pushing and merging require separate authorization.
 
 Domain stays independent of infrastructure. ModelProviderAdapter and AgentRuntimeAdapter remain separate. Server rules own state, permissions, verification facts and formal Lead reports. Future services bind only to 127.0.0.1. No automatic merge, deployment or production actions.

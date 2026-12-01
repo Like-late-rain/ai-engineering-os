@@ -82,7 +82,7 @@ describe('real Nest HTTP health endpoint', () => {
     expect(response.status).toBe(403);
   });
 
-  it('rejects writes and exposes no workflow routes', async () => {
+  it('keeps health writes closed and exposes no Run collection route', async () => {
     expect((await fetch(`${baseUrl}/health`, { method: 'POST' })).status).toBe(405);
     expect((await fetch(`${baseUrl}/api/runs`)).status).toBe(404);
   });

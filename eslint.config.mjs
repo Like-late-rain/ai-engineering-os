@@ -19,7 +19,17 @@ const boundary = (files, forbidden) => ({
   rules: {
     'no-restricted-imports': [
       'error',
-      { patterns: [crossPackageSource, ...restrictedPackages(forbidden)] },
+      {
+        paths: forbidden
+          .filter((name) => builtinModules.includes(name) && !name.startsWith('node:'))
+          .map((name) => ({ name, message: 'Node IO is forbidden in this module.' })),
+        patterns: [
+          crossPackageSource,
+          ...restrictedPackages(
+            forbidden.filter((name) => !builtinModules.includes(name) || name.startsWith('node:')),
+          ),
+        ],
+      },
     ],
   },
 });
@@ -61,6 +71,7 @@ export default tseslint.config(
       '@ai-engineering-os/*',
       '@nestjs/*',
       'node:*',
+      ...builtinModules.filter((name) => !name.startsWith('node:')),
       'drizzle-orm',
       'better-sqlite3',
       '@openai/*',
@@ -76,6 +87,7 @@ export default tseslint.config(
       '@ai-engineering-os/model-providers',
       '@nestjs/*',
       'node:*',
+      ...builtinModules.filter((name) => !name.startsWith('node:')),
       'openai',
       '@openai/*',
     ],

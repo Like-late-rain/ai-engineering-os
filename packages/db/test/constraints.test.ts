@@ -87,7 +87,7 @@ describe('relational and value constraints', () => {
       database
         .prepare("SELECT name FROM sqlite_schema WHERE type = 'index' AND name LIKE 'idx_%'")
         .all(),
-    ).toHaveLength(3);
+    ).toHaveLength(4);
   });
 
   it('binds approval decisions to a digest and explicit decision metadata', () => {
@@ -146,6 +146,17 @@ describe('relational and value constraints', () => {
 });
 
 describe('append-only audit and migration history', () => {
+  it('enforces request identifiers across events in the same Run', () => {
+    const { database } = migratedFixture();
+    seed(database);
+    const insert = database.prepare(
+      'INSERT INTO workflow_events(id,run_id,seq,type,actor_json,payload_json,aggregate_version) VALUES (?,?,?,?,?,?,?)',
+    );
+    insert.run('e1', 'r1', 1, 'fixture', '{}', '{"requestId":"once"}', 0);
+    expect(() => insert.run('e2', 'r1', 2, 'fixture', '{}', '{"requestId":"once"}', 1)).toThrow();
+    insert.run('e3', 'r2', 1, 'fixture', '{}', '{"requestId":"once"}', 0);
+    expect(database.prepare('SELECT count(*) AS count FROM workflow_events').get()?.count).toBe(2);
+  });
   it.each([
     'UPDATE workflow_events SET payload_json = \'{"changed":true}\'',
     'DELETE FROM workflow_events',
@@ -184,7 +195,7 @@ describe('append-only audit and migration history', () => {
     const { database } = migratedFixture();
     expect(() => database.exec(sql)).toThrow('append-only');
     expect(database.prepare('SELECT count(*) AS count FROM schema_migrations').get()?.count).toBe(
-      2,
+      3,
     );
   });
 });

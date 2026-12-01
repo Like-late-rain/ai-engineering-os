@@ -18,6 +18,7 @@ export type { DatabaseErrorCode } from './errors.js';
 export { DEFAULT_DATABASE_URL } from './paths.js';
 export type { DatabaseScope } from './paths.js';
 export type { MigrationResult } from './migrate.js';
+export { createWorkflowStore } from './workflow-store.js';
 
 export function migrateManagedDatabase(scope: DatabaseScope): MigrationResult {
   try {

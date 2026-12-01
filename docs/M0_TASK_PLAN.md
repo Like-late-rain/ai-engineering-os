@@ -4,7 +4,7 @@
 
 ## 当前范围与事实
 
-- 最新任务：**M0-03**。M0-01/M0-02 已本地验收；此前按用户要求完成科技风交互画布。本次经明确批准完成 SQLite 迁移与真实数据库就绪接口，209 项测试及 lint/typecheck/build 通过，详见 docs/tasks/M0-03.md 和 docs/evidence/M0-03.md。历史记录保留；M0-04～06 未开始，M0 整体未完成。
+- 最新任务：**M0-04**，已本地验收，553 项测试通过。M0-01～03 已本地验收，并以 b6778bc 补交基线。本次实现纯领域状态规则、CAS/事务审计、租约/审批/返工条件及有限 Owner HTTP 动作；科技风画布外观保持原样。详见 docs/tasks/M0-04.md 和 docs/evidence/M0-04.md。M0-05～06 未开始，M0 整体未完成。
 - 首次 M0-01 开始时：分支 `main`，HEAD `0c7d7a1`；只有 `.gitignore` 已跟踪。`AGENTS.md`、使用说明及 `docs/plan/` 是用户已有的未跟踪资料，保留原文，不代为提交。
 - 工作分支：`codex/m0-01-foundation`。Owner 于 2026-12-01 要求每次任务完成后提交代码：先核对变更与验收结果，再创建本地 Git commit 并报告 SHA；不自动合并或推送。先补交已验收的 M0-01～03 基线，再按任务分别提交。
 - 实测环境：macOS / Darwin arm64；Node `22.16.0`；npm `10.9.2`；pnpm `10.26.2`；Corepack `0.32.0`；Git `2.50.1 (Apple Git-155)`。
@@ -67,23 +67,24 @@ M0-01 配置 ESLint 限制核心包之间的错误导入；后续每次新增包
 
 M0-04 将行版本 CAS 更新与事件 seq 分配放在同一写事务；同一版本只有一个成功者，冲突返回 409；事务失败不留快照/事件半写。SSE 只在提交后发出，断线按 seq 从 DB 补拉。M0-05 的模拟报告保存为 `artifacts.kind=mock_report`，不是 M1 的真实 `run_reports`。providers/agent_profiles/task_edges/tool_executions/run_reports/model_usage/project_decisions 按后续实际任务新增，不提前铺表。
 
-## Run/Task 状态转换设计（M0-04，尚未实现）
+## Run/Task 状态转换（M0-04）
 
 下表是首版显式白名单。未列出的边一律拒绝；状态名称来自方案 §5，Task 的 BLOCKED/FAILED/CANCELLED 终态补全及恢复规则见 ADR-004。每次动作校验服务端 actor、expectedVersion、前置条件，并原子追加事件。请求体中的角色、自然语言“已完成”、前端缓存不能作为授权/验收依据。
 
-| Run 来源                                     | 可到达                          | 服务端条件                                                                 |
-| -------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------- |
-| CREATED                                      | PLANNING                        | Owner 发起，本次需求已持久化                                               |
-| PLANNING                                     | READY                           | 拆分结果通过结构校验                                                       |
-| READY                                        | RUNNING                         | 任务已就绪，无待决审批                                                     |
-| RUNNING                                      | VERIFYING                       | 必须任务已提交；M0 明确标记 simulated                                      |
-| VERIFYING                                    | LEAD_REVIEW                     | 门禁证据齐备；模拟证据不冒充真实命令                                       |
-| LEAD_REVIEW                                  | COMPLETED                       | 系统门禁 + Lead 评审通过；M0 完成仅指模拟流程                              |
-| PLANNING/READY/RUNNING/VERIFYING/LEAD_REVIEW | WAITING_APPROVAL/BLOCKED/PAUSED | 分别是待决批准、不可自动恢复的阻塞、安全停稳；有副作用时不能立即宣称已暂停 |
-| WAITING_APPROVAL/BLOCKED/PAUSED              | 已记录的安全恢复状态            | 审批/人工处理完成；绑定原动作和版本，重启不得盲目重放                      |
-| 任意非终态                                   | FAILED                          | 系统确认不可重试错误/超限，记录证据                                        |
-| 任意非终态                                   | CANCELLED                       | Owner 请求且服务端确认活动执行已安全停止/无副作用                          |
-| COMPLETED/FAILED/CANCELLED                   | 无                              | 终态不可改写，重试创建新 Run                                               |
+| Run 来源                                     | 可到达                          | 服务端条件                                                                           |
+| -------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------ |
+| CREATED                                      | PLANNING                        | Owner 发起，本次需求已持久化                                                         |
+| PLANNING                                     | READY                           | 拆分结果通过结构校验                                                                 |
+| READY                                        | RUNNING                         | 任务已就绪，无待决审批                                                               |
+| RUNNING                                      | VERIFYING                       | 必须任务已提交；M0 明确标记 simulated                                                |
+| VERIFYING                                    | LEAD_REVIEW                     | 门禁证据齐备；模拟证据不冒充真实命令                                                 |
+| VERIFYING/LEAD_REVIEW                        | RUNNING                         | Lead/System 显式 rework，存在需返工 Task、可信安全重试、原因与无待决审批；见 ADR-010 |
+| LEAD_REVIEW                                  | COMPLETED                       | 系统门禁 + Lead 评审通过；M0 完成仅指模拟流程                                        |
+| PLANNING/READY/RUNNING/VERIFYING/LEAD_REVIEW | WAITING_APPROVAL/BLOCKED/PAUSED | 分别是待决批准、不可自动恢复的阻塞、安全停稳；有副作用时不能立即宣称已暂停           |
+| WAITING_APPROVAL/BLOCKED/PAUSED              | 已记录的安全恢复状态            | 审批/人工处理完成；绑定原动作和版本，重启不得盲目重放                                |
+| 任意非终态                                   | FAILED                          | 系统确认不可重试错误/超限，记录证据                                                  |
+| 任意非终态                                   | CANCELLED                       | Owner 请求且服务端确认活动执行已安全停止/无副作用                                    |
+| COMPLETED/FAILED/CANCELLED                   | 无                              | 终态不可改写，重试创建新 Run                                                         |
 
 | Task 来源                 | 可到达           | 服务端条件                                 |
 | ------------------------- | ---------------- | ------------------------------------------ |
@@ -132,13 +133,15 @@ M0-04 将行版本 CAS 更新与事件 seq 分配放在同一写事务；同一�
 - **回滚**：回退应用变更；保留用户 DB，不删除、不运行破坏式 down。
 - **状态**：新增 packages/db、显式 CLI、只读 GET /health/database；所有四项检查退出 0，209 项测试通过。默认库首次 appliedVersions=[1,2]、再次=[]，主库摘要一致；实际 API 与 Web 代理返回 ready。六张业务表无演示数据。Node 24/其他 OS/CI 未验证，实验驱动与文件系统竞态限制见 ADR-009、docs/evidence/M0-03.md。
 
-## M0-04 — 状态机、乐观锁与审计（未开始）
+## M0-04 — 状态机、乐观锁与审计（已完成本地验收）
 
 - **Goal / DoD**：显式状态白名单；非法转换清晰拒绝；CAS 事务至多一个赢家；状态与审计同生共死；seq 单调唯一。
 - **文件**：packages/domain/**、packages/orchestration/**、db Repository 实现、server 路由/错误映射；必要的新迁移。
 - **验收命令**：四项检查；真实 SQLite 并发/竞争集成测试；非法边、终态改写、重复动作、角色伪造、事务失败、超期租约测试；所有拒绝均有明确错误且无半写。
 - **风险**：SQLite 单写者、恢复边误放行、客户端伪造 actor；服务端受信上下文，不接收任意 setStatus。
 - **回滚**：回退代码，保留事件；必要时前向迁移，禁止修改历史事件。
+- **实现**：domain/orchestration 独立内部包，db 的同步 WorkflowStore Port；迁移 3 追加 Run 恢复/取消字段和 requestId 唯一索引。固定服务端 Owner 的有限 HTTP 动作，400/403/404/409/503 错误映射；没有创建 Run、Task 写入口或正式报告。
+- **边界**：验证/安全停止/恢复事实默认拒绝；测试注入的 simulated 门禁不等于真实执行。审批创建/决定、自动调度/恢复、完整执行预算、SSE、Mock 和真实 Runtime 尚未实现。
 
 ## M0-05 — 明确标识的 Mock Runtime 闭环（未开始）
 
@@ -158,6 +161,6 @@ M0-04 将行版本 CAS 更新与事件 seq 分配放在同一写事务；同一�
 
 ## 当前脚本与最终验收门槛
 
-当前 package.json 提供已实现命令：`dev`、`start`、`env:check`、`lint`、`format:check`、`typecheck`、`test`、`build`、`db:migrate`。dev 构建 shared/db/server 并启动 API 与 Vite，start 在 build 后启动本地预览；API/shared/db 源码更改需要重启，前端由 Vite 更新。db:migrate 只在当次获批后显式执行，服务启动不自动迁移。`test:e2e` 尚未实现，不创建 echo 成功的占位命令。
+当前 package.json 提供已实现命令：`dev`、`start`、`env:check`、`lint`、`format:check`、`typecheck`、`test`、`build`、`db:migrate`。dev 构建 domain/shared/db/orchestration/server 并启动 API 与 Vite，start 在 build 后启动本地预览；服务端或包源码更改需要重启，前端由 Vite 更新。db:migrate 只在当次获批后显式执行，服务启动不自动迁移。`test:e2e` 尚未实现，不创建 echo 成功的占位命令。
 
 只有干净环境安装/启动、前后端/SQLite 联通、Mock 流程 UI 可见、事件重启可查、非法转换拒绝、四项检查全部通过，才能标记 **M0 完成**。任一任务 PARTIAL 不推进下一任务。M0 未验收前不开始 M1；M1 未验收前不开始 M2。

@@ -19,6 +19,9 @@ describe('architecture import guards', () => {
     ['packages/domain/src/probe.ts', '@ai-engineering-os/db'],
     ['packages/domain/src/probe.ts', '@nestjs/common'],
     ['packages/domain/src/probe.ts', 'node:fs'],
+    ['packages/domain/src/probe.ts', 'fs'],
+    ['packages/orchestration/src/probe.ts', 'fs'],
+    ['packages/orchestration/src/probe.ts', '@ai-engineering-os/db'],
     ['packages/orchestration/src/probe.ts', '@ai-engineering-os/agent-runtimes'],
     ['packages/agent-runtimes/src/probe.ts', '@ai-engineering-os/model-providers'],
     ['packages/model-providers/src/probe.ts', '@ai-engineering-os/agent-runtimes'],
@@ -46,6 +49,7 @@ describe('architecture import guards', () => {
     ['packages/model-providers/src/probe.ts', '@ai-engineering-os/domain'],
     ['packages/db/src/probe.ts', 'node:sqlite'],
     ['packages/db/src/probe.ts', '@ai-engineering-os/shared'],
+    ['packages/db/src/probe.ts', '@ai-engineering-os/domain'],
     ['packages/tooling/test/probe.ts', '../src/environment.js'],
   ])('allows %s importing %s', async (filePath, dependency) => {
     const messages = await boundaryMessages(filePath, `import value from '${dependency}';`);
