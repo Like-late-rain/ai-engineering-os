@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-本地优先、模型无关的 AI 研发交付平台。**M0-04**：已在 SQLite/NestJS 基础上实现确定性 Run/Task 规则、版本 CAS 与原子审计事件。深色科技风画布仍只展示 API 连接；Mock Runtime 和工作流界面留待 M0-05。M0 整体未完成。见[状态机验收](docs/evidence/M0-04.md)、[数据库验收](docs/evidence/M0-03.md)与[科技主题验收](docs/evidence/M0-02-UI-tech.md)。
+本地优先、模型无关的 AI 研发交付平台。**M0-05**：确定性 Mock Runtime 已贯通“需求 → 模拟开发 → 检查 → Lead 评审 → 模拟报告”，科技风工作台展示真实入库的状态和事件，并保留连接拓扑。M0 整体未完成，M0-06 尚未开始。见[模拟闭环验收](docs/evidence/M0-05.md)与[状态机验收](docs/evidence/M0-04.md)。
 
 ## 开发环境与实际命令
 
@@ -34,19 +34,19 @@ pnpm start
 
 锁文件生成后的后续安装使用 `pnpm install --frozen-lockfile --ignore-scripts`。如缺少指定 pnpm，应先批准其准备步骤，不静默下载或全局安装。`.npmrc` 默认禁用依赖生命周期脚本，缓存保存在本仓库被忽略的 `.pnpm-store/`。安装时禁用额外 audit 联网，不代表已通过漏洞审计。
 
-| 命令              | 当前实际作用                                          |
-| ----------------- | ----------------------------------------------------- |
-| pnpm env:check    | 构建并运行本地环境检查，版本不兼容时退出 1            |
-| pnpm lint         | ESLint 检查源码/配置，然后检查 Prettier 格式          |
-| pnpm format:check | 只检查格式，保留用户原始方案文件                      |
-| pnpm typecheck    | 检查源码、测试、Vite/Vitest 配置与启动器              |
-| pnpm test         | 离线单元、组件与真实 HTTP 测试；无测试时失败          |
-| pnpm build        | 编译共享包、NestJS 服务端与 React 页面                |
-| pnpm dev          | 构建 domain/shared/db/orchestration/server 并启动两端 |
-| pnpm start        | build 后启动本地预览，不用于部署                      |
-| pnpm db:migrate   | 经当次批准后，显式迁移仓库 data/ 内的 SQLite          |
+| 命令              | 当前实际作用                                                         |
+| ----------------- | -------------------------------------------------------------------- |
+| pnpm env:check    | 构建并运行本地环境检查，版本不兼容时退出 1                           |
+| pnpm lint         | ESLint 检查源码/配置，然后检查 Prettier 格式                         |
+| pnpm format:check | 只检查格式，保留用户原始方案文件                                     |
+| pnpm typecheck    | 检查源码、测试、Vite/Vitest 配置与启动器                             |
+| pnpm test         | 离线单元、组件与真实 HTTP 测试；无测试时失败                         |
+| pnpm build        | 编译共享包、NestJS 服务端与 React 页面                               |
+| pnpm dev          | 构建 domain/shared/db/orchestration/agent-runtimes/server 并启动两端 |
+| pnpm start        | build 后启动本地预览，不用于部署                                     |
+| pnpm db:migrate   | 经当次批准后，显式迁移仓库 data/ 内的 SQLite                         |
 
-使用 `env:check` 避开 pnpm 自带的 `doctor` 命令。目前没有 `test:e2e` 脚本。M0-05 做确定性 Mock 演示，M0-06 做 CI。M0 不需要真实模型密钥；当前没有项目导入、Agent 执行、真实模型或正式交付报告。
+使用 `env:check` 避开 pnpm 自带的 `doctor` 命令。目前没有 `test:e2e` 脚本；M0-05 已完成确定性 Mock 演示，CI 留待 M0-06。M0 不需要真实模型密钥；当前没有项目导入、真实 Agent/模型执行或正式 Owner 交付报告。
 
 ## 本地 SQLite 初始化
 
@@ -60,7 +60,7 @@ pnpm db:migrate
 
 `GET /health/database` 就绪返回 200、`status: ready`、`schemaVersion`、`sqliteVersion`；未就绪返回 503 与 `not_initialized`、`migration_required` 或经脱敏的 `unavailable` 错误码。Web 代理 `/api/health/database` 也可访问。读取不初始化缺失的数据库或自动迁移，SQLite 可能维护 WAL/SHM 辅助文件；原 `/health` 保持 API 连接协议。没有 HTTP 任意 SQL 或迁移入口，当前页面尚未展示数据库就绪状态。
 
-数据库使用内置 `node:sqlite`，实测 Node 22.16.0 / SQLite 3.49.1 / @types/node 22.18.6。**该 Node 版本的 API 仍为实验状态**，保留实际警告；Node 24 未实测，详见 [ADR-009](docs/decisions/ADR-009-node-sqlite.md)。具备六张业务表、事件不可改写触发器，以及迁移 3 的 Run 控制字段与请求唯一索引。工件路径和摘要约束不代表已校验真实文件内容。
+数据库使用内置 `node:sqlite`，实测 Node 22.16.0 / SQLite 3.49.1 / @types/node 22.18.6。**该 Node 版本的 API 仍为实验状态**，保留实际警告；Node 24 未实测，详见 [ADR-009](docs/decisions/ADR-009-node-sqlite.md)。schema 4 具备六张基础业务表、新增 mock_runs、事件不可改写触发器，以及 Run 控制字段与请求唯一索引。M0-05 已校验实际内联报告字节；通用工件路径和摘要约束不代表已校验磁盘文件内容。
 
 ## 状态与审计基础
 
@@ -68,10 +68,20 @@ domain 定义显式动作与角色；orchestration 只依赖领域 Port。SQLite
 
 API 提供 GET /runs/:id、/runs/:id/tasks、/runs/:id/events 和 POST /runs/:id/actions；Web 代理前加 /api。POST 只接受 action、expectedVersion、requestId 与可选 reason。写请求走 Web 同源代理，两层都要求准确本地 Origin、JSON 和窄路径白名单；跨源预检仍只允许读方法。HTTP 身份固定为服务端 local-owner，不能自称 Lead/System/Worker 或提交“验收通过”字段。Owner 可按前置条件执行 plan、pause、block、resume、request_cancel；停止、恢复、验收事实默认拒绝，测试中的模拟通过不代表实际验收引擎已接入。
 
-这些接口只查询已有 Run，尚无创建/导入或 Task 写入口。这是本机单用户信任模型，不是防范其他本地进程的登录认证。已校验审批绑定/有效期与重试次数；审批创建/决定界面、自动调度/恢复、完整执行预算和真实验收引擎仍在后续范围。尚无 Mock/真实 Agent 执行、SSE 或正式报告。
+这些通用工作流接口查询已有 Run；新 Run 只能通过下述专用模拟入口创建，尚无项目导入或通用 Task 写入口。这是本机单用户信任模型，不是防范其他本地进程的登录认证。已校验审批绑定/有效期与重试次数；审批创建/决定界面、自动调度/恢复、完整执行预算和真实验收引擎仍在后续范围。M0-05 已提供 Mock 执行与 SSE；真实 Agent、命令验收和正式 Owner 报告仍未实现。
+
+## 模拟研发闭环（M0-05）
+
+获批迁移到 schema 4 后，打开 **模拟研发**：输入需求并选择正常模拟、开发中断、验证未通过或越权报告被拒。相连阶段和事件时间线只反映服务端已保存状态；可停止模拟、通过 URL 重新打开 Run、查看最近 20 次历史。每个服务最多同时驱动 4 次模拟、保持 4 条 SSE 连接。
+
+独立的 AgentRuntimeAdapter 由 agent-runtimes/mock 实现，编排只使用 domain Port。流程固定一个模拟 Task，不调用模型、Shell，不导入项目或修改文件。固定规则检查明确记录 commandsExecuted=[]、命令退出码为 null。仅内部可信 Lead 能准备模拟报告，Run 完成后才发布；这不代表真实代码交付，也不是正式 Owner 报告。
+
+API 前缀为 /mock-runs（Web 代理加 /api）：POST 创建只接收 goal、scenario、requestId；GET 历史；GET /:id 详情；POST /:id/cancel 只接收 expectedVersion、requestId；GET /:id/stream；GET /:id/report。写请求沿用准确同源 Origin + JSON 边界；POST /:id/report 拒绝本地 Owner，客户端不能自称 Lead/Worker。SSE 通过 afterSeq/Last-Event-ID 补拉已提交事件，不重放副作用，连接关闭释放资源。
+
+模拟报告为 artifacts.kind=mock_report，内容保存于 SQLite 内联 JSON；保存、读取和导出校验实际内容的 SHA-256。相对路径是导出名称，不声称磁盘已有文件；M1 文件工件仍待实现，见 [ADR-011](docs/decisions/ADR-011-mock-runtime-and-inline-report.md)。完成历史重启可查；安全关闭或驱动租约过期时将未完成执行识别为中断，不自动重跑。回退源码时保留数据库和事件。
 
 ## 架构与证据
 
-开发前阅读 [AGENTS.md](AGENTS.md)、[完整实施方案](docs/plan/AI_Engineering_OS_实施开发方案_v1.0.md)、[主提示词](docs/plan/CODEX_MASTER_PROMPT.md)、[M0 任务计划](docs/M0_TASK_PLAN.md)与 [ADR](docs/decisions/ADR-001-local-first.md)。实际记录见 [M0-01](docs/evidence/M0-01.md)、[M0-02](docs/evidence/M0-02.md)、[画布重设计](docs/evidence/M0-02-UI.md)、[M0-03](docs/evidence/M0-03.md)与 [M0-04](docs/evidence/M0-04.md)，保留失败修复历史。每个任务验收后复核并创建本地提交；推送和合并另行授权。
+开发前阅读 [AGENTS.md](AGENTS.md)、[完整实施方案](docs/plan/AI_Engineering_OS_实施开发方案_v1.0.md)、[主提示词](docs/plan/CODEX_MASTER_PROMPT.md)、[M0 任务计划](docs/M0_TASK_PLAN.md)与 [ADR](docs/decisions/ADR-001-local-first.md)。实际记录见 [M0-01](docs/evidence/M0-01.md)、[M0-02](docs/evidence/M0-02.md)、[画布重设计](docs/evidence/M0-02-UI.md)、[M0-03](docs/evidence/M0-03.md)、[M0-04](docs/evidence/M0-04.md)与 [M0-05](docs/evidence/M0-05.md)，保留失败修复历史。每个任务验收后复核并创建本地提交；推送和合并另行授权。
 
 domain 不依赖基础设施；ModelProviderAdapter 与 AgentRuntimeAdapter 独立。状态、权限、验证事实和正式 Lead 报告由服务端控制。未来服务只绑定 127.0.0.1；合并、部署和生产动作不自动执行。

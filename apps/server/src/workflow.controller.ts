@@ -43,10 +43,11 @@ function integer(value: unknown, fallback: number): number {
     throw new WorkflowError('INVALID_COMMAND', 'Pagination must be numeric.');
   return Number(value);
 }
-function respond<T>(operation: () => T): T {
+export function respond<T>(operation: () => T): T {
   try {
     return operation();
   } catch (error) {
+    if (error instanceof HttpException) throw error;
     if (error instanceof WorkflowError)
       throw new HttpException(
         { code: error.code, message: error.message },

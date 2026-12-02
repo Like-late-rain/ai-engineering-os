@@ -58,7 +58,7 @@ export function allowsLocalRequest(request: LocalRequest, config: LocalConfig): 
     request.fetchSite === 'same-site'
   );
 }
-// Only the single local Owner action route accepts writes in M0-04.
+// Explicit Owner actions and simulated runs are the only M0 write routes.
 export function workflowPostStatus(
   path: string,
   origin: unknown,
@@ -66,10 +66,13 @@ export function workflowPostStatus(
   config: LocalConfig,
   proxied = false,
 ): 200 | 403 | 405 | 415 {
-  const route = proxied
-    ? /^\/api\/runs\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\/actions(?:\?.*)?$/
-    : /^\/runs\/[A-Za-z0-9][A-Za-z0-9._-]{0,127}\/actions(?:\?.*)?$/;
-  if (!route.test(path)) return 405;
+  const localPath = proxied ? path.replace(/^\/api(?=\/)/, '') : path;
+  if (proxied && !path.startsWith('/api/')) return 405;
+  const id = '[A-Za-z0-9][A-Za-z0-9._-]{0,127}';
+  const route = new RegExp(
+    `^(?:/runs/${id}/actions|/mock-runs(?:/${id}/(?:cancel|report))?)(?:\\?.*)?$`,
+  );
+  if (!route.test(localPath)) return 405;
   if (origin !== config.webOrigin && origin !== config.apiOrigin) return 403;
   if (typeof contentType !== 'string' || !/^application\/json(?:\s*;.*)?$/i.test(contentType))
     return 415;

@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { ConnectionCanvas } from './ConnectionCanvas.js';
+import { MockWorkbench } from './MockWorkbench.js';
 import { Icon } from './icons.js';
 import { useHealth } from './use-health.js';
 
@@ -13,6 +15,7 @@ const labels = {
 };
 
 export function App() {
+  const [view, setView] = useState<'workflow' | 'connections'>('workflow');
   const { state, retry } = useHealth();
   const label = labels[state.kind];
   return (
@@ -50,17 +53,37 @@ export function App() {
           <div className="heading-copy">
             <div className="workspace-eyebrow">
               <span className="eyebrow-line" />
-              研发控制台
+              本地研发工作区
             </div>
             <h1>研发指挥空间</h1>
-            <p>连接你的工具、智能体与交付流程。</p>
+            <p>从一条模拟需求，观察开发、验证与评审。</p>
           </div>
           <div className="workspace-phase">
-            <span>M0-02</span>
-            <span>仅健康连接</span>
+            <span>M0-05</span>
+            <span>模拟研发闭环</span>
           </div>
         </div>
-        <ConnectionCanvas status={state.kind} />
+        <div className="workspace-views" aria-label="工作台视图">
+          <button
+            type="button"
+            aria-pressed={view === 'workflow'}
+            onClick={() => setView('workflow')}
+          >
+            模拟研发
+          </button>
+          <button
+            type="button"
+            aria-pressed={view === 'connections'}
+            onClick={() => setView('connections')}
+          >
+            连接拓扑
+          </button>
+        </div>
+        {view === 'workflow' ? (
+          <MockWorkbench connected={state.kind === 'online'} />
+        ) : (
+          <ConnectionCanvas status={state.kind} />
+        )}
         <footer className={`connection-dock ${state.kind}`} aria-busy={state.kind === 'checking'}>
           <div className="connection-summary" role="status" aria-live="polite" aria-atomic="true">
             <span className="summary-symbol">

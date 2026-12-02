@@ -10,10 +10,17 @@ import {
 import { HealthController } from './health.controller.js';
 import { databaseHealthController } from './database-health.controller.js';
 import { fileURLToPath } from 'node:url';
-import { createWorkflowStore, type DatabaseScope } from '@ai-engineering-os/db';
-import { WorkflowService } from '@ai-engineering-os/orchestration';
+import {
+  createWorkflowStore,
+  createMockDemoStore,
+  type DatabaseScope,
+} from '@ai-engineering-os/db';
+import { WorkflowService, MockCoordinator } from '@ai-engineering-os/orchestration';
+import { MockAgentRuntime } from '@ai-engineering-os/agent-runtimes';
+import type { AgentRuntimeAdapter } from '@ai-engineering-os/domain';
 import { randomUUID } from 'node:crypto';
 import { workflowController } from './workflow.controller.js';
+import { mockController } from './mock.controller.js';
 
 export async function createApplication(
   config: LocalConfig,
@@ -21,17 +28,37 @@ export async function createApplication(
     repositoryRoot: fileURLToPath(new URL('../../../', import.meta.url)),
     databaseUrl: process.env.DATABASE_URL,
   },
-  workflow = new WorkflowService({
-    store: createWorkflowStore(databaseScope),
-    now: Date.now,
-    newId: randomUUID,
-  }),
+  workflow?: WorkflowService,
+  mockOptions: {
+    pause?: () => Promise<void>;
+    runtime?: AgentRuntimeAdapter;
+    now?: () => number;
+    newId?: () => string;
+  } = {},
 ): Promise<INestApplication> {
+  const pause =
+    mockOptions.pause ??
+    (() =>
+      new Promise<void>((resolve) => {
+        const timer = setTimeout(resolve, 300);
+        timer.unref();
+      }));
+  const mock = new MockCoordinator({
+    store: createMockDemoStore(databaseScope),
+    workflowStore: createWorkflowStore(databaseScope),
+    runtime:
+      mockOptions.runtime ??
+      new MockAgentRuntime({ pause, newId: mockOptions.newId ?? randomUUID }),
+    pause,
+    now: mockOptions.now ?? Date.now,
+    newId: mockOptions.newId ?? randomUUID,
+  });
   @Module({
     controllers: [
       HealthController,
       databaseHealthController(databaseScope),
-      workflowController(workflow),
+      workflowController(workflow ?? mock.workflow),
+      mockController(mock),
     ],
   })
   class AppModule {}

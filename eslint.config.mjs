@@ -101,6 +101,19 @@ export default tseslint.config(
     ],
   ),
   boundary(
+    ['packages/agent-runtimes/src/mock/**/*.ts'],
+    [
+      '@ai-engineering-os/db',
+      '@ai-engineering-os/orchestration',
+      '@ai-engineering-os/model-providers',
+      '@nestjs/*',
+      'node:*',
+      ...builtinModules.filter((name) => !name.startsWith('node:')),
+      'openai',
+      '@openai/*',
+    ],
+  ),
+  boundary(
     ['packages/model-providers/**/*.ts'],
     [
       '@ai-engineering-os/agent-runtimes',

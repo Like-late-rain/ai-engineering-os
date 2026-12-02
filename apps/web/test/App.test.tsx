@@ -5,6 +5,21 @@ import { API_SERVICE, APP_VERSION } from '@ai-engineering-os/shared';
 import { App } from '../src/App.js';
 import { HEALTH_POLL_MS } from '../src/health.js';
 
+function healthFetch(implementation: typeof fetch) {
+  return vi
+    .spyOn(globalThis, 'fetch')
+    .mockImplementation((input, init) =>
+      (typeof input === 'string'
+        ? input
+        : input instanceof URL
+          ? input.href
+          : input.url
+      ).startsWith('/api/mock-runs')
+        ? Promise.resolve(new Response('[]'))
+        : implementation(input, init),
+    );
+}
+
 const reply = () =>
   new Response(
     JSON.stringify({
@@ -24,7 +39,7 @@ afterEach(() => {
 describe('workspace health status', () => {
   it('announces an in-flight check and cancels it on unmount', () => {
     let signal: AbortSignal | null | undefined;
-    vi.spyOn(globalThis, 'fetch').mockImplementation((_input, init) => {
+    healthFetch((_input, init) => {
       signal = init?.signal;
       return new Promise((_resolve, reject) => {
         signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
@@ -38,7 +53,7 @@ describe('workspace health status', () => {
   });
 
   it('displays the real response version', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(reply());
+    healthFetch(() => Promise.resolve(reply()));
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'API 已连接' })).toBeTruthy();
     expect(screen.getByLabelText('API 版本').textContent).toBe(APP_VERSION);
@@ -47,9 +62,10 @@ describe('workspace health status', () => {
   it('replaces success with offline status, removes the version and recovers on retry', async () => {
     vi.useFakeTimers();
     const fetcher = vi
-      .spyOn(globalThis, 'fetch')
+      .fn<typeof fetch>()
       .mockResolvedValueOnce(reply())
       .mockRejectedValueOnce(new Error('private-path-or-token'));
+    healthFetch(fetcher);
     render(<App />);
     await act(async () => {
       await vi.advanceTimersByTimeAsync(0);
@@ -70,7 +86,7 @@ describe('workspace health status', () => {
   });
 
   it('never marks malformed responses online', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
+    healthFetch(() => Promise.resolve(new Response('{}')));
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'API 暂时不可用' })).toBeTruthy();
     expect(screen.getByLabelText('API 版本').textContent).toBe('—');

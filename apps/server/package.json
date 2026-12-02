@@ -18,6 +18,7 @@
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "@ai-engineering-os/domain": "workspace:*",
-    "@ai-engineering-os/orchestration": "workspace:*"
+    "@ai-engineering-os/orchestration": "workspace:*",
+    "@ai-engineering-os/agent-runtimes": "workspace:*"
   }
 }

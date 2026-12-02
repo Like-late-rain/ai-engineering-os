@@ -150,6 +150,7 @@ export function verifySchemaObjects(database: DatabaseSync, version: number): vo
     ...(version >= 1 ? [...requiredTables, ...requiredIndexes] : []),
     ...(version >= 2 ? eventGuards : []),
     ...(version >= 3 ? ['idx_workflow_events_request'] : []),
+    ...(version >= 4 ? ['mock_runs', 'idx_mock_runs_driver'] : []),
   ];
   if (
     expected.some((name) => !objects.has(name)) ||

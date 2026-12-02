@@ -84,6 +84,7 @@ try {
   if (mode === 'dev') {
     await compile('packages/db/tsconfig.json');
     await compile('packages/orchestration/tsconfig.json');
+    await compile('packages/agent-runtimes/tsconfig.json');
     await compile('apps/server/tsconfig.json');
   }
   if (

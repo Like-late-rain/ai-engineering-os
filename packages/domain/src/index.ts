@@ -561,3 +561,4 @@ export function decideTask(
   }
   return { ...task, status, assigneeId, leaseExpiresAt, retryCount, version: task.version + 1 };
 }
+export * from './mock.js';

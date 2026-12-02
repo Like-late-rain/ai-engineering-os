@@ -143,3 +143,4 @@ export class WorkflowService {
     });
   }
 }
+export { MockCoordinator, type MockCoordinatorOptions } from './mock-coordinator.js';

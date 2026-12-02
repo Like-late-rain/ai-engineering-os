@@ -45,7 +45,7 @@ describe('real database readiness HTTP endpoint', () => {
       expect(response.status, `read ${attempt}`).toBe(200);
       expect(await response.json()).toEqual({
         status: 'ready',
-        schemaVersion: 3,
+        schemaVersion: 4,
         sqliteVersion: migrated.sqliteVersion,
       });
     }

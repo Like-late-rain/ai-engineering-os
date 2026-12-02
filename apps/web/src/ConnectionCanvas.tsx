@@ -31,8 +31,7 @@ const nodes: readonly Node[] = [
     id: 'team',
     title: 'AI 团队',
     subtitle: '负责人 / 开发员工',
-    detail:
-      '规划能力，尚未实现。后续将由负责人协调员工；当前没有运行中的 AI 员工，也不会调用模型。',
+    detail: '真实 Agent 团队尚未接入，不会调用模型。可在“模拟研发”查看固定 Mock 流程。',
     planned: true,
   },
   {
@@ -46,7 +45,8 @@ const nodes: readonly Node[] = [
     id: 'verify',
     title: '验证交付',
     subtitle: '测试证据 / 负责人报告',
-    detail: '规划能力，尚未实现。当前没有任务测试结果、交付报告或已完成的研发流程。',
+    detail:
+      '真实命令验证和正式负责人报告尚未接入。可在“模拟研发”查看明确标记的模拟检查与模拟报告。',
     planned: true,
   },
 ];

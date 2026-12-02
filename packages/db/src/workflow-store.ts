@@ -14,10 +14,8 @@ import {
   type WorkflowTransaction,
 } from '@ai-engineering-os/domain';
 import type { DatabaseSync } from 'node:sqlite';
-import { openConnection } from './connection.js';
-import { resolveDatabaseLocation, type DatabaseScope } from './paths.js';
-import { assertManagedOrEmpty, readHistory, verifySchemaObjects } from './migrate.js';
-import { migrations } from './migrations/index.js';
+import type { DatabaseScope } from './paths.js';
+import { withWorkflowDatabase } from './database-access.js';
 
 const corrupt = (): never => {
   throw new WorkflowError('STORAGE_UNAVAILABLE', 'Stored workflow data is invalid.');
@@ -47,7 +45,7 @@ function actor(value: unknown): Actor {
     return corrupt();
   return { id, role };
 }
-function parseEvent(row: Record<string, unknown>): WorkflowEvent {
+export function parseEvent(row: Record<string, unknown>): WorkflowEvent {
   return {
     id: text(row.id),
     runId: text(row.run_id),
@@ -60,7 +58,7 @@ function parseEvent(row: Record<string, unknown>): WorkflowEvent {
     payload: object(row.payload_json),
   };
 }
-function snapshot(database: DatabaseSync, runId: string): Aggregate {
+export function snapshot(database: DatabaseSync, runId: string): Aggregate {
   const row = database.prepare('SELECT * FROM runs WHERE id = ?').get(runId);
   if (!row) throw new WorkflowError('NOT_FOUND', 'Run was not found.');
   if (
@@ -97,7 +95,7 @@ function snapshot(database: DatabaseSync, runId: string): Aggregate {
     });
   return { run, tasks };
 }
-function transactionPort(database: DatabaseSync, runId: string): WorkflowTransaction {
+export function transactionPort(database: DatabaseSync, runId: string): WorkflowTransaction {
   return {
     snapshot: () => snapshot(database, runId),
     findRequest(requestId) {
@@ -209,45 +207,11 @@ function transactionPort(database: DatabaseSync, runId: string): WorkflowTransac
 }
 
 export function createWorkflowStore(scope: DatabaseScope): WorkflowStore {
-  function access<T>(write: boolean, operation: (database: DatabaseSync) => T): T {
-    let database: DatabaseSync | undefined;
-    try {
-      const location = resolveDatabaseLocation(scope);
-      if (!location.exists)
-        throw new WorkflowError(
-          'STORAGE_UNAVAILABLE',
-          'Initialize the managed database explicitly.',
-        );
-      database = openConnection(location.filename, !write);
-      database.exec(write ? 'BEGIN IMMEDIATE' : 'BEGIN');
-      assertManagedOrEmpty(database);
-      const history = readHistory(database);
-      if (history.length !== migrations.length)
-        throw new WorkflowError('STORAGE_UNAVAILABLE', 'The workflow schema is not ready.');
-      verifySchemaObjects(database, history.length);
-      // All writes below are short, synchronous application operations, never Agent SQL.
-      const result = operation(database);
-      if (typeof result === 'object' && result !== null && 'then' in result)
-        throw new WorkflowError('INVALID_COMMAND', 'Workflow transactions must be synchronous.');
-      database.exec(write ? 'COMMIT' : 'ROLLBACK');
-      return result;
-    } catch (error) {
-      if (database?.isTransaction) database.exec('ROLLBACK');
-      if (error instanceof WorkflowError) throw error;
-      throw new WorkflowError(
-        'STORAGE_UNAVAILABLE',
-        'The workflow store could not complete the operation.',
-        { cause: error },
-      );
-    } finally {
-      database?.close();
-    }
-  }
   return {
     transact: <T>(runId: string, operation: (tx: WorkflowTransaction) => T) =>
-      access(true, (database) => operation(transactionPort(database, runId))),
+      withWorkflowDatabase(scope, true, (database) => operation(transactionPort(database, runId))),
     read: (runId, afterSeq, limit) =>
-      access(false, (database) => ({
+      withWorkflowDatabase(scope, false, (database) => ({
         ...snapshot(database, runId),
         events: database
           .prepare('SELECT * FROM workflow_events WHERE run_id=? AND seq>? ORDER BY seq LIMIT ?')

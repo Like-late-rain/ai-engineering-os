@@ -12,7 +12,7 @@ describe('visual connection canvas', () => {
     fireEvent.click(team);
     const details = screen.getByRole('complementary', { name: '节点详情' });
     expect(within(details).getByText('规划能力 · 未启用')).toBeTruthy();
-    expect(within(details).getByText(/当前没有运行中的 AI 员工/)).toBeTruthy();
+    expect(within(details).getByText(/真实 Agent 团队尚未接入/)).toBeTruthy();
     expect(within(details).getAllByRole('button')).toHaveLength(1);
     fireEvent.click(within(details).getByRole('button', { name: '关闭节点详情' }));
     expect(screen.queryByRole('complementary')).toBeNull();

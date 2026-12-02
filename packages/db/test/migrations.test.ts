@@ -16,13 +16,13 @@ describe('real SQLite migrations', () => {
     const scope = fixtureScope();
     expect(readDatabaseHealth(scope)).toEqual({ status: 'not_initialized', schemaVersion: 0 });
     expect(migrateManagedDatabase(scope)).toMatchObject({
-      appliedVersions: [1, 2, 3],
-      schemaVersion: 3,
+      appliedVersions: [1, 2, 3, 4],
+      schemaVersion: 4,
     });
     const health = readDatabaseHealth(scope);
     expect(health).toMatchObject({
       status: 'ready',
-      schemaVersion: 3,
+      schemaVersion: 4,
     });
     if (health.status !== 'ready') throw new Error('Database is not ready.');
     expect(health.sqliteVersion).toMatch(/^\d+\.\d+\.\d+$/);
@@ -57,7 +57,7 @@ describe('real SQLite migrations', () => {
       "INSERT INTO workflow_events(id,run_id,seq,type,actor_json,payload_json,aggregate_version) VALUES ('legacy','r1',1,'fixture','{}','{}',0)",
     );
     const before = database.prepare('SELECT * FROM workflow_events').all();
-    expect(runMigrations(database).appliedVersions).toEqual([3]);
+    expect(runMigrations(database).appliedVersions).toEqual([3, 4]);
     expect(
       database
         .prepare(
@@ -75,7 +75,7 @@ describe('real SQLite migrations', () => {
       runMigrations(database, [
         ...migrations,
         {
-          version: 4,
+          version: 5,
           name: 'failure',
           sql: 'CREATE TABLE failure_sentinel(id INTEGER); INVALID SQL;',
         },
@@ -96,7 +96,7 @@ describe('real SQLite migrations', () => {
     expect(() =>
       runMigrations(database, [
         ...migrations,
-        { version: 4, name: 'failure', sql: 'INVALID SQL;' },
+        { version: 5, name: 'failure', sql: 'INVALID SQL;' },
       ]),
     ).toThrow();
     expect(database.prepare('SELECT version FROM schema_migrations').all()).toEqual([
@@ -117,7 +117,7 @@ describe('real SQLite migrations', () => {
       runMigrations(database, [
         ...migrations,
         {
-          version: 4,
+          version: 5,
           name: 'automatic-rollback',
           sql: `CREATE TABLE failure_sentinel(id INTEGER);
             CREATE TRIGGER abort_transaction BEFORE INSERT ON failure_sentinel
@@ -144,7 +144,7 @@ describe('real SQLite migrations', () => {
     );
     expect(() => runMigrations(database, changed)).toThrow('unchanged prefix');
     expect(database.prepare('SELECT count(*) AS count FROM schema_migrations').get()?.count).toBe(
-      3,
+      4,
     );
   });
 
@@ -153,7 +153,7 @@ describe('real SQLite migrations', () => {
     const database = emptyConnection(scope);
     runMigrations(database, [
       ...migrations,
-      { version: 4, name: 'future', sql: 'CREATE TABLE future_table(id INTEGER) STRICT;' },
+      { version: 5, name: 'future', sql: 'CREATE TABLE future_table(id INTEGER) STRICT;' },
     ]);
     database.close();
     const filename = resolveDatabaseLocation(scope).filename;
@@ -256,7 +256,7 @@ describe('real SQLite migrations', () => {
         return parsed.appliedVersions.length;
       }),
     );
-    expect(results.sort()).toEqual([0, 3]);
-    expect(readDatabaseHealth(scope)).toMatchObject({ status: 'ready', schemaVersion: 3 });
+    expect(results.sort()).toEqual([0, 4]);
+    expect(readDatabaseHealth(scope)).toMatchObject({ status: 'ready', schemaVersion: 4 });
   }, 20000);
 });

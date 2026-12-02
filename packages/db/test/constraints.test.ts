@@ -87,7 +87,7 @@ describe('relational and value constraints', () => {
       database
         .prepare("SELECT name FROM sqlite_schema WHERE type = 'index' AND name LIKE 'idx_%'")
         .all(),
-    ).toHaveLength(4);
+    ).toHaveLength(5);
   });
 
   it('binds approval decisions to a digest and explicit decision metadata', () => {
@@ -195,7 +195,7 @@ describe('append-only audit and migration history', () => {
     const { database } = migratedFixture();
     expect(() => database.exec(sql)).toThrow('append-only');
     expect(database.prepare('SELECT count(*) AS count FROM schema_migrations').get()?.count).toBe(
-      3,
+      4,
     );
   });
 });

@@ -1,10 +1,10 @@
 # M0 任务计划与架构确认
 
-日期：2026-11-30；2026-12-01 更新（Asia/Shanghai）。依据：`AGENTS.md`、`docs/plan/AI_Engineering_OS_实施开发方案_v1.0.md` 全文、`docs/plan/CODEX_MASTER_PROMPT.md` 全文。
+日期：2026-11-30；2026-12-02 更新（Asia/Shanghai）。依据：`AGENTS.md`、`docs/plan/AI_Engineering_OS_实施开发方案_v1.0.md` 全文、`docs/plan/CODEX_MASTER_PROMPT.md` 全文。
 
 ## 当前范围与事实
 
-- 最新任务：**M0-04**，已本地验收，553 项测试通过。M0-01～03 已本地验收，并以 b6778bc 补交基线。本次实现纯领域状态规则、CAS/事务审计、租约/审批/返工条件及有限 Owner HTTP 动作；科技风画布外观保持原样。详见 docs/tasks/M0-04.md 和 docs/evidence/M0-04.md。M0-05～06 未开始，M0 整体未完成。
+- 最新任务：**M0-05**，已本地验收，636 项测试通过。M0-04 已以 0397477 提交，M0-01～03 基线为 b6778bc。本次完成独立 Mock Runtime、固定一个 Task 的服务器流程、SQLite 内联模拟报告、SSE 与科技风可视化工作台；详情见 docs/tasks/M0-05.md 和 docs/evidence/M0-05.md。M0-06 未开始，M0 整体未完成。
 - 首次 M0-01 开始时：分支 `main`，HEAD `0c7d7a1`；只有 `.gitignore` 已跟踪。`AGENTS.md`、使用说明及 `docs/plan/` 是用户已有的未跟踪资料，保留原文，不代为提交。
 - 工作分支：`codex/m0-01-foundation`。Owner 于 2026-12-01 要求每次任务完成后提交代码：先核对变更与验收结果，再创建本地 Git commit 并报告 SHA；不自动合并或推送。先补交已验收的 M0-01～03 基线，再按任务分别提交。
 - 实测环境：macOS / Darwin arm64；Node `22.16.0`；npm `10.9.2`；pnpm `10.26.2`；Corepack `0.32.0`；Git `2.50.1 (Apple Git-155)`。
@@ -31,7 +31,7 @@ packages/verification    真实命令验收（M1，不提前创建）
 packages/tracing         后续专用审计/脱敏模块，M0 审计随 DB 实现
 packages/memory          M1/M2 按阶段启用
 packages/evaluation      M1/M2 按阶段启用
-docs/decisions           ADR-001～007
+docs/decisions           ADR-001～011
 docs/evidence            实际检查记录
 ```
 
@@ -143,13 +143,14 @@ M0-04 将行版本 CAS 更新与事件 seq 分配放在同一写事务；同一�
 - **实现**：domain/orchestration 独立内部包，db 的同步 WorkflowStore Port；迁移 3 追加 Run 恢复/取消字段和 requestId 唯一索引。固定服务端 Owner 的有限 HTTP 动作，400/403/404/409/503 错误映射；没有创建 Run、Task 写入口或正式报告。
 - **边界**：验证/安全停止/恢复事实默认拒绝；测试注入的 simulated 门禁不等于真实执行。审批创建/决定、自动调度/恢复、完整执行预算、SSE、Mock 和真实 Runtime 尚未实现。
 
-## M0-05 — 明确标识的 Mock Runtime 闭环（未开始）
+## M0-05 — 明确标识的 Mock Runtime 闭环（已完成本地验收）
 
 - **Goal / DoD**：固定场景从需求到模拟报告在 UI 可见，事件真实入库、重启可查；故障注入阻断成功。Mock 与运行时 Port 契约一致，Provider Port 保持独立。
-- **文件**：packages/agent-runtimes/mock/\*\*、domain Runtime Port、orchestration Mock 流程、server HTTP/SSE、web 时间线/模拟报告。
-- **验收命令**：四项检查；离线 Runtime 契约测试（事件、取消、故障）；API/SQLite 重启持久性测试；序号断线补拉无重复；Worker 不能提交正式报告的服务端拒绝测试；本地浏览器演示。E2E 依赖另行批准后再安装。
+- **文件**：packages/agent-runtimes/src/mock/\*\*、domain Runtime Port、orchestration Mock 流程、server HTTP/SSE、web 时间线/模拟报告。
+- **验收命令**：四项检查；离线 Runtime 契约测试（事件、取消、故障）；API/SQLite 重启持久性测试；序号断线补拉无重复；Worker 不能提交正式报告的服务端拒绝测试；本地浏览器演示。未新增第三方包或浏览器依赖。
 - **风险**：把模拟测试误称真实验收；UI 和 artifact 明示 simulated，不伪造命令 exit code；Mock 无 Shell、无模型、无真实工作区写操作。M1 才做真实 LeadGate 与工具证据。
 - **回滚**：禁用 Mock 启动入口，保留既有事件/工件，回退本任务代码。
+- **状态**：lint/typecheck/test/build 退出 0，636 项测试/23 个文件通过。默认库迁移 4 后重跑无新增；浏览器成功 22 条事件、验证失败 19 条、停止 6 条，全部保留。模拟报告真实内联存储并校验导出字节摘要；375/690/1600 CSS 像素无横向溢出。独立包契约、SQLite/HTTP 重启、并发驱动、越权拒绝与 SSE 补拉均已验证，见 docs/evidence/M0-05.md。Node 24、全新环境和远端 CI 仍未验证。
 
 ## M0-06 — CI、覆盖与干净安装文档（未开始）
 
@@ -161,6 +162,6 @@ M0-04 将行版本 CAS 更新与事件 seq 分配放在同一写事务；同一�
 
 ## 当前脚本与最终验收门槛
 
-当前 package.json 提供已实现命令：`dev`、`start`、`env:check`、`lint`、`format:check`、`typecheck`、`test`、`build`、`db:migrate`。dev 构建 domain/shared/db/orchestration/server 并启动 API 与 Vite，start 在 build 后启动本地预览；服务端或包源码更改需要重启，前端由 Vite 更新。db:migrate 只在当次获批后显式执行，服务启动不自动迁移。`test:e2e` 尚未实现，不创建 echo 成功的占位命令。
+当前 package.json 提供已实现命令：`dev`、`start`、`env:check`、`lint`、`format:check`、`typecheck`、`test`、`build`、`db:migrate`。dev 构建 domain/shared/db/orchestration/agent-runtimes/server 并启动 API 与 Vite，start 在 build 后启动本地预览；服务端或包源码更改需要重启，前端由 Vite 更新。db:migrate 只在当次获批后显式执行，服务启动不自动迁移。`test:e2e` 尚未实现，不创建 echo 成功的占位命令。
 
 只有干净环境安装/启动、前后端/SQLite 联通、Mock 流程 UI 可见、事件重启可查、非法转换拒绝、四项检查全部通过，才能标记 **M0 完成**。任一任务 PARTIAL 不推进下一任务。M0 未验收前不开始 M1；M1 未验收前不开始 M2。
