@@ -15,3 +15,7 @@ CI 使用最小只读权限、固定官方 Action 提交、冻结锁文件及禁
 干净目录首次 lint 揭示公共 Workspace 声明尚未构建时的真实类型解析失败（1582 项）。lint 与已有 typecheck/test 一样先构建内部依赖声明，再执行 ESLint；不通过关闭类型规则或依赖预热缓存修复。
 
 本地结果：Node 22.16.0 与独立 Node 24.23.0 均通过 640 项测试和覆盖率门槛，dev/preview 隔离库重启证据可查。全局行覆盖率 85.30%、分支 80.60%，关键组全部通过；本地故意失败及不足覆盖均退出 1。远端仓库当前 main 未保护、运行数 0，本任务没有改动这些设置。
+
+远端验收追加：WAL并发初始化缺陷修复后增加到647项。macos-latest 的 Node24 单元长时间未分配 runner，随后取消；仅重试该单元后仍排队。因此依据官方 runner-images 当前支持清单，将 macOS 基线固定为标准 macos-15，避免 latest 别名漂移，保留 Linux/macOS × Node22/24 全部四格和相同检查门槛。所有已观察运行与基础设施重试均保留在 M0-06 证据中；旧 latest 上的三格通过不代替新的完整矩阵。
+
+官方镜像清单：https://github.com/actions/runner-images#available-images 。该选择不改变发布权限、分支保护或任何应用安全规则。
