@@ -1,0 +1,30 @@
+{
+  "task": "M0-04",
+  "dev": {
+    "chunk_id": "b9a003",
+    "wall_time_seconds": 5.002382125,
+    "session_id": 12629,
+    "original_token_count": 113,
+    "output": "\r\n> ai-engineering-os@0.0.0 dev /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\r\n> node scripts/serve.mjs dev\r\n\r\nLocal workspace: http://127.0.0.1:3000 (Ctrl+C stops both services)\r\n(node:76218) ExperimentalWarning: SQLite is an experimental feature and might change at any time\r\n(Use `node --trace-warnings ...` to show where the warning was created)\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\u001b[1;1H\u001b[0J\r\n  VITE v7.3.8  ready in 130 ms\r\n\r\n  ➜  Local:   http://127.0.0.1:3000/\r\n  ➜  press h + enter to show help\r\nAPI ready: http://127.0.0.1:3100/health\r\n"
+  },
+  "http": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "d42c4a",
+      "wall_time_seconds": 0.000009625,
+      "exit_code": 0,
+      "original_token_count": 167,
+      "output": "{\n  \"exitCode\": 0,\n  \"results\": [\n    {\n      \"url\": \"http://127.0.0.1:3100/health/database\",\n      \"status\": 200,\n      \"body\": {\n        \"status\": \"ready\",\n        \"schemaVersion\": 3,\n        \"sqliteVersion\": \"3.49.1\"\n      }\n    },\n    {\n      \"url\": \"http://127.0.0.1:3000/api/health/database\",\n      \"status\": 200,\n      \"body\": {\n        \"status\": \"ready\",\n        \"schemaVersion\": 3,\n        \"sqliteVersion\": \"3.49.1\"\n      }\n    },\n    {\n      \"name\": \"forged-role\",\n      \"status\": 400,\n      \"body\": {\n        \"code\": \"INVALID_COMMAND\",\n        \"message\": \"Only action, expectedVersion, requestId and an optional reason are accepted.\"\n      }\n    }\n  ]\n}\n"
+    }
+  },
+  "listeners": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "f9805b",
+      "wall_time_seconds": 0.019165916,
+      "exit_code": 0,
+      "original_token_count": 65,
+      "output": "COMMAND   PID      USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    76218 yuechunyu   14u  IPv4 0x632273816a8e1471      0t0  TCP 127.0.0.1:3100 (LISTEN)\nnode    76219 yuechunyu   15u  IPv4 0xfed9029150693323      0t0  TCP 127.0.0.1:3000 (LISTEN)\n"
+    }
+  }
+}

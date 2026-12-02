@@ -1,0 +1,2431 @@
+{
+  "task": "M0-06",
+  "authorized": "Owner explicitly approved publishing both acceptance draft PRs, observing CI and closing the negative PR without merging or deleting branches.",
+  "positivePR": "https://github.com/Like-late-rain/ai-engineering-os/pull/1",
+  "negativePR": "https://github.com/Like-late-rain/ai-engineering-os/pull/2",
+  "baseline": {
+    "id": 46873207728,
+    "url": "https://github.com/Like-late-rain/ai-engineering-os/actions/runs/46873207728",
+    "headSha": "5576f0fad8cd4c05369e27bb985db3b33eba789c",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "createdAt": "2026-12-02T11:38:33Z",
+    "updatedAt": "2026-12-02T11:46:38Z",
+    "jobs": [
+      {
+        "id": 143432535346,
+        "name": "checks (ubuntu-latest, Node 24.x)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install frozen dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Record actual environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Test state, security, storage, UI and adapter contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Enforce coverage thresholds",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Verify isolated development launcher and persistence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Verify isolated preview launcher and persistence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Preserve only coverage and isolated acceptance logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "Post Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ],
+        "logFacts": {
+          "jobId": 143432535346,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": [
+            "node: v24.22.3",
+            " Test Files  23 passed (23)",
+            "      Tests  640 passed (640)",
+            " Test Files  23 passed (23)",
+            "      Tests  640 passed (640)",
+            "All files          |   83.02 |     80.6 |   83.42 |    85.3 |                   ",
+            "  \"node\": \"v24.22.3\",",
+            "    \"sqliteVersion\": \"3.54.1\"",
+            "  \"node\": \"v24.22.3\",",
+            "    \"sqliteVersion\": \"3.54.1\""
+          ]
+        }
+      },
+      {
+        "id": 143432535878,
+        "name": "checks (macos-latest, Node 22.16.0)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install frozen dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Record actual environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Test state, security, storage, UI and adapter contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Enforce coverage thresholds",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Verify isolated development launcher and persistence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Verify isolated preview launcher and persistence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Preserve only coverage and isolated acceptance logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "Post Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ],
+        "logFacts": {
+          "jobId": 143432535878,
+          "os": ["macOS", "26.7.2", "25G332"],
+          "facts": [
+            "node: v22.16.0",
+            " Test Files  23 passed (23)",
+            "      Tests  640 passed (640)",
+            " Test Files  23 passed (23)",
+            "      Tests  640 passed (640)",
+            "All files          |   83.02 |     80.6 |   83.42 |    85.3 |                   ",
+            "  \"node\": \"v22.16.0\",",
+            "    \"sqliteVersion\": \"3.49.1\"",
+            "  \"node\": \"v22.16.0\",",
+            "    \"sqliteVersion\": \"3.49.1\""
+          ]
+        }
+      },
+      {
+        "id": 143432535995,
+        "name": "checks (ubuntu-latest, Node 22.16.0)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install frozen dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Record actual environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Test state, security, storage, UI and adapter contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Enforce coverage thresholds",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Verify isolated development launcher and persistence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Verify isolated preview launcher and persistence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Preserve only coverage and isolated acceptance logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "Post Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ],
+        "logFacts": {
+          "jobId": 143432535995,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": [
+            "node: v22.16.0",
+            " Test Files  23 passed (23)",
+            "      Tests  640 passed (640)",
+            " Test Files  23 passed (23)",
+            "      Tests  640 passed (640)",
+            "All files          |   83.02 |     80.6 |   83.42 |    85.3 |                   ",
+            "  \"node\": \"v22.16.0\",",
+            "    \"sqliteVersion\": \"3.49.1\"",
+            "  \"node\": \"v22.16.0\",",
+            "    \"sqliteVersion\": \"3.49.1\""
+          ]
+        }
+      },
+      {
+        "id": 143432536034,
+        "name": "checks (macos-latest, Node 24.x)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install frozen dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Record actual environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Test state, security, storage, UI and adapter contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Enforce coverage thresholds",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Verify isolated development launcher and persistence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Verify isolated preview launcher and persistence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Preserve only coverage and isolated acceptance logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          },
+          {
+            "name": "Post Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ],
+        "logFacts": {
+          "jobId": 143432536034,
+          "os": ["macOS", "26.7.2", "25G332"],
+          "facts": [
+            "node: v24.22.3",
+            " Test Files  23 passed (23)",
+            "      Tests  640 passed (640)",
+            " Test Files  23 passed (23)",
+            "      Tests  640 passed (640)",
+            "All files          |   83.02 |     80.6 |   83.42 |    85.3 |                   ",
+            "  \"node\": \"v24.22.3\",",
+            "    \"sqliteVersion\": \"3.54.1\"",
+            "  \"node\": \"v24.22.3\",",
+            "    \"sqliteVersion\": \"3.54.1\""
+          ]
+        }
+      },
+      {
+        "id": 143437077063,
+        "name": "M0 required checks",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Require every matrix job to succeed",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          }
+        ],
+        "logFacts": {
+          "jobId": 143437077063,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": []
+        }
+      }
+    ]
+  },
+  "negative": {
+    "id": 46873310635,
+    "url": "https://github.com/Like-late-rain/ai-engineering-os/actions/runs/46873310635",
+    "headSha": "49737e9a3f993a653fc3a50543c2edc469ba45f4",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "attempt": 1,
+    "createdAt": "2026-12-02T11:39:12Z",
+    "updatedAt": "2026-12-02T11:40:56Z",
+    "jobs": [
+      {
+        "id": 143432902873,
+        "name": "checks (macos-latest, Node 22.16.0)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install frozen dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Record actual environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Test state, security, storage, UI and adapter contracts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 9
+          },
+          {
+            "name": "Enforce coverage thresholds",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11
+          },
+          {
+            "name": "Verify isolated development launcher and persistence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Verify isolated preview launcher and persistence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 13
+          },
+          {
+            "name": "Preserve only coverage and isolated acceptance logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Set up Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 27
+          },
+          {
+            "name": "Post Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ],
+        "logFacts": {
+          "jobId": 143432902873,
+          "os": ["macOS", "26.7.2", "25G332"],
+          "facts": [
+            "node: v22.16.0",
+            "\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 2 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+            " FAIL  packages/tooling/test/m0-06-intentional-failure.test.ts > intentionally rejects a failing change for M0-06 acceptance",
+            " Test Files  2 failed | 22 passed (24)",
+            "      Tests  2 failed | 639 passed (641)",
+            "##[error]Process completed with exit code 1."
+          ]
+        }
+      },
+      {
+        "id": 143432903286,
+        "name": "checks (macos-latest, Node 24.x)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install frozen dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Record actual environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Test state, security, storage, UI and adapter contracts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 9
+          },
+          {
+            "name": "Enforce coverage thresholds",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11
+          },
+          {
+            "name": "Verify isolated development launcher and persistence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Verify isolated preview launcher and persistence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 13
+          },
+          {
+            "name": "Preserve only coverage and isolated acceptance logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Set up Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 27
+          },
+          {
+            "name": "Post Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ],
+        "logFacts": {
+          "jobId": 143432903286,
+          "os": ["macOS", "26.7.2", "25G332"],
+          "facts": [
+            "node: v24.22.3",
+            "\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+            " FAIL  packages/tooling/test/m0-06-intentional-failure.test.ts > intentionally rejects a failing change for M0-06 acceptance",
+            " Test Files  1 failed | 23 passed (24)",
+            "      Tests  1 failed | 640 passed (641)",
+            "##[error]Process completed with exit code 1."
+          ]
+        }
+      },
+      {
+        "id": 143432903445,
+        "name": "checks (ubuntu-latest, Node 22.16.0)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install frozen dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Record actual environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Test state, security, storage, UI and adapter contracts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 9
+          },
+          {
+            "name": "Enforce coverage thresholds",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11
+          },
+          {
+            "name": "Verify isolated development launcher and persistence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Verify isolated preview launcher and persistence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 13
+          },
+          {
+            "name": "Preserve only coverage and isolated acceptance logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Set up Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 27
+          },
+          {
+            "name": "Post Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ],
+        "logFacts": {
+          "jobId": 143432903445,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": [
+            "node: v22.16.0",
+            "\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+            " FAIL  packages/tooling/test/m0-06-intentional-failure.test.ts > intentionally rejects a failing change for M0-06 acceptance",
+            " Test Files  1 failed | 23 passed (24)",
+            "      Tests  1 failed | 640 passed (641)",
+            "##[error]Process completed with exit code 1."
+          ]
+        }
+      },
+      {
+        "id": 143432903863,
+        "name": "checks (ubuntu-latest, Node 24.x)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install frozen dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Record actual environment",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Lint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Typecheck",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Test state, security, storage, UI and adapter contracts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 9
+          },
+          {
+            "name": "Enforce coverage thresholds",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 10
+          },
+          {
+            "name": "Build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11
+          },
+          {
+            "name": "Verify isolated development launcher and persistence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 12
+          },
+          {
+            "name": "Verify isolated preview launcher and persistence",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 13
+          },
+          {
+            "name": "Preserve only coverage and isolated acceptance logs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Set up pinned pnpm without dependency installation or cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Post Set up Node",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 27
+          },
+          {
+            "name": "Post Check out source without retained credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29
+          }
+        ],
+        "logFacts": {
+          "jobId": 143432903863,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": [
+            "node: v24.22.3",
+            "\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+            " FAIL  packages/tooling/test/m0-06-intentional-failure.test.ts > intentionally rejects a failing change for M0-06 acceptance",
+            " Test Files  1 failed | 23 passed (24)",
+            "      Tests  1 failed | 640 passed (641)",
+            "##[error]Process completed with exit code 1."
+          ]
+        }
+      },
+      {
+        "id": 143433818015,
+        "name": "M0 required checks",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Require every matrix job to succeed",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 2
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          }
+        ],
+        "logFacts": {
+          "jobId": 143433818015,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": ["##[error]Process completed with exit code 1."]
+        }
+      }
+    ]
+  },
+  "negativeClosed": true,
+  "negativeMerged": false,
+  "negativeOnlyAdditionalFile": "packages/tooling/test/m0-06-intentional-failure.test.ts",
+  "unexpectedNegativeFailure": {
+    "jobId": 143432902873,
+    "test": "serializes two processes migrating the same fresh database",
+    "sqliteErrcode": 5,
+    "cause": "Concurrent WAL mode setup returned immediate SQLITE_BUSY",
+    "fixCommit": "e048793709cd678aff5aefd972df86dbbd733c83",
+    "expectedFailure": false,
+    "fixedBy": "5ebfd771558117f044323c035e11807cfa2b1da8",
+    "regressionVerified": true
+  },
+  "fixedImplementationRun": {
+    "id": 46879065272,
+    "url": "https://github.com/Like-late-rain/ai-engineering-os/actions/runs/46879065272",
+    "headSha": "5ebfd771558117f044323c035e11807cfa2b1da8",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-02T12:14:15Z",
+    "updatedAt": "2026-12-02T12:17:22Z",
+    "jobs": [
+      {
+        "id": 143453002350,
+        "name": "checks (ubuntu-latest, Node 24.x)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Check out source without retained credentials": "success",
+          "Set up Node": "success",
+          "Set up pinned pnpm without dependency installation or cache": "success",
+          "Install frozen dependencies without lifecycle scripts": "success",
+          "Record actual environment": "success",
+          "Lint": "success",
+          "Typecheck": "success",
+          "Test state, security, storage, UI and adapter contracts": "success",
+          "Enforce coverage thresholds": "success",
+          "Build": "success",
+          "Verify isolated development launcher and persistence": "success",
+          "Verify isolated preview launcher and persistence": "success",
+          "Preserve only coverage and isolated acceptance logs": "success",
+          "Post Set up pinned pnpm without dependency installation or cache": "success",
+          "Post Set up Node": "success",
+          "Post Check out source without retained credentials": "success",
+          "Complete job": "success"
+        },
+        "logFacts": {
+          "jobId": 143453002350,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": [
+            "node: v24.22.3",
+            " Test Files  24 passed (24)",
+            "      Tests  647 passed (647)",
+            " Test Files  24 passed (24)",
+            "      Tests  647 passed (647)",
+            "All files          |   83.19 |    80.77 |   83.47 |   85.45 |                   ",
+            "  \"node\": \"v24.22.3\",",
+            "    \"sqliteVersion\": \"3.54.1\"",
+            "  \"node\": \"v24.22.3\",",
+            "    \"sqliteVersion\": \"3.54.1\""
+          ]
+        }
+      },
+      {
+        "id": 143453002838,
+        "name": "checks (macos-15, Node 24.x)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Check out source without retained credentials": "success",
+          "Set up Node": "success",
+          "Set up pinned pnpm without dependency installation or cache": "success",
+          "Install frozen dependencies without lifecycle scripts": "success",
+          "Record actual environment": "success",
+          "Lint": "success",
+          "Typecheck": "success",
+          "Test state, security, storage, UI and adapter contracts": "success",
+          "Enforce coverage thresholds": "success",
+          "Build": "success",
+          "Verify isolated development launcher and persistence": "success",
+          "Verify isolated preview launcher and persistence": "success",
+          "Preserve only coverage and isolated acceptance logs": "success",
+          "Post Set up pinned pnpm without dependency installation or cache": "success",
+          "Post Set up Node": "success",
+          "Post Check out source without retained credentials": "success",
+          "Complete job": "success"
+        },
+        "logFacts": {
+          "jobId": 143453002838,
+          "os": ["macOS", "15.8.2", "24H232"],
+          "facts": [
+            "node: v24.22.3",
+            " Test Files  24 passed (24)",
+            "      Tests  647 passed (647)",
+            " Test Files  24 passed (24)",
+            "      Tests  647 passed (647)",
+            "All files          |   83.19 |    80.77 |   83.47 |   85.45 |                   ",
+            "  \"node\": \"v24.22.3\",",
+            "    \"sqliteVersion\": \"3.54.1\"",
+            "  \"node\": \"v24.22.3\",",
+            "    \"sqliteVersion\": \"3.54.1\""
+          ]
+        }
+      },
+      {
+        "id": 143453002861,
+        "name": "checks (macos-15, Node 22.16.0)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Check out source without retained credentials": "success",
+          "Set up Node": "success",
+          "Set up pinned pnpm without dependency installation or cache": "success",
+          "Install frozen dependencies without lifecycle scripts": "success",
+          "Record actual environment": "success",
+          "Lint": "success",
+          "Typecheck": "success",
+          "Test state, security, storage, UI and adapter contracts": "success",
+          "Enforce coverage thresholds": "success",
+          "Build": "success",
+          "Verify isolated development launcher and persistence": "success",
+          "Verify isolated preview launcher and persistence": "success",
+          "Preserve only coverage and isolated acceptance logs": "success",
+          "Post Set up pinned pnpm without dependency installation or cache": "success",
+          "Post Set up Node": "success",
+          "Post Check out source without retained credentials": "success",
+          "Complete job": "success"
+        },
+        "logFacts": {
+          "jobId": 143453002861,
+          "os": ["macOS", "15.8.2", "24H232"],
+          "facts": [
+            "node: v22.16.0",
+            " Test Files  24 passed (24)",
+            "      Tests  647 passed (647)",
+            " Test Files  24 passed (24)",
+            "      Tests  647 passed (647)",
+            "All files          |   83.19 |    80.77 |   83.47 |   85.45 |                   ",
+            "  \"node\": \"v22.16.0\",",
+            "    \"sqliteVersion\": \"3.49.1\"",
+            "  \"node\": \"v22.16.0\",",
+            "    \"sqliteVersion\": \"3.49.1\""
+          ]
+        }
+      },
+      {
+        "id": 143453002904,
+        "name": "checks (ubuntu-latest, Node 22.16.0)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Check out source without retained credentials": "success",
+          "Set up Node": "success",
+          "Set up pinned pnpm without dependency installation or cache": "success",
+          "Install frozen dependencies without lifecycle scripts": "success",
+          "Record actual environment": "success",
+          "Lint": "success",
+          "Typecheck": "success",
+          "Test state, security, storage, UI and adapter contracts": "success",
+          "Enforce coverage thresholds": "success",
+          "Build": "success",
+          "Verify isolated development launcher and persistence": "success",
+          "Verify isolated preview launcher and persistence": "success",
+          "Preserve only coverage and isolated acceptance logs": "success",
+          "Post Set up pinned pnpm without dependency installation or cache": "success",
+          "Post Set up Node": "success",
+          "Post Check out source without retained credentials": "success",
+          "Complete job": "success"
+        },
+        "logFacts": {
+          "jobId": 143453002904,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": [
+            "node: v22.16.0",
+            " Test Files  24 passed (24)",
+            "      Tests  647 passed (647)",
+            " Test Files  24 passed (24)",
+            "      Tests  647 passed (647)",
+            "All files          |   83.19 |    80.77 |   83.47 |   85.45 |                   ",
+            "  \"node\": \"v22.16.0\",",
+            "    \"sqliteVersion\": \"3.49.1\"",
+            "  \"node\": \"v22.16.0\",",
+            "    \"sqliteVersion\": \"3.49.1\""
+          ]
+        }
+      },
+      {
+        "id": 143454700130,
+        "name": "M0 required checks",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": {
+          "Set up job": "success",
+          "Require every matrix job to succeed": "success",
+          "Complete job": "success"
+        },
+        "logFacts": {
+          "jobId": 143454700130,
+          "os": ["Ubuntu", "26.04.1", "LTS"],
+          "facts": ["  CHECKS_RESULT: success"]
+        }
+      }
+    ]
+  },
+  "status": "PASS",
+  "M0Accepted": true,
+  "notes": [
+    "Initial 640-test green baseline retained for history.",
+    "Negative macOS22 also exposed one real WAL race; it was not counted as expected and was fixed before final acceptance.",
+    "Latest macOS26 runner allocation did not execute Node24 code; retry remained queued. Final full matrix uses officially supported standard macos-15.",
+    "A green CI gate is not branch-protection enforcement; main remains unmerged and unprotected.",
+    "Raw logs retained locally under ignored data/m0-06-tools/remote-logs; public evidence includes results, hashes and links only."
+  ],
+  "officialRunnerImages": "https://github.com/actions/runner-images#available-images",
+  "localAfterWalFix": {
+    "checks": [
+      {
+        "name": "lint",
+        "command": ["pnpm", "lint"],
+        "exitCode": 0,
+        "seconds": 9.71,
+        "output": "\n> ai-engineering-os@0.0.0 lint /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os\n> pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && eslint . && prettier --check .\n\n\n> @ai-engineering-os/domain@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/domain\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/db@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/db\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/orchestration@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/orchestration\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/agent-runtimes@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/agent-runtimes\n> tsc -p tsconfig.json\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+      },
+      {
+        "name": "typecheck",
+        "command": ["pnpm", "typecheck"],
+        "exitCode": 0,
+        "seconds": 9.9,
+        "output": "\n> ai-engineering-os@0.0.0 typecheck /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os\n> pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && tsc --noEmit && pnpm -r typecheck\n\n\n> @ai-engineering-os/domain@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/domain\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/db@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/db\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/orchestration@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/orchestration\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/agent-runtimes@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/agent-runtimes\n> tsc -p tsconfig.json\n\nScope: 8 of 9 workspace projects\npackages/domain typecheck$ tsc --noEmit -p tsconfig.json\npackages/tooling typecheck$ tsc --noEmit -p tsconfig.json\npackages/domain typecheck: Done\npackages/tooling typecheck: Done\npackages/agent-runtimes typecheck$ tsc --noEmit -p tsconfig.json\npackages/orchestration typecheck$ tsc --noEmit -p tsconfig.json\npackages/shared typecheck$ tsc --noEmit -p tsconfig.json\npackages/agent-runtimes typecheck: Done\npackages/shared typecheck: Done\npackages/orchestration typecheck: Done\npackages/db typecheck$ tsc --noEmit -p tsconfig.json\napps/web typecheck$ tsc --noEmit\npackages/db typecheck: Done\napps/web typecheck: Done\napps/server typecheck$ tsc --noEmit -p tsconfig.check.json\napps/server typecheck: Done\n"
+      },
+      {
+        "name": "test",
+        "command": ["pnpm", "test"],
+        "exitCode": 0,
+        "seconds": 9.58,
+        "output": "\n> ai-engineering-os@0.0.0 test /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os\n> pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && vitest run\n\n\n> @ai-engineering-os/domain@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/domain\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/db@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/db\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/orchestration@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/orchestration\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/agent-runtimes@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/agent-runtimes\n> tsc -p tsconfig.json\n\n\n RUN  v4.0.18 /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os\n\n(node:76238) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76241) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76234) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76239) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76235) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 packages/db/test/workflow.test.ts (26 tests) 577ms\n \u2713 packages/db/test/migrations.test.ts (20 tests) 657ms\n(node:76271) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76274) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 packages/tooling/test/boundaries.test.ts (33 tests) 953ms\n     \u2713 rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  889ms\n \u2713 apps/web/test/canvas.test.tsx (5 tests) 334ms\n \u2713 packages/db/test/constraints.test.ts (37 tests) 452ms\n \u2713 apps/web/test/App.test.tsx (4 tests) 349ms\n(node:76277) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 apps/server/test/database-health.test.ts (3 tests) 281ms\n \u2713 apps/server/test/workflow.test.ts (17 tests) 790ms\n     \u2713 creates a real atomic transition with the fixed server Owner and exposes persisted reads  370ms\n(node:76278) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 apps/web/test/MockWorkbench.test.tsx (10 tests) 574ms\n \u2713 packages/db/test/paths.test.ts (25 tests) 27ms\n \u2713 apps/web/test/vite-config.test.ts (5 tests) 179ms\n \u2713 packages/db/test/journal.test.ts (4 tests) 119ms\n \u2713 packages/domain/test/policy.test.ts (277 tests) 34ms\n \u2713 packages/shared/test/local-http.test.ts (35 tests) 5ms\n(node:76276) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 packages/tooling/test/environment.test.ts (26 tests) 3ms\n \u2713 packages/agent-runtimes/test/mock.contract.test.ts (17 tests) 5ms\n \u2713 packages/shared/test/health.test.ts (14 tests) 5ms\n \u2713 packages/shared/test/mock.test.ts (16 tests) 5ms\n \u2713 packages/shared/test/workflow-http.test.ts (18 tests) 3ms\n \u2713 packages/db/test/mock-flow.test.ts (21 tests) 1841ms\n \u2713 apps/server/test/health.test.ts (12 tests) 152ms\n \u2713 apps/web/test/health.test.ts (7 tests) 9ms\n \u2713 apps/web/test/mock-api.test.ts (3 tests) 6ms\n \u2713 apps/server/test/mock.test.ts (12 tests) 4899ms\n     \u2713 creates a simulation, saves a Lead-only report and verifies the exported bytes  571ms\n     \u2713 bounds streams and releases their resources after disconnect  3113ms\n\n Test Files  24 passed (24)\n      Tests  647 passed (647)\n   Start at  19:49:33\n   Duration  5.84s (transform 1.40s, setup 0ms, import 4.79s, tests 12.26s, environment 2.80s)\n\n"
+      },
+      {
+        "name": "coverage",
+        "command": ["pnpm", "test:coverage"],
+        "exitCode": 0,
+        "seconds": 9.96,
+        "output": "\n> ai-engineering-os@0.0.0 test:coverage /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os\n> pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && vitest run --coverage\n\n\n> @ai-engineering-os/domain@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/domain\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/db@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/db\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/orchestration@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/orchestration\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/agent-runtimes@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os/packages/agent-runtimes\n> tsc -p tsconfig.json\n\n\n RUN  v4.0.18 /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os\n      Coverage enabled with v8\n\n(node:76524) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76521) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76517) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76520) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76522) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76518) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 packages/db/test/constraints.test.ts (37 tests) 455ms\n \u2713 packages/db/test/workflow.test.ts (26 tests) 657ms\n(node:76532) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 packages/db/test/migrations.test.ts (20 tests) 1036ms\n     \u2713 rejects unknown future history without rewriting the database  521ms\n \u2713 apps/web/test/App.test.tsx (4 tests) 556ms\n \u2713 apps/server/test/workflow.test.ts (17 tests) 784ms\n \u2713 packages/tooling/test/boundaries.test.ts (33 tests) 1267ms\n     \u2713 rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  1134ms\n(node:76590) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 apps/web/test/vite-config.test.ts (5 tests) 159ms\n \u2713 apps/server/test/database-health.test.ts (3 tests) 277ms\n \u2713 apps/web/test/MockWorkbench.test.tsx (10 tests) 960ms\n     \u2713 refreshes a stale cancellation version once without creating a different request  310ms\n \u2713 packages/domain/test/policy.test.ts (277 tests) 17ms\n \u2713 packages/db/test/journal.test.ts (4 tests) 113ms\n(node:76589) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:76593) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n \u2713 packages/db/test/paths.test.ts (25 tests) 29ms\n \u2713 apps/web/test/canvas.test.tsx (5 tests) 425ms\n \u2713 packages/shared/test/health.test.ts (14 tests) 3ms\n \u2713 packages/agent-runtimes/test/mock.contract.test.ts (17 tests) 12ms\n \u2713 apps/server/test/health.test.ts (12 tests) 215ms\n \u2713 packages/shared/test/local-http.test.ts (35 tests) 5ms\n \u2713 packages/shared/test/mock.test.ts (16 tests) 4ms\n \u2713 packages/shared/test/workflow-http.test.ts (18 tests) 3ms\n \u2713 packages/db/test/mock-flow.test.ts (21 tests) 2064ms\n \u2713 packages/tooling/test/environment.test.ts (26 tests) 3ms\n \u2713 apps/web/test/health.test.ts (7 tests) 10ms\n \u2713 apps/web/test/mock-api.test.ts (3 tests) 6ms\n \u2713 apps/server/test/mock.test.ts (12 tests) 5055ms\n     \u2713 creates a simulation, saves a Lead-only report and verifies the exported bytes  503ms\n     \u2713 bounds streams and releases their resources after disconnect  3118ms\n\n Test Files  24 passed (24)\n      Tests  647 passed (647)\n   Start at  19:49:43\n   Duration  6.07s (transform 1.43s, setup 0ms, import 4.43s, tests 14.12s, environment 2.09s)\n\n % Coverage report from v8\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   83.19 |    80.77 |   83.47 |   85.45 |                   \n apps/server/src   |    84.4 |    84.04 |    87.5 |   84.24 |                   \n  app.ts           |    87.5 |    84.61 |      50 |   86.95 | 42-44             \n  ...controller.ts |     100 |      100 |     100 |     100 |                   \n  ...controller.ts |     100 |      100 |     100 |     100 |                   \n  main.ts          |       0 |        0 |     100 |       0 | 4-17              \n  mock-streams.ts  |    84.9 |    77.27 |   85.71 |   89.58 | 54-55,60-61,74    \n  ...controller.ts |   88.23 |    82.35 |   86.36 |   86.95 | 40-41,62,82,89-91 \n  ...controller.ts |   97.14 |       96 |     100 |   96.42 | 56                \n apps/web/src      |   73.94 |    63.27 |   69.52 |   76.69 |                   \n  App.tsx          |   71.42 |     87.5 |   33.33 |   71.42 | 70-77             \n  ...ionCanvas.tsx |   63.46 |    60.71 |   60.52 |   63.63 | ...42,474-481,495 \n  ...Workbench.tsx |   84.78 |    76.31 |   85.71 |   94.87 | 145-156           \n  health.ts        |      95 |    83.33 |     100 |     100 | 10                \n  icons.tsx        |     100 |      100 |     100 |     100 |                   \n  main.tsx         |       0 |        0 |     100 |       0 | 6-8               \n  mock-api.ts      |   72.05 |     40.9 |   64.28 |   77.96 | 42-48,67-94,98-99 \n  use-health.ts    |     100 |    83.33 |     100 |     100 | 23                \n  ...-workbench.ts |   73.68 |       50 |   69.23 |   75.36 | ...47,198,213-216 \n ...times/src/mock |   98.41 |    93.93 |    90.9 |     100 |                   \n  index.ts         |   98.41 |    93.93 |    90.9 |     100 | 46-47             \n packages/db/src   |    88.3 |    85.75 |   98.66 |   91.37 |                   \n  cli.ts           |       0 |        0 |     100 |       0 | 5-19              \n  connection.ts    |   91.66 |      100 |     100 |    91.3 | 48-49             \n  ...ase-access.ts |   95.45 |    94.11 |     100 |      95 | 23                \n  errors.ts        |     100 |      100 |     100 |     100 |                   \n  index.ts         |   97.43 |    85.71 |     100 |     100 | 64,75             \n  migrate.ts       |   95.45 |    94.23 |     100 |   95.16 | 115,119,177       \n  mock-store.ts    |   86.33 |    85.34 |     100 |   90.79 | ...47,493,516,525 \n  paths.ts         |      95 |    86.48 |     100 |   97.05 | 70                \n  ...flow-store.ts |   85.07 |    81.48 |   95.65 |   91.52 | 21,45,69,142,181  \n ...src/migrations |     100 |      100 |     100 |     100 |                   \n  ...foundation.ts |     100 |      100 |     100 |     100 |                   \n  ...dit-guards.ts |     100 |      100 |     100 |     100 |                   \n  ...w-controls.ts |     100 |      100 |     100 |     100 |                   \n  ...-mock-runs.ts |     100 |      100 |     100 |     100 |                   \n  index.ts         |     100 |      100 |     100 |     100 |                   \n  types.ts         |       0 |        0 |       0 |       0 |                   \n ...ges/domain/src |   94.13 |    92.88 |     100 |    95.1 |                   \n  index.ts         |   93.93 |    93.21 |     100 |   94.93 | ...15,407,507,545 \n  mock.ts          |     100 |    88.88 |     100 |     100 | 133,147           \n ...hestration/src |      92 |    84.81 |   98.07 |   94.81 |                   \n  index.ts         |   97.43 |    96.55 |     100 |   97.29 | 97                \n  ...oordinator.ts |   90.99 |    79.69 |   97.77 |   94.28 | ...79-280,322,348 \n ...ges/shared/src |   96.15 |    97.16 |     100 |   97.32 |                   \n  index.ts         |     100 |      100 |     100 |     100 |                   \n  local-http.ts    |   96.66 |    97.61 |     100 |     100 | 70                \n  mock.ts          |   95.29 |    96.68 |     100 |   96.15 | 110,132,258       \n ...es/tooling/src |   78.26 |    85.71 |      80 |   84.21 |                   \n  doctor.ts        |       0 |        0 |       0 |       0 | 3-9               \n  environment.ts   |   94.73 |    94.73 |     100 |     100 | 17                \n scripts           |       0 |        0 |       0 |       0 |                   \n  serve.mjs        |       0 |        0 |       0 |       0 | 6-106             \n-------------------|---------|----------|---------|---------|-------------------\n"
+      },
+      {
+        "name": "build",
+        "command": ["pnpm", "build"],
+        "exitCode": 0,
+        "seconds": 5.89,
+        "output": "\n> ai-engineering-os@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/\u521b\u4e1a\u9879\u76ee/ai-engineering-os\n> pnpm -r build\n\nScope: 8 of 9 workspace projects\npackages/domain build$ tsc -p tsconfig.json\npackages/tooling build$ tsc -p tsconfig.json\npackages/domain build: Done\npackages/tooling build: Done\npackages/orchestration build$ tsc -p tsconfig.json\npackages/agent-runtimes build$ tsc -p tsconfig.json\npackages/shared build$ tsc -p tsconfig.json\npackages/agent-runtimes build: Done\npackages/shared build: Done\npackages/orchestration build: Done\npackages/db build$ tsc -p tsconfig.json\napps/web build$ tsc --noEmit && vite build\npackages/db build: Done\napps/web build: vite v7.3.8 building client environment for production...\napps/web build: transforming...\napps/web build: \u2713 42 modules transformed.\napps/web build: rendering chunks...\napps/web build: computing gzip size...\napps/web build: dist/index.html                   0.52 kB \u2502 gzip:  0.35 kB\napps/web build: dist/assets/index-CYK9yAQU.css   30.89 kB \u2502 gzip:  7.49 kB\napps/web build: dist/assets/index-DAIc_srz.js   231.60 kB \u2502 gzip: 73.88 kB\napps/web build: \u2713 built in 467ms\napps/web build: Done\napps/server build$ tsc -p tsconfig.json\napps/server build: Done\n"
+      }
+    ],
+    "node24Coverage": {
+      "node": "24.23.0",
+      "command": ["pnpm", "test:coverage"],
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 test:coverage /private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm\n> pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && vitest run --coverage\n\n\n> @ai-engineering-os/domain@0.0.0 build /private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/domain\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/shared@0.0.0 build /private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/shared\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/db@0.0.0 build /private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/orchestration@0.0.0 build /private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/orchestration\n> tsc -p tsconfig.json\n\n\n> @ai-engineering-os/agent-runtimes@0.0.0 build /private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/agent-runtimes\n> tsc -p tsconfig.json\n\n\n RUN  v4.0.18 /private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm\n      Coverage enabled with v8\n\n \u2713 packages/db/test/constraints.test.ts (37 tests) 435ms\n \u2713 packages/db/test/workflow.test.ts (26 tests) 670ms\n \u2713 packages/db/test/migrations.test.ts (20 tests) 1213ms\n     \u2713 rejects unknown future history without rewriting the database  705ms\n \u2713 apps/web/test/App.test.tsx (4 tests) 589ms\n \u2713 apps/server/test/workflow.test.ts (17 tests) 866ms\n     \u2713 creates a real atomic transition with the fixed server Owner and exposes persisted reads  451ms\n \u2713 apps/server/test/database-health.test.ts (3 tests) 360ms\n     \u2713 keeps the existing health protocol alive while an uninitialized database returns 503  324ms\n \u2713 packages/tooling/test/boundaries.test.ts (33 tests) 1540ms\n     \u2713 rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  1300ms\n \u2713 apps/web/test/MockWorkbench.test.tsx (10 tests) 1075ms\n     \u2713 refreshes a stale cancellation version once without creating a different request  363ms\n \u2713 packages/db/test/paths.test.ts (25 tests) 26ms\n \u2713 packages/domain/test/policy.test.ts (277 tests) 21ms\n \u2713 packages/agent-runtimes/test/mock.contract.test.ts (17 tests) 5ms\n \u2713 packages/shared/test/mock.test.ts (16 tests) 4ms\n \u2713 apps/web/test/canvas.test.tsx (5 tests) 762ms\n \u2713 apps/web/test/vite-config.test.ts (5 tests) 196ms\n \u2713 apps/server/test/health.test.ts (12 tests) 388ms\n \u2713 packages/db/test/journal.test.ts (4 tests) 112ms\n \u2713 packages/db/test/mock-flow.test.ts (21 tests) 2205ms\n \u2713 packages/tooling/test/environment.test.ts (26 tests) 5ms\n \u2713 packages/shared/test/local-http.test.ts (35 tests) 5ms\n \u2713 packages/shared/test/workflow-http.test.ts (18 tests) 2ms\n \u2713 packages/shared/test/health.test.ts (14 tests) 2ms\n \u2713 apps/web/test/health.test.ts (7 tests) 10ms\n \u2713 apps/web/test/mock-api.test.ts (3 tests) 8ms\n \u2713 apps/server/test/mock.test.ts (12 tests) 5176ms\n     \u2713 creates a simulation, saves a Lead-only report and verifies the exported bytes  491ms\n     \u2713 bounds streams and releases their resources after disconnect  3118ms\n\n Test Files  24 passed (24)\n      Tests  647 passed (647)\n   Start at  19:51:21\n   Duration  6.24s (transform 1.46s, setup 0ms, import 4.70s, tests 15.68s, environment 2.25s)\n\n % Coverage report from v8\n-------------------|---------|----------|---------|---------|-------------------\nFile               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n-------------------|---------|----------|---------|---------|-------------------\nAll files          |   83.19 |    80.77 |   83.47 |   85.45 |                   \n apps/server/src   |    84.4 |    84.04 |    87.5 |   84.24 |                   \n  app.ts           |    87.5 |    84.61 |      50 |   86.95 | 42-44             \n  ...controller.ts |     100 |      100 |     100 |     100 |                   \n  ...controller.ts |     100 |      100 |     100 |     100 |                   \n  main.ts          |       0 |        0 |     100 |       0 | 4-17              \n  mock-streams.ts  |    84.9 |    77.27 |   85.71 |   89.58 | 54-55,60-61,74    \n  ...controller.ts |   88.23 |    82.35 |   86.36 |   86.95 | 40-41,62,82,89-91 \n  ...controller.ts |   97.14 |       96 |     100 |   96.42 | 56                \n apps/web/src      |   73.94 |    63.27 |   69.52 |   76.69 |                   \n  App.tsx          |   71.42 |     87.5 |   33.33 |   71.42 | 70-77             \n  ...ionCanvas.tsx |   63.46 |    60.71 |   60.52 |   63.63 | ...42,474-481,495 \n  ...Workbench.tsx |   84.78 |    76.31 |   85.71 |   94.87 | 145-156           \n  health.ts        |      95 |    83.33 |     100 |     100 | 10                \n  icons.tsx        |     100 |      100 |     100 |     100 |                   \n  main.tsx         |       0 |        0 |     100 |       0 | 6-8               \n  mock-api.ts      |   72.05 |     40.9 |   64.28 |   77.96 | 42-48,67-94,98-99 \n  use-health.ts    |     100 |    83.33 |     100 |     100 | 23                \n  ...-workbench.ts |   73.68 |       50 |   69.23 |   75.36 | ...47,198,213-216 \n ...times/src/mock |   98.41 |    93.93 |    90.9 |     100 |                   \n  index.ts         |   98.41 |    93.93 |    90.9 |     100 | 46-47             \n packages/db/src   |    88.3 |    85.75 |   98.66 |   91.37 |                   \n  cli.ts           |       0 |        0 |     100 |       0 | 5-19              \n  connection.ts    |   91.66 |      100 |     100 |    91.3 | 48-49             \n  ...ase-access.ts |   95.45 |    94.11 |     100 |      95 | 23                \n  errors.ts        |     100 |      100 |     100 |     100 |                   \n  index.ts         |   97.43 |    85.71 |     100 |     100 | 64,75             \n  migrate.ts       |   95.45 |    94.23 |     100 |   95.16 | 115,119,177       \n  mock-store.ts    |   86.33 |    85.34 |     100 |   90.79 | ...47,493,516,525 \n  paths.ts         |      95 |    86.48 |     100 |   97.05 | 70                \n  ...flow-store.ts |   85.07 |    81.48 |   95.65 |   91.52 | 21,45,69,142,181  \n ...src/migrations |     100 |      100 |     100 |     100 |                   \n  ...foundation.ts |     100 |      100 |     100 |     100 |                   \n  ...dit-guards.ts |     100 |      100 |     100 |     100 |                   \n  ...w-controls.ts |     100 |      100 |     100 |     100 |                   \n  ...-mock-runs.ts |     100 |      100 |     100 |     100 |                   \n  index.ts         |     100 |      100 |     100 |     100 |                   \n  types.ts         |       0 |        0 |       0 |       0 |                   \n ...ges/domain/src |   94.13 |    92.88 |     100 |    95.1 |                   \n  index.ts         |   93.93 |    93.21 |     100 |   94.93 | ...15,407,507,545 \n  mock.ts          |     100 |    88.88 |     100 |     100 | 133,147           \n ...hestration/src |      92 |    84.81 |   98.07 |   94.81 |                   \n  index.ts         |   97.43 |    96.55 |     100 |   97.29 | 97                \n  ...oordinator.ts |   90.99 |    79.69 |   97.77 |   94.28 | ...79-280,322,348 \n ...ges/shared/src |   96.15 |    97.16 |     100 |   97.32 |                   \n  index.ts         |     100 |      100 |     100 |     100 |                   \n  local-http.ts    |   96.66 |    97.61 |     100 |     100 | 70                \n  mock.ts          |   95.29 |    96.68 |     100 |   96.15 | 110,132,258       \n ...es/tooling/src |   78.26 |    85.71 |      80 |   84.21 |                   \n  doctor.ts        |       0 |        0 |       0 |       0 | 3-9               \n  environment.ts   |   94.73 |    94.73 |     100 |     100 | 17                \n scripts           |       0 |        0 |       0 |       0 |                   \n  serve.mjs        |       0 |        0 |       0 |       0 | 6-106             \n-------------------|---------|----------|---------|---------|-------------------\n",
+      "coverage": {
+        "lines": {
+          "total": 1657,
+          "covered": 1416,
+          "skipped": 0,
+          "pct": 85.45
+        },
+        "statements": {
+          "total": 1886,
+          "covered": 1569,
+          "skipped": 0,
+          "pct": 83.19
+        },
+        "functions": {
+          "total": 357,
+          "covered": 298,
+          "skipped": 0,
+          "pct": 83.47
+        },
+        "branches": {
+          "total": 1680,
+          "covered": 1357,
+          "skipped": 0,
+          "pct": 80.77
+        },
+        "branchesTrue": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        }
+      }
+    },
+    "stress": [
+      {
+        "node": "v22.16.0",
+        "concurrentPairs": 20,
+        "processes": 40,
+        "passed": 20,
+        "directory": "/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-wal-stress-zVl34x",
+        "exitCode": 0
+      },
+      {
+        "node": "v24.23.0",
+        "concurrentPairs": 20,
+        "processes": 40,
+        "passed": 20,
+        "directory": "/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-wal-stress-69OdVQ",
+        "exitCode": 0
+      }
+    ],
+    "coverage": {
+      "lines": {
+        "total": 1657,
+        "covered": 1416,
+        "skipped": 0,
+        "pct": 85.45
+      },
+      "statements": {
+        "total": 1886,
+        "covered": 1569,
+        "skipped": 0,
+        "pct": 83.19
+      },
+      "functions": {
+        "total": 357,
+        "covered": 298,
+        "skipped": 0,
+        "pct": 83.47
+      },
+      "branches": {
+        "total": 1680,
+        "covered": 1357,
+        "skipped": 0,
+        "pct": 80.77
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "infrastructureRetry": {
+    "runId": 46875673532,
+    "reason": "macOS24 remained queued without a runner or steps for over15 minutes",
+    "initialThreeCells": "success",
+    "queuedJobId": 143441078560,
+    "queuedJobEventually": "cancelled without code execution",
+    "cliCancelExitCode": 1,
+    "cliCancelOutput": "Cannot cancel a workflow run that is completed",
+    "retry": "GitHub app re-run only cancelled job and dependent aggregate",
+    "retryAccepted": true,
+    "initialAttemptOutcome": "failure because matrix included cancelled job"
+  },
+  "logEvidence": [
+    {
+      "jobId": 143441078684,
+      "sha256": "ab06e3958c69028a579b3ed26970e8c3edca1cf012b56121ebab92bfaffc7544",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-e643f908-d576-453e-a9b5-3472b838ff4d/smoke.db",
+          "api": "http://127.0.0.1:34227",
+          "web": "http://127.0.0.1:43313",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "01f6a695-5c31-4444-b907-90bd2a17b2ad",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "57c0e6e1-52c3-4ecc-8db6-fa9c497de8bf",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "da83b0f1-e3ee-4582-8368-0f56d3738a79",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "ab1f2aa30d6ccd98289e062a120c8c4cce3afdb16fd93908af9520fd70f80371",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-d0e31819-726d-4828-b13d-ba93ac911f69/smoke.db",
+          "api": "http://127.0.0.1:44357",
+          "web": "http://127.0.0.1:39795",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "ecf0739b-2f7d-483a-afb9-2048b2218a60",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "b0e680a6-b6f0-4212-83e2-195d9929c91a",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "9ca81065-4c47-46df-a3da-232982331214",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "553babfee44d76fe6989ee483d050647e5f4efc0527d891423b9250c4b6acd83",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143441078096,
+      "sha256": "cac165639d899bdf9d41fb3884c5e1f5e2a90d20446f2274004ac6a760a15d82",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-be9dd93b-fbfa-48da-8908-6101c290d55e/smoke.db",
+          "api": "http://127.0.0.1:49397",
+          "web": "http://127.0.0.1:49398",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "2f2d5d04-3a07-4ed8-9970-f5ac35fe71e7",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "580f66f9-78ec-4671-906c-6b800720ee18",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "b69ce862-a504-4cb9-96b4-4c3157e0d48d",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "310e05fc76730b5ce75cf7a88e3504e75254b0c43391687bc03d36732c763cea",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-078147cc-b8b9-452b-a471-9f52329604ef/smoke.db",
+          "api": "http://127.0.0.1:49689",
+          "web": "http://127.0.0.1:49690",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "53021910-8985-450d-b39a-c23092377b8d",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "af86cb24-8fce-4496-a8ed-30ea6038fe54",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "7028c3ef-7cca-4a34-8756-12188a510b14",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "5ba93e6fdf2aa5363c5e2b3145393d01beaf918e65ea4714fc3bfd91d09c3ecd",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143437077063,
+      "sha256": "3aa7c3fa7f67a6405b02a48e07f387f12f0155511c823fd6a8402555aed7156b",
+      "smokeResults": []
+    },
+    {
+      "jobId": 143441078779,
+      "sha256": "23271c0b1ff712ba4e417f7d104d2989979132672ca7f9d7ebe3aa9427ddc4e7",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-de1a90bf-af81-4e53-8d76-0a2e3984011e/smoke.db",
+          "api": "http://127.0.0.1:32923",
+          "web": "http://127.0.0.1:39727",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "6f892c4c-e27f-4585-9b78-aca48bd1b0dd",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "690b5cb3-17ba-400d-8c17-d9ee68324749",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "7178726d-a270-48f2-a8ea-b145b98af463",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "dc33cd3557a60bbaae9a8650a076920d7bb7cd021626ed4d3216dc447dff7473",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-bfc8cbbd-8094-4fe2-b46d-e3e4c36b75fb/smoke.db",
+          "api": "http://127.0.0.1:37607",
+          "web": "http://127.0.0.1:42707",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "64ada799-a877-4ea8-a21e-9f51740bb6e3",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "f60ac27c-ff68-4210-acf1-3dfc104b3b71",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "4ff82cc3-190a-4bb9-94d2-ffc746938a4b",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "fceba7b4169fc388a7f3c655d0a41fb4d57e496540cebaf5ea40f9bce72121fd",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143432903445,
+      "sha256": "9aa3e87f3d6b060579bb7e39b0c775eb459296384a1455078dc58e3102d9426b",
+      "smokeResults": []
+    },
+    {
+      "jobId": 143432535346,
+      "sha256": "eb1c1d8d9e860b863ddcb808585ae02c9a51021e220b0409536c66dc6149f058",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-4a76a5ef-c13f-4472-b877-8fdde0129bdd/smoke.db",
+          "api": "http://127.0.0.1:37445",
+          "web": "http://127.0.0.1:36485",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "e5b1dd8e-ba4f-45c9-ad82-56e8e734931c",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "95a45f19-57e7-4cd3-87b3-b2179b45b0c7",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "b0feebb8-83e3-4427-a44f-5cc44df74dda",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "3f8885038c51e554ffe21519dd7e501ebefdd4871fddb4f62f0d0bd10f350adb",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-bff07bbd-c8b5-49ec-a197-e32d79a47063/smoke.db",
+          "api": "http://127.0.0.1:33647",
+          "web": "http://127.0.0.1:39849",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "550234db-f312-4e4d-a136-4905aae6aff6",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "238e34cc-ce9c-4794-9bf2-6dde068dca27",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "0cdaa31f-a755-454b-9fe4-efd9c22cf495",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "dd8181e665723fd5257d213ee592664088bc50fd1b2e17f5e95f506891762b29",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143432903863,
+      "sha256": "2fdecb51c9792be5669f50a46b2c2ba0d7d9522e3d7657460361f3fa2408a713",
+      "smokeResults": []
+    },
+    {
+      "jobId": 143433818015,
+      "sha256": "ca0914dd653f4a6898a48148da7b4590c84036f457b8481ab4884c427bab97a8",
+      "smokeResults": []
+    },
+    {
+      "jobId": 143432903286,
+      "sha256": "de4cdb527dc09c2c3928cd74992605dacabc795ce922752e9c52a91eb784a021",
+      "smokeResults": []
+    },
+    {
+      "jobId": 143453002838,
+      "sha256": "e7ba5a1203cafae15c94e71c686af9813496db86fcff4b6834224aab260fa511",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-b8c02eef-bfee-4dbf-baaf-f408cd5fdba9/smoke.db",
+          "api": "http://127.0.0.1:49397",
+          "web": "http://127.0.0.1:49398",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "c74e4590-2ef5-4607-bdee-bd836efeae6b",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "5c17b5f8-d1df-48e7-9fd7-24acaf7f0e5e",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "89ad63a3-ac58-438a-bf9d-4567488bcd3d",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "6a9f8dc793405edf8f60933616b51f4ce97dff719762c5c4db2ff14c288b62ba",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-ec2005e2-39a5-40c9-9e5b-c3f62ed65d35/smoke.db",
+          "api": "http://127.0.0.1:49717",
+          "web": "http://127.0.0.1:49718",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "d326f7a5-ec37-4a7a-9ac6-722c3910b63e",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "cbe61e55-ad36-4d79-a167-78be68be0648",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "d1afa799-abf2-4780-b2c0-13f56cdd350e",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "0de06ac73fd100bf3676a878437f1556e5bf9e0f5001f5d0d1ba81d68940c75a",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143453002350,
+      "sha256": "c0bd17a262e3ef0a700fa59e33edcafd2262f7e620eb2c932e1b9e8e081bba29",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-643aadee-deec-45ac-b051-8d69e6221756/smoke.db",
+          "api": "http://127.0.0.1:41163",
+          "web": "http://127.0.0.1:38773",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "2ecc6092-bd80-4649-b040-435a010e180b",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "cab7c31d-42f3-4bfb-99e6-56a1d7f6642a",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "7c96797b-0ddc-470c-83b0-8d1ccc7c45f5",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "7852f37fa08372ec31c78a086726b465b3dcfdfcc7fc9a8b755e9d3d2a28568b",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-f72838af-033a-4ba2-8f62-5ab2f38770d5/smoke.db",
+          "api": "http://127.0.0.1:41911",
+          "web": "http://127.0.0.1:33871",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "efa34eef-e200-4f00-95a6-7c6950306ef7",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "dff22569-f4ba-42b1-becf-c1c29b8282f0",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "4ef68bf2-26ee-41ad-848f-c19a53f82286",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "ba24927d378deff13c8f31ceec046146f244c6dfbf232b1fc92de39280f389ca",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143432535995,
+      "sha256": "65cd9264f68a35ed54b46013afc0d50ebec13254661a7a178b73036f7c472869",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-18a77e52-c2a3-4b8d-98d8-95cce5eb41db/smoke.db",
+          "api": "http://127.0.0.1:38359",
+          "web": "http://127.0.0.1:45059",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "0c6b5f93-ca50-42e8-825a-00fb0e4fea02",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "24449dfc-29e4-4128-9624-ab85869de597",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "0cdcb9fb-c659-448d-abc2-bcbd59d44c95",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "22fa33a7ec1b313ea194eacaf0320daa82eb8aab1fa9018d7e5716331de970ae",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-a46b8bee-191c-4424-91ec-958ff1704358/smoke.db",
+          "api": "http://127.0.0.1:44131",
+          "web": "http://127.0.0.1:42371",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "9bc86c59-f1b8-4386-96ac-ccea1bec1aa5",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "43926743-c87e-4424-b8b0-692c9ab2355b",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "232168d5-1a82-45f5-bd24-812d477df40d",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "c98fd14b9c146399b085d46555cd081cec0812e1e9b5ed7cc2d35d2f6f116152",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143432536034,
+      "sha256": "8cc98f6b5480b785ac87056375550203157eb570563b7163c6bb77252d4c5334",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-d300ceb1-4429-4337-bdbe-b4a3f95878f0/smoke.db",
+          "api": "http://127.0.0.1:49396",
+          "web": "http://127.0.0.1:49397",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "a882d6c4-d61d-45ae-b4be-a16a27ceb740",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "015971db-de4c-40ad-8ab4-7a07a95632db",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "3d1ab35a-a983-48f6-a4a3-b3457b1c6e19",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "184b83795a9222215878f1912bd9e40fd78695084292aa3b83de5c466e8e4b0f",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v24.22.3",
+          "databaseUrl": "file:./data/m0-06-be5686fd-9911-4af5-9334-b1f8a3efd5c9/smoke.db",
+          "api": "http://127.0.0.1:49778",
+          "web": "http://127.0.0.1:49779",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.54.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "803aa236-9f1d-4c66-b658-f680359f3d90",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "f589a10b-1a7f-45fb-8d59-547683ed1da1",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "6390f026-9137-41cf-8dec-efd8670270da",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "2f699d72be4c04de567beab193345635ed31e85ed44c2e07fc5426773ed6ae30",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143432535878,
+      "sha256": "5cb53dce285374624f449fbe8fd5aa743687ec73895f5fc3f8a1e6206f445f13",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-71fa5d3f-94b6-49bc-bc3e-ca53820ae91a/smoke.db",
+          "api": "http://127.0.0.1:49400",
+          "web": "http://127.0.0.1:49401",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "d725075f-e71f-478a-adab-5739f5d650d3",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "872881c3-fe8b-49f0-bcae-40e1d537211a",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "ce37d6d8-e1f5-439e-819c-e03f723ce5e8",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "67d729cef8e40236aa87f14aa8adfe3323275c537af428d1d42a87cf617e7957",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-0888bcb2-3c6b-4035-8d2f-2aac582eac96/smoke.db",
+          "api": "http://127.0.0.1:49753",
+          "web": "http://127.0.0.1:49754",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "cedec429-de99-43b0-9ed1-a58a0a285577",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "6f49379a-995b-4fc0-82c2-c13a283f3a5b",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "a9c9fb90-cce6-427b-8ed8-aa36ff205658",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "6914c353ad79708c91489b2f99db187ce324abcaf42f35be38b8c5754443b3bf",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143453002904,
+      "sha256": "c64ef7405c45ec15f4596829eed82f91ca2ed32e4bb0c67e222f1eece9e42fe5",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-657076d1-4a6a-4592-9ebb-5bf268dbd034/smoke.db",
+          "api": "http://127.0.0.1:36177",
+          "web": "http://127.0.0.1:42997",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "e50e2f7d-24ea-4cf3-9e6d-9b77d4ae0133",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "21fccebd-4beb-48b5-a502-baed55617ff8",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "b9c79631-3b4e-4635-ad35-0ceeff1f052a",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "fb43e16e1305863c8490d5bec09558d12e761abbb60ae109214b9e9262a6ea05",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-71c85ab0-f06d-44bb-8598-f072d9d2e05b/smoke.db",
+          "api": "http://127.0.0.1:35841",
+          "web": "http://127.0.0.1:44961",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "99874082-6006-4f24-8e44-83ee9845834e",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "711e1b31-aad8-41b7-bfe2-ef759ad084af",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "f1920d59-0446-4990-bd3e-b8818b620851",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "cc2c27518f817ad237c4a353ec216e8ebdc643bad6f8934ceb896da11786bcf6",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143453002861,
+      "sha256": "a298f17c245d43925084e658b9c885482fafdee7e636340595233c173b8cff62",
+      "smokeResults": [
+        {
+          "task": "M0-06",
+          "mode": "dev",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-fd3170de-a871-4e48-abf0-c0db769a3e3e/smoke.db",
+          "api": "http://127.0.0.1:49400",
+          "web": "http://127.0.0.1:49401",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "43cffb8e-7fdc-49a9-ae87-c16dc265ada2",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "2f233579-65d6-413c-82e1-19352eb8050e",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "6abc6556-2880-4ad7-82f0-7b3539a3bed5",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "8bb60757103af041575289b3651b07449d54dc744da191e31d88ad0b55a7bc86",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        },
+        {
+          "task": "M0-06",
+          "mode": "preview",
+          "node": "v22.16.0",
+          "databaseUrl": "file:./data/m0-06-c8f1f353-de8c-456a-9cb4-1d88ac55a7fa/smoke.db",
+          "api": "http://127.0.0.1:49776",
+          "web": "http://127.0.0.1:49777",
+          "health": {
+            "status": "ready",
+            "schemaVersion": 4,
+            "sqliteVersion": "3.49.1"
+          },
+          "migrations": [1, 2, 3, 4],
+          "repeatMigrations": [],
+          "runs": [
+            {
+              "id": "298953fd-d170-4d0d-b973-ba0d257add2e",
+              "status": "COMPLETED",
+              "events": 22
+            },
+            {
+              "id": "d85b1ddb-5147-493b-993d-75f18c286e93",
+              "status": "FAILED",
+              "events": 19
+            },
+            {
+              "id": "6d1e5e2f-74a8-413b-8a38-1834120757a7",
+              "status": "CANCELLED",
+              "events": 6
+            }
+          ],
+          "reportSha256": "291dea22ea3e7d6fb403fbc800e9178b81d57cf2b1f9bb391e612baaf73a52a4",
+          "sseReplay": true,
+          "restartHistoryUnchanged": true,
+          "ownerReportRejected": true,
+          "untrustedOriginRejected": true,
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "jobId": 143454700130,
+      "sha256": "b85512cfcbd7f303b4b13dbed5e55eb1dee09be72788b40ddc1033a8b117b745",
+      "smokeResults": []
+    },
+    {
+      "jobId": 143432902873,
+      "sha256": "fadbe94da214359befe87ccf015b06b969f370c7cad6182937e6d4aa9414955b",
+      "smokeResults": []
+    }
+  ]
+}

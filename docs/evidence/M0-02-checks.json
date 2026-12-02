@@ -1,0 +1,69 @@
+{
+  "initial": [
+    {
+      "name": "lint",
+      "chunk_id": "251169",
+      "wall_time_seconds": 0.000009167,
+      "exit_code": 1,
+      "original_token_count": 138,
+      "output": "\n> ai-engineering-os@0.0.0 lint /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> eslint . && prettier --check .\n\n\n/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/test/App.test.tsx\n  33:13  error  This assertion is unnecessary since it does not change the type of the expression  @typescript-eslint/no-unnecessary-type-assertion\n\n/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/scripts/serve.mjs\n  6:32  error  'URL' is not defined  no-undef\n\n✖ 2 problems (2 errors, 0 warnings)\n  1 error and 0 warnings potentially fixable with the `--fix` option.\n\n ELIFECYCLE  Command failed with exit code 1.\n"
+    },
+    {
+      "name": "typecheck",
+      "chunk_id": "13e22f",
+      "wall_time_seconds": 0.000005167,
+      "exit_code": 0,
+      "original_token_count": 90,
+      "output": "\n> ai-engineering-os@0.0.0 typecheck /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm --filter @ai-engineering-os/shared build && tsc --noEmit && pnpm -r typecheck\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\nScope: 4 of 5 workspace projects\npackages/shared typecheck$ tsc --noEmit -p tsconfig.json\npackages/tooling typecheck$ tsc --noEmit -p tsconfig.json\npackages/shared typecheck: Done\npackages/tooling typecheck: Done\napps/server typecheck$ tsc --noEmit -p tsconfig.check.json\napps/web typecheck$ tsc --noEmit\napps/server typecheck: Done\napps/web typecheck: Done\n"
+    },
+    {
+      "name": "test",
+      "chunk_id": "2ea8dc",
+      "wall_time_seconds": 0.000010792,
+      "exit_code": 1,
+      "original_token_count": 450,
+      "output": "\n> ai-engineering-os@0.0.0 test /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm --filter @ai-engineering-os/shared build && vitest run\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n RUN  v4.0.18 /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n\n ✓ packages/tooling/test/environment.test.ts (26 tests) 4ms\n ✓ packages/shared/test/health.test.ts (14 tests) 4ms\n ✓ packages/shared/test/local-http.test.ts (35 tests) 7ms\n ✓ apps/web/test/health.test.ts (7 tests) 14ms\n ❯ apps/server/test/health.test.ts (12 tests | 12 skipped) 316ms\n     ↓ serves the public version and does not cache health responses\n     ↓ allows the configured Web origin with an exact CORS response\n     ↓ supports only read-only methods in preflight\n     ↓ rejects Origin https://attacker.test before the controller\n     ↓ rejects Origin null before the controller\n     ↓ rejects Origin http://127.0.0.1:3000.attacker.test before the controller\n     ↓ rejects Origin http://localhost:3000 before the controller\n     ↓ rejects Host attacker.test\n     ↓ rejects Host localhost:3100\n     ↓ rejects Host 127.0.0.1:1\n     ↓ rejects cross-site fetch metadata even without Origin\n     ↓ rejects writes and exposes no workflow routes\n ✓ packages/tooling/test/boundaries.test.ts (18 tests) 906ms\n     ✓ rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  855ms\n ✓ apps/web/test/App.test.tsx (4 tests) 198ms\n\n⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  apps/server/test/health.test.ts [ apps/server/test/health.test.ts ]\nError: listen EPERM: operation not permitted 127.0.0.1\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed | 6 passed (7)\n      Tests  104 passed | 12 skipped (116)\n   Start at  18:50:35\n   Duration  1.52s (transform 396ms, setup 0ms, import 1.58s, tests 1.45s, environment 1.45s)\n\n ELIFECYCLE  Test failed. See above for more details.\n"
+    }
+  ],
+  "firstHttpRun": {
+    "chunk_id": "19b803",
+    "wall_time_seconds": 0.00000925,
+    "exit_code": 1,
+    "original_token_count": 586,
+    "output": "\n> ai-engineering-os@0.0.0 test /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm --filter @ai-engineering-os/shared build && vitest run\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n RUN  v4.0.18 /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n\n ✓ packages/tooling/test/environment.test.ts (26 tests) 4ms\n ✓ packages/shared/test/health.test.ts (14 tests) 5ms\n ✓ packages/shared/test/local-http.test.ts (35 tests) 7ms\n ✓ apps/web/test/health.test.ts (7 tests) 12ms\n ❯ apps/server/test/health.test.ts (12 tests | 3 failed) 149ms\n     ✓ serves the public version and does not cache health responses 24ms\n     ✓ allows the configured Web origin with an exact CORS response 3ms\n     ✓ supports only read-only methods in preflight 2ms\n     ✓ rejects Origin https://attacker.test before the controller 1ms\n     ✓ rejects Origin null before the controller 2ms\n     ✓ rejects Origin http://127.0.0.1:3000.attacker.test before the controller 1ms\n     ✓ rejects Origin http://localhost:3000 before the controller 1ms\n     × rejects Host attacker.test 4ms\n     × rejects Host localhost:3100 5ms\n     × rejects Host 127.0.0.1:1 2ms\n     ✓ rejects cross-site fetch metadata even without Origin 1ms\n     ✓ rejects writes and exposes no workflow routes 2ms\n ✓ apps/web/test/App.test.tsx (4 tests) 180ms\n ✓ packages/tooling/test/boundaries.test.ts (18 tests) 536ms\n     ✓ rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  495ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  apps/server/test/health.test.ts > real Nest HTTP health endpoint > rejects Host attacker.test\n FAIL  apps/server/test/health.test.ts > real Nest HTTP health endpoint > rejects Host localhost:3100\n FAIL  apps/server/test/health.test.ts > real Nest HTTP health endpoint > rejects Host 127.0.0.1:1\nAssertionError: expected 200 to be 403 // Object.is equality\n\n- Expected\n+ Received\n\n- 403\n+ 200\n\n ❯ apps/server/test/health.test.ts:69:29\n     67|   it.each(['attacker.test', 'localhost:3100', '127.0.0.1:1'])('rejects…\n     68|     const response = await fetch(`${baseUrl}/health`, { headers: { hos…\n     69|     expect(response.status).toBe(403);\n       |                             ^\n     70|   });\n     71| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n\n Test Files  1 failed | 6 passed (7)\n      Tests  3 failed | 113 passed (116)\n   Start at  18:51:25\n   Duration  860ms (transform 325ms, setup 0ms, import 895ms, tests 893ms, environment 723ms)\n\n ELIFECYCLE  Test failed. See above for more details.\n"
+  },
+  "final": [
+    {
+      "command": "COREPACK_ENABLE_NETWORK=0 pnpm install --offline --frozen-lockfile --ignore-scripts",
+      "exitCode": 0,
+      "output": "Scope: all 5 workspace projects\nLockfile is up to date, resolution step is skipped\nAlready up to date\n\nDone in 340ms using pnpm v10.26.2\n"
+    },
+    {
+      "command": "COREPACK_ENABLE_NETWORK=0 pnpm lint",
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 lint /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> eslint . && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "command": "COREPACK_ENABLE_NETWORK=0 pnpm typecheck",
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 typecheck /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm --filter @ai-engineering-os/shared build && tsc --noEmit && pnpm -r typecheck\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\nScope: 4 of 5 workspace projects\npackages/shared typecheck$ tsc --noEmit -p tsconfig.json\npackages/tooling typecheck$ tsc --noEmit -p tsconfig.json\npackages/shared typecheck: Done\npackages/tooling typecheck: Done\napps/server typecheck$ tsc --noEmit -p tsconfig.check.json\napps/web typecheck$ tsc --noEmit\napps/server typecheck: Done\napps/web typecheck: Done\n"
+    },
+    {
+      "command": "COREPACK_ENABLE_NETWORK=0 pnpm test",
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 test /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm --filter @ai-engineering-os/shared build && vitest run\n\n\n> @ai-engineering-os/shared@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared\n> tsc -p tsconfig.json\n\n\n RUN  v4.0.18 /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n\n ✓ packages/tooling/test/environment.test.ts (26 tests) 5ms\n ✓ packages/shared/test/health.test.ts (14 tests) 4ms\n ✓ packages/shared/test/local-http.test.ts (35 tests) 10ms\n ✓ apps/web/test/vite-config.test.ts (5 tests) 71ms\n ✓ apps/web/test/health.test.ts (7 tests) 10ms\n ✓ apps/server/test/health.test.ts (12 tests) 189ms\n ✓ apps/web/test/App.test.tsx (4 tests) 174ms\n ✓ packages/tooling/test/boundaries.test.ts (18 tests) 718ms\n     ✓ rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  678ms\n\n Test Files  8 passed (8)\n      Tests  121 passed (121)\n   Start at  18:56:34\n   Duration  1.17s (transform 430ms, setup 0ms, import 1.49s, tests 1.18s, environment 1.09s)\n\n"
+    },
+    {
+      "command": "COREPACK_ENABLE_NETWORK=0 pnpm build",
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm -r build\n\nScope: 4 of 5 workspace projects\npackages/tooling build$ tsc -p tsconfig.json\npackages/shared build$ tsc -p tsconfig.json\npackages/shared build: Done\npackages/tooling build: Done\napps/web build$ tsc --noEmit && vite build\napps/server build$ tsc -p tsconfig.json\napps/server build: Done\napps/web build: vite v7.3.8 building client environment for production...\napps/web build: transforming...\napps/web build: ✓ 33 modules transformed.\napps/web build: rendering chunks...\napps/web build: computing gzip size...\napps/web build: dist/index.html                   0.51 kB │ gzip:  0.34 kB\napps/web build: dist/assets/index-Blk4QBir.css    7.32 kB │ gzip:  2.17 kB\napps/web build: dist/assets/index-DSewL1P8.js   199.97 kB │ gzip: 63.04 kB\napps/web build: ✓ built in 446ms\napps/web build: Done\n"
+    }
+  ],
+  "portCollision": {
+    "chunk_id": "2c827e",
+    "wall_time_seconds": 0.440073,
+    "exit_code": 1,
+    "original_token_count": 60,
+    "output": "\n> ai-engineering-os@0.0.0 dev /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> node scripts/serve.mjs dev\n\nPort 3100 is unavailable. Choose another local port.\n ELIFECYCLE  Command failed with exit code 1.\n"
+  }
+}

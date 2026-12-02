@@ -1,0 +1,61 @@
+{
+  "task": "M0-04",
+  "database": "data/ai-engineering-os.db",
+  "node": "v22.16.0",
+  "sqliteVersion": "3.49.1",
+  "schemaVersion": 3,
+  "migrations": [
+    {
+      "version": 1,
+      "name": "0001-foundation",
+      "checksum": "c87a982dcaec8d2e6823c48a085b392e247e4658818b728b8f339db2cc9f5577",
+      "applied_at": "2026-12-01T08:07:39.242Z"
+    },
+    {
+      "version": 2,
+      "name": "0002-audit-guards",
+      "checksum": "96871c62b73bd8f3889ac1342ad88fd0d3b18f17b9edccc6436378a5be97136a",
+      "applied_at": "2026-12-01T08:07:39.242Z"
+    },
+    {
+      "version": 3,
+      "name": "0003-workflow-controls",
+      "checksum": "e13b23ff216233416c166b72bba0c026439d11aa70d00a8077dce65e398a97fe",
+      "applied_at": "2026-12-01T08:37:55.986Z"
+    }
+  ],
+  "priorMigrationRowsUnchanged": true,
+  "rowCounts": {
+    "projects": 0,
+    "runs": 0,
+    "tasks": 0,
+    "workflow_events": 0,
+    "approvals": 0,
+    "artifacts": 0
+  },
+  "runControlColumns": [
+    {
+      "cid": 8,
+      "name": "resume_status",
+      "type": "TEXT",
+      "notnull": 0,
+      "dflt_value": null,
+      "pk": 0
+    },
+    {
+      "cid": 9,
+      "name": "cancellation_requested",
+      "type": "INTEGER",
+      "notnull": 1,
+      "dflt_value": "0",
+      "pk": 0
+    }
+  ],
+  "requestIndex": {
+    "sql": "CREATE UNIQUE INDEX idx_workflow_events_request ON workflow_events(\n  run_id, json_extract(payload_json, '$.requestId')\n) WHERE json_type(payload_json, '$.requestId') = 'text'"
+  },
+  "foreignKeyCheck": [],
+  "mode": "600",
+  "sha256AfterRepeat": "cb6a119de1293c1be1dfcc6d19da2a51257dcf5625c8f83d31b2fc4219890b6e",
+  "exitCode": 0
+}

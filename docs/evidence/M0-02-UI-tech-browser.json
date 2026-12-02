@@ -1,0 +1,13 @@
+{
+  "scheme": {
+    "background": "rgb(7, 13, 24)",
+    "scheme": "dark"
+  },
+  "apiVersion": "0.0.0",
+  "mobileLayout": {
+    "scrollWidth": 374,
+    "width": 374
+  },
+  "viewportReset": true,
+  "plannedDetailsChecked": true
+}

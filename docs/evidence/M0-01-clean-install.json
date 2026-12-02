@@ -1,0 +1,62 @@
+{
+  "scope": "fresh local directory; same host/Node; shared package cache; offline; not a clean OS or CI run",
+  "directory": "/private/tmp/ai-engineering-os-m0-01-0prz0iqi",
+  "records": [
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--offline",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--store-dir",
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/.pnpm-store"
+      ],
+      "exitCode": 0,
+      "output": "Scope: all 2 workspace projects\nLockfile is up to date, resolution step is skipped\nProgress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +163\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\nProgress: resolved 163, reused 163, downloaded 0, added 163, done\n\ndevDependencies:\n+ @eslint/js 9.39.1\n+ @types/node 22.18.6\n+ eslint 9.39.1\n+ prettier 3.6.2\n+ typescript 5.9.3\n+ typescript-eslint 8.46.4\n+ vitest 4.0.18\n\nDone in 788ms using pnpm v10.26.2\n"
+    },
+    {
+      "command": ["pnpm", "lint"],
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 lint /private/tmp/ai-engineering-os-m0-01-0prz0iqi\n> eslint . && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "command": ["pnpm", "typecheck"],
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 typecheck /private/tmp/ai-engineering-os-m0-01-0prz0iqi\n> tsc --noEmit && pnpm -r typecheck\n\n\n> @ai-engineering-os/tooling@0.0.0 typecheck /private/tmp/ai-engineering-os-m0-01-0prz0iqi/packages/tooling\n> tsc --noEmit -p tsconfig.json\n\n"
+    },
+    {
+      "command": ["pnpm", "test"],
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 test /private/tmp/ai-engineering-os-m0-01-0prz0iqi\n> vitest run\n\n\n RUN  v4.0.18 /private/tmp/ai-engineering-os-m0-01-0prz0iqi\n\n ✓ packages/tooling/test/environment.test.ts (26 tests) 4ms\n ✓ packages/tooling/test/boundaries.test.ts (15 tests) 429ms\n     ✓ rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  404ms\n\n Test Files  2 passed (2)\n      Tests  41 passed (41)\n   Start at  15:38:40\n   Duration  642ms (transform 49ms, setup 0ms, import 159ms, tests 433ms, environment 0ms)\n\n"
+    },
+    {
+      "command": ["pnpm", "build"],
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 build /private/tmp/ai-engineering-os-m0-01-0prz0iqi\n> pnpm -r build\n\n\n> @ai-engineering-os/tooling@0.0.0 build /private/tmp/ai-engineering-os-m0-01-0prz0iqi/packages/tooling\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "command": ["pnpm", "env:check"],
+      "exitCode": 0,
+      "output": "\n> ai-engineering-os@0.0.0 env:check /private/tmp/ai-engineering-os-m0-01-0prz0iqi\n> pnpm --filter @ai-engineering-os/tooling build && node packages/tooling/dist/doctor.js\n\n\n> @ai-engineering-os/tooling@0.0.0 build /private/tmp/ai-engineering-os-m0-01-0prz0iqi/packages/tooling\n> tsc -p tsconfig.json\n\n{\n  \"checks\": [\n    {\n      \"name\": \"node\",\n      \"status\": \"warn\",\n      \"message\": \"Node 22.16+ bootstrap compatibility; Node 24 target still needs verification.\"\n    },\n    {\n      \"name\": \"pnpm\",\n      \"status\": \"pass\",\n      \"message\": \"Pinned pnpm 10.26.2 detected.\"\n    }\n  ]\n}\n"
+    }
+  ],
+  "testedFiles": {
+    ".npmrc": "8a14058324f48f98bb5e3587c49655daf93e30a8be7568b705d238279c6dcd3a",
+    ".prettierignore": "5756e9a21d963b2b078152625930a7f546e7e5ef839df04a7899a053e36b4711",
+    ".prettierrc.json": "bd41c820e2cb4549a3420831f8442d5b76d0d84c88fb8d3f266d1aa3346bfa9d",
+    "eslint.config.mjs": "14a9e3526234f57719f2c68c9d6a33b064a31ba06a4f9ad3ed0e79ee6d74d9ce",
+    "package.json": "9e155d7e5b1ad2cdc6082b74526d4c38d72480fb31e95a40a3b07a97350175fb",
+    "packages/tooling/package.json": "a1930dee1fe10f771890cabb8191b09d2a28381aa70c28e5780e01edd08572ab",
+    "packages/tooling/src/doctor.ts": "8eb825b340054ae242f3eaa749f01ec77b73f9c1270095306dfc8af077452585",
+    "packages/tooling/src/environment.ts": "e5a1c14e90d738602a30ca8c9efc662c41a4d2e19937fff7dd788d680ac6e9c8",
+    "packages/tooling/test/boundaries.test.ts": "1c52eef1a34e3b954f7497e591ed5657fc0e4fcdc961d87693251d16fddcd57c",
+    "packages/tooling/test/environment.test.ts": "28dcbbb1c07a461cb74daa5e64c757e6c3947e01a0dcf604a428989d20356c0a",
+    "packages/tooling/tsconfig.json": "af291906e7662bcd160210dd2f1d8ef54fd3c34be65019bf3dd3db3e0fd44664",
+    "pnpm-lock.yaml": "e8c5570148bdecbbf8143a472c3d2a87a4da45b1cb39aa7951f0c5fd1bb24241",
+    "pnpm-workspace.yaml": "253208fa7c1b64372c219b9e19cef15ed70ca93b66a4d5c4c4d2297a5aff8880",
+    "tsconfig.base.json": "890900f9a1b5b56212d54e26a0c5149d745bec494527e26238151407067f590e",
+    "tsconfig.json": "5b69f133680cf0ff567e19f1e81e931b297d3e520f04474fd62e2a8ff470c347",
+    "vitest.config.ts": "57a14afdf9d5fc5935e62ca7e2c6d71b2dad1b1f4bf422ce96ef6dfd23f51ba2"
+  }
+}

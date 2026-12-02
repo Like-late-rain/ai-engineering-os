@@ -1,0 +1,159 @@
+{
+  "task": "M0-06",
+  "cases": [
+    {
+      "task": "M0-06",
+      "mode": "preview",
+      "node": "v22.16.0",
+      "databaseUrl": "file:./data/m0-06-d5e9cc6b-5e34-4c05-a1bc-eec898c8f4be/smoke.db",
+      "api": "http://127.0.0.1:62900",
+      "web": "http://127.0.0.1:62901",
+      "health": {
+        "status": "ready",
+        "schemaVersion": 4,
+        "sqliteVersion": "3.49.1"
+      },
+      "migrations": [1, 2, 3, 4],
+      "repeatMigrations": [],
+      "runs": [
+        {
+          "id": "17dad0be-484f-438e-9015-c88974132e88",
+          "status": "COMPLETED",
+          "events": 22
+        },
+        {
+          "id": "6c536055-13b1-4d19-b5fd-9807d8f2b3ea",
+          "status": "FAILED",
+          "events": 19
+        },
+        {
+          "id": "2f7261ac-b3ae-4ef9-8db5-6d2acb8118e9",
+          "status": "CANCELLED",
+          "events": 6
+        }
+      ],
+      "reportSha256": "1ca6e9231873256c866df21fcedf4c663322b42c821b386608896f57d018f59e",
+      "sseReplay": true,
+      "restartHistoryUnchanged": true,
+      "ownerReportRejected": true,
+      "untrustedOriginRejected": true,
+      "exitCode": 0
+    },
+    {
+      "task": "M0-06",
+      "mode": "dev",
+      "node": "v22.16.0",
+      "databaseUrl": "file:./data/m0-06-364210d5-b808-44f2-8214-144f86e65e35/smoke.db",
+      "api": "http://127.0.0.1:60448",
+      "web": "http://127.0.0.1:60449",
+      "health": {
+        "status": "ready",
+        "schemaVersion": 4,
+        "sqliteVersion": "3.49.1"
+      },
+      "migrations": [1, 2, 3, 4],
+      "repeatMigrations": [],
+      "runs": [
+        {
+          "id": "35731389-08f7-4043-bb89-151f3a5ef909",
+          "status": "COMPLETED",
+          "events": 22
+        },
+        {
+          "id": "e7baeb87-6a4d-4a2e-95ac-d7b6886c1cef",
+          "status": "FAILED",
+          "events": 19
+        },
+        {
+          "id": "61b844c6-6f80-42ee-a9a2-cc2cab777f3c",
+          "status": "CANCELLED",
+          "events": 6
+        }
+      ],
+      "reportSha256": "d41726b768f03d018b9375380fb472f70a77466160aab179474a7f3852cbfc27",
+      "sseReplay": true,
+      "restartHistoryUnchanged": true,
+      "ownerReportRejected": true,
+      "untrustedOriginRejected": true,
+      "exitCode": 0
+    },
+    {
+      "task": "M0-06",
+      "mode": "preview",
+      "node": "v24.23.0",
+      "databaseUrl": "file:./data/m0-06-d3079367-de64-4b98-9eac-030c7129d577/smoke.db",
+      "api": "http://127.0.0.1:55536",
+      "web": "http://127.0.0.1:55537",
+      "health": {
+        "status": "ready",
+        "schemaVersion": 4,
+        "sqliteVersion": "3.54.1"
+      },
+      "migrations": [1, 2, 3, 4],
+      "repeatMigrations": [],
+      "runs": [
+        {
+          "id": "d7f46b15-4098-4ee3-982e-3f3874a11e20",
+          "status": "COMPLETED",
+          "events": 22
+        },
+        {
+          "id": "8a4b4523-0a21-4c7b-af72-a2c50143b37c",
+          "status": "FAILED",
+          "events": 19
+        },
+        {
+          "id": "95462914-7d54-47b6-9a49-206592a16b0c",
+          "status": "CANCELLED",
+          "events": 6
+        }
+      ],
+      "reportSha256": "3e5103703cd417632c04493effc352e92e5163b196fd40848d846ed754569133",
+      "sseReplay": true,
+      "restartHistoryUnchanged": true,
+      "ownerReportRejected": true,
+      "untrustedOriginRejected": true,
+      "exitCode": 0
+    },
+    {
+      "task": "M0-06",
+      "mode": "dev",
+      "node": "v24.23.0",
+      "databaseUrl": "file:./data/m0-06-73aa431e-27c5-4f12-896a-141dce181d01/smoke.db",
+      "api": "http://127.0.0.1:54708",
+      "web": "http://127.0.0.1:54709",
+      "health": {
+        "status": "ready",
+        "schemaVersion": 4,
+        "sqliteVersion": "3.54.1"
+      },
+      "migrations": [1, 2, 3, 4],
+      "repeatMigrations": [],
+      "runs": [
+        {
+          "id": "83e4864d-b70c-43a0-885e-125343d6b1b6",
+          "status": "COMPLETED",
+          "events": 22
+        },
+        {
+          "id": "0e0e6bfe-74cb-4f02-8c69-d947f3f1eb23",
+          "status": "FAILED",
+          "events": 19
+        },
+        {
+          "id": "848d84ba-446e-4018-ac39-93db3263ca68",
+          "status": "CANCELLED",
+          "events": 6
+        }
+      ],
+      "reportSha256": "0e9c2d287bfd75c3acd4628d8bc6397edb2e2dd97d4c211bc91bf38aadbd33c6",
+      "sseReplay": true,
+      "restartHistoryUnchanged": true,
+      "ownerReportRejected": true,
+      "untrustedOriginRejected": true,
+      "exitCode": 0
+    }
+  ],
+  "defaultDatabaseUsed": false,
+  "browserAutomation": false
+}

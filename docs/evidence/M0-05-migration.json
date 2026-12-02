@@ -1,0 +1,34 @@
+{
+  "task": "M0-05",
+  "schemaVersion": 4,
+  "migrations": [
+    {
+      "version": 1,
+      "name": "0001-foundation",
+      "checksum": "c87a982dcaec8d2e6823c48a085b392e247e4658818b728b8f339db2cc9f5577",
+      "applied_at": "2026-12-01T08:07:39.242Z"
+    },
+    {
+      "version": 2,
+      "name": "0002-audit-guards",
+      "checksum": "96871c62b73bd8f3889ac1342ad88fd0d3b18f17b9edccc6436378a5be97136a",
+      "applied_at": "2026-12-01T08:07:39.242Z"
+    },
+    {
+      "version": 3,
+      "name": "0003-workflow-controls",
+      "checksum": "e13b23ff216233416c166b72bba0c026439d11aa70d00a8077dce65e398a97fe",
+      "applied_at": "2026-12-01T08:37:55.986Z"
+    },
+    {
+      "version": 4,
+      "name": "0004-mock-runs",
+      "checksum": "ddc3cd226e02e170fdf1a6ab3c48a5665296a4c8e82f8b045d581b9cdc87415b",
+      "applied_at": "2026-12-02T07:05:45.855Z"
+    }
+  ],
+  "priorMigrationRowsUnchanged": true,
+  "mockRunsBeforeBrowser": 0,
+  "repeatSha256": "c7c7a92624a6fc4d6a42199747c1499db275a96ef10edf2dc3bc519910477799",
+  "exitCode": 0
+}

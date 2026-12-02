@@ -1,0 +1,81 @@
+[
+  {
+    "port": 3100,
+    "path": "/health",
+    "expected": 200,
+    "status": 200,
+    "body": "{\"status\":\"ok\",\"service\":\"ai-engineering-os-api\",\"version\":\"0.0.0\",\"milestone\":\"M0-02\"}"
+  },
+  {
+    "port": 3000,
+    "path": "/api/health",
+    "expected": 200,
+    "status": 200,
+    "body": "{\"status\":\"ok\",\"service\":\"ai-engineering-os-api\",\"version\":\"0.0.0\",\"milestone\":\"M0-02\"}"
+  },
+  {
+    "port": 3000,
+    "path": "/",
+    "expected": 200,
+    "status": 200,
+    "body": "[HTML omitted]"
+  },
+  {
+    "port": 3100,
+    "path": "/health",
+    "headers": {
+      "Origin": "https://attacker.test"
+    },
+    "expected": 403,
+    "status": 403,
+    "body": "{\"message\":\"Local request rejected.\"}"
+  },
+  {
+    "port": 3000,
+    "path": "/api/health",
+    "headers": {
+      "Origin": "https://attacker.test"
+    },
+    "expected": 403,
+    "status": 403,
+    "body": "Local request rejected."
+  },
+  {
+    "port": 3100,
+    "path": "/health",
+    "headers": {
+      "Host": "attacker.test"
+    },
+    "expected": 403,
+    "status": 403,
+    "body": "{\"message\":\"Local request rejected.\"}"
+  },
+  {
+    "port": 3000,
+    "path": "/",
+    "headers": {
+      "Host": "attacker.test"
+    },
+    "expected": 403,
+    "status": 403,
+    "body": "[HTML omitted]"
+  },
+  {
+    "port": 3000,
+    "path": "/api/health",
+    "headers": {
+      "Sec-Fetch-Site": "cross-site"
+    },
+    "expected": 403,
+    "status": 403,
+    "body": "Local request rejected."
+  },
+  {
+    "port": 3100,
+    "path": "/health",
+    "method": "POST",
+    "expected": 405,
+    "status": 405,
+    "body": ""
+  }
+]

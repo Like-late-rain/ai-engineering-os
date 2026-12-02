@@ -1,0 +1,53 @@
+{
+  "scope": "original working directory; initial installed-toolchain verification before env:check command rename; final source also verified in clean-install report",
+  "records": [
+    {
+      "name": "lint",
+      "chunk_id": "7c6202",
+      "wall_time_seconds": 0.000011875,
+      "exit_code": 0,
+      "original_token_count": 17,
+      "output": "\n> ai-engineering-os@0.0.0 lint /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> eslint . && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+    },
+    {
+      "name": "typecheck",
+      "chunk_id": "e154ba",
+      "wall_time_seconds": 0.000011042,
+      "exit_code": 0,
+      "original_token_count": 43,
+      "output": "\n> ai-engineering-os@0.0.0 typecheck /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> tsc --noEmit && pnpm -r typecheck\n\n\n> @ai-engineering-os/tooling@0.0.0 typecheck /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/tooling\n> tsc --noEmit -p tsconfig.json\n\n"
+    },
+    {
+      "name": "test",
+      "chunk_id": "ccde25",
+      "wall_time_seconds": 0.000004958,
+      "exit_code": 0,
+      "original_token_count": 118,
+      "output": "\n> ai-engineering-os@0.0.0 test /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> vitest run\n\n\n RUN  v4.0.18 /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n\n ✓ packages/tooling/test/environment.test.ts (26 tests) 5ms\n ✓ packages/tooling/test/boundaries.test.ts (15 tests) 571ms\n     ✓ rejects packages/domain/src/probe.ts importing @ai-engineering-os/db  532ms\n\n Test Files  2 passed (2)\n      Tests  41 passed (41)\n   Start at  15:36:45\n   Duration  843ms (transform 84ms, setup 0ms, import 214ms, tests 576ms, environment 0ms)\n\n"
+    },
+    {
+      "name": "build",
+      "chunk_id": "151d93",
+      "wall_time_seconds": 0.000007292,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": "\n> ai-engineering-os@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> pnpm -r build\n\n\n> @ai-engineering-os/tooling@0.0.0 build /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/tooling\n> tsc -p tsconfig.json\n\n"
+    },
+    {
+      "name": "frozen-install",
+      "chunk_id": "6d0630",
+      "wall_time_seconds": 0.246218667,
+      "exit_code": 0,
+      "original_token_count": 35,
+      "output": "Scope: all 2 workspace projects\nLockfile is up to date, resolution step is skipped\nAlready up to date\n\nDone in 308ms using pnpm v10.26.2\n"
+    },
+    {
+      "name": "install-policy",
+      "chunk_id": "fbc734",
+      "wall_time_seconds": 0.084404709,
+      "exit_code": 0,
+      "original_token_count": 2,
+      "output": "true\n"
+    }
+  ]
+}

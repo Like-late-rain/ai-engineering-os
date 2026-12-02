@@ -1,0 +1,87 @@
+name: M0 checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m0-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+        node: ['22.16.0', '24.x']
+    env:
+      CI: 'true'
+      COREPACK_ENABLE_NETWORK: '0'
+      DATABASE_URL: file:./data/m0-06-tests-uninitialized.db
+    steps:
+      - name: Check out source without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          clean: false
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Set up pinned pnpm without dependency installation or cache
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.26.2
+          run_install: false
+          cache: false
+      - name: Install frozen dependencies without lifecycle scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Record actual environment
+        run: pnpm env:check
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Test state, security, storage, UI and adapter contracts
+        run: pnpm test
+      - name: Enforce coverage thresholds
+        run: pnpm test:coverage
+      - name: Build
+        run: pnpm build
+      - name: Verify isolated development launcher and persistence
+        run: pnpm verify:local dev
+      - name: Verify isolated preview launcher and persistence
+        run: pnpm verify:local preview
+      - name: Preserve only coverage and isolated acceptance logs
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: m0-${{ matrix.os }}-node-${{ matrix.node }}
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            coverage/
+            data/m0-06-*/result.json
+            data/m0-06-*/startup.log
+
+  required:
+    name: M0 required checks
+    if: ${{ always() }}
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      CHECKS_RESULT: ${{ needs.checks.result }}
+    steps:
+      - name: Require every matrix job to succeed
+        run: test "$CHECKS_RESULT" = success

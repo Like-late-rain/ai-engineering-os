@@ -1,0 +1,24 @@
+{
+  "name": "@ai-engineering-os/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm build && node dist/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@ai-engineering-os/db": "workspace:*",
+    "@ai-engineering-os/shared": "workspace:*",
+    "@nestjs/common": "11.1.9",
+    "@nestjs/core": "11.1.9",
+    "@nestjs/platform-express": "11.1.9",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "@ai-engineering-os/domain": "workspace:*",
+    "@ai-engineering-os/orchestration": "workspace:*",
+    "@ai-engineering-os/agent-runtimes": "workspace:*"
+  }
+}

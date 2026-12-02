@@ -1,0 +1,136 @@
+{
+  "task": "M0-05",
+  "acceptedOn": "2026-12-02",
+  "schemaVersion": 4,
+  "migrations": [
+    {
+      "version": 1,
+      "name": "0001-foundation",
+      "checksum": "c87a982dcaec8d2e6823c48a085b392e247e4658818b728b8f339db2cc9f5577",
+      "applied_at": "2026-12-01T08:07:39.242Z"
+    },
+    {
+      "version": 2,
+      "name": "0002-audit-guards",
+      "checksum": "96871c62b73bd8f3889ac1342ad88fd0d3b18f17b9edccc6436378a5be97136a",
+      "applied_at": "2026-12-01T08:07:39.242Z"
+    },
+    {
+      "version": 3,
+      "name": "0003-workflow-controls",
+      "checksum": "e13b23ff216233416c166b72bba0c026439d11aa70d00a8077dce65e398a97fe",
+      "applied_at": "2026-12-01T08:37:55.986Z"
+    },
+    {
+      "version": 4,
+      "name": "0004-mock-runs",
+      "checksum": "ddc3cd226e02e170fdf1a6ab3c48a5665296a4c8e82f8b045d581b9cdc87415b",
+      "applied_at": "2026-12-02T07:05:45.855Z"
+    }
+  ],
+  "foreignKeyViolations": [],
+  "counts": {
+    "projects": 1,
+    "runs": 3,
+    "tasks": 3,
+    "workflow_events": 47,
+    "artifacts": 1,
+    "mock_runs": 3
+  },
+  "runs": [
+    {
+      "id": "ccba8ba1-10de-42d8-a075-3ae4e7052ed2",
+      "goal": "[M0-05 验收] 模拟搜索功能的研发与评审",
+      "status": "COMPLETED",
+      "version": 6,
+      "scenario": "success",
+      "execution_state": "finished",
+      "event_count": 22
+    },
+    {
+      "id": "e8d37515-e059-4d56-ae4d-4d6c5a4dab31",
+      "goal": "[M0-05 验收] 固定验证失败场景",
+      "status": "FAILED",
+      "version": 5,
+      "scenario": "verification_failure",
+      "execution_state": "finished",
+      "event_count": 19
+    },
+    {
+      "id": "9f59eb6e-a166-4a69-a8a6-17151dfc0d85",
+      "goal": "[M0-05 验收] 停止模拟场景",
+      "status": "CANCELLED",
+      "version": 2,
+      "scenario": "success",
+      "execution_state": "finished",
+      "event_count": 6
+    }
+  ],
+  "reports": [
+    {
+      "id": "07fa40dc-f435-47a4-875a-5feb5c3301cd",
+      "run_id": "ccba8ba1-10de-42d8-a075-3ae4e7052ed2",
+      "kind": "mock_report",
+      "path": "mock-reports/ccba8ba1-10de-42d8-a075-3ae4e7052ed2.json",
+      "sha256": "348eadc5339c2374a56f042f5032b2ac20cca97d01fba453b277d1b00649dbf3",
+      "metadataKeys": ["simulated", "storage", "contentJson"],
+      "storage": "sqlite-inline",
+      "simulated": true
+    }
+  ],
+  "listeners": {
+    "api": "127.0.0.1:3100",
+    "web": "127.0.0.1:3000"
+  },
+  "priorMigrationRowsUnchanged": true,
+  "reportExport": {
+    "status": 200,
+    "bytes": 517,
+    "sha256": "348eadc5339c2374a56f042f5032b2ac20cca97d01fba453b277d1b00649dbf3",
+    "verifiedAgainst": "actual HTTP response bytes and SQLite inline content",
+    "headerContentType": "application/json; charset=utf-8",
+    "commandsExecuted": [],
+    "commandExitCode": null
+  },
+  "databaseHealth": {
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "schemaVersion": 4,
+      "sqliteVersion": "3.49.1"
+    }
+  },
+  "historyBeforeRestart": [
+    {
+      "runId": "9f59eb6e-a166-4a69-a8a6-17151dfc0d85",
+      "goal": "[M0-05 验收] 停止模拟场景",
+      "scenario": "success",
+      "status": "CANCELLED",
+      "executionState": "finished",
+      "createdAt": "2026-12-02T07:19:41.399Z"
+    },
+    {
+      "runId": "e8d37515-e059-4d56-ae4d-4d6c5a4dab31",
+      "goal": "[M0-05 验收] 固定验证失败场景",
+      "scenario": "verification_failure",
+      "status": "FAILED",
+      "executionState": "finished",
+      "createdAt": "2026-12-02T07:19:23.348Z"
+    },
+    {
+      "runId": "ccba8ba1-10de-42d8-a075-3ae4e7052ed2",
+      "goal": "[M0-05 验收] 模拟搜索功能的研发与评审",
+      "scenario": "success",
+      "status": "COMPLETED",
+      "executionState": "finished",
+      "createdAt": "2026-12-02T07:11:45.999Z"
+    }
+  ],
+  "exitCode": 0,
+  "restart": {
+    "actualDevProcessRestart": true,
+    "historyUnchanged": true,
+    "statusesAndEventCountsUnchanged": true,
+    "exitCode": 0
+  }
+}

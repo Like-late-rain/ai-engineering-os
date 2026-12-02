@@ -1,0 +1,2265 @@
+{
+  "task": "M0-06",
+  "reports": {
+    "node22": {
+      "node": "22.16.0",
+      "summary": {
+        "total": {
+          "lines": {
+            "total": 1640,
+            "covered": 1399,
+            "skipped": 0,
+            "pct": 85.3
+          },
+          "statements": {
+            "total": 1868,
+            "covered": 1551,
+            "skipped": 0,
+            "pct": 83.02
+          },
+          "functions": {
+            "total": 356,
+            "covered": 297,
+            "skipped": 0,
+            "pct": 83.42
+          },
+          "branches": {
+            "total": 1665,
+            "covered": 1342,
+            "skipped": 0,
+            "pct": 80.6
+          },
+          "branchesTrue": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/server/src/app.ts": {
+          "lines": {
+            "total": 23,
+            "covered": 20,
+            "skipped": 0,
+            "pct": 86.95
+          },
+          "functions": {
+            "total": 4,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 50
+          },
+          "statements": {
+            "total": 24,
+            "covered": 21,
+            "skipped": 0,
+            "pct": 87.5
+          },
+          "branches": {
+            "total": 26,
+            "covered": 22,
+            "skipped": 0,
+            "pct": 84.61
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/server/src/database-health.controller.ts": {
+          "lines": {
+            "total": 6,
+            "covered": 6,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 8,
+            "covered": 8,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/server/src/health.controller.ts": {
+          "lines": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/server/src/main.ts": {
+          "lines": {
+            "total": 11,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 11,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 2,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/server/src/mock-streams.ts": {
+          "lines": {
+            "total": 48,
+            "covered": 43,
+            "skipped": 0,
+            "pct": 89.58
+          },
+          "functions": {
+            "total": 7,
+            "covered": 6,
+            "skipped": 0,
+            "pct": 85.71
+          },
+          "statements": {
+            "total": 53,
+            "covered": 45,
+            "skipped": 0,
+            "pct": 84.9
+          },
+          "branches": {
+            "total": 22,
+            "covered": 17,
+            "skipped": 0,
+            "pct": 77.27
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/server/src/mock.controller.ts": {
+          "lines": {
+            "total": 46,
+            "covered": 40,
+            "skipped": 0,
+            "pct": 86.95
+          },
+          "functions": {
+            "total": 22,
+            "covered": 19,
+            "skipped": 0,
+            "pct": 86.36
+          },
+          "statements": {
+            "total": 51,
+            "covered": 45,
+            "skipped": 0,
+            "pct": 88.23
+          },
+          "branches": {
+            "total": 17,
+            "covered": 14,
+            "skipped": 0,
+            "pct": 82.35
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/server/src/workflow.controller.ts": {
+          "lines": {
+            "total": 28,
+            "covered": 27,
+            "skipped": 0,
+            "pct": 96.42
+          },
+          "functions": {
+            "total": 12,
+            "covered": 12,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 35,
+            "covered": 34,
+            "skipped": 0,
+            "pct": 97.14
+          },
+          "branches": {
+            "total": 25,
+            "covered": 24,
+            "skipped": 0,
+            "pct": 96
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/App.tsx": {
+          "lines": {
+            "total": 7,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 71.42
+          },
+          "functions": {
+            "total": 3,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 33.33
+          },
+          "statements": {
+            "total": 7,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 71.42
+          },
+          "branches": {
+            "total": 8,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 87.5
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/ConnectionCanvas.tsx": {
+          "lines": {
+            "total": 88,
+            "covered": 56,
+            "skipped": 0,
+            "pct": 63.63
+          },
+          "functions": {
+            "total": 38,
+            "covered": 23,
+            "skipped": 0,
+            "pct": 60.52
+          },
+          "statements": {
+            "total": 104,
+            "covered": 66,
+            "skipped": 0,
+            "pct": 63.46
+          },
+          "branches": {
+            "total": 140,
+            "covered": 85,
+            "skipped": 0,
+            "pct": 60.71
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/MockWorkbench.tsx": {
+          "lines": {
+            "total": 39,
+            "covered": 37,
+            "skipped": 0,
+            "pct": 94.87
+          },
+          "functions": {
+            "total": 14,
+            "covered": 12,
+            "skipped": 0,
+            "pct": 85.71
+          },
+          "statements": {
+            "total": 46,
+            "covered": 39,
+            "skipped": 0,
+            "pct": 84.78
+          },
+          "branches": {
+            "total": 152,
+            "covered": 116,
+            "skipped": 0,
+            "pct": 76.31
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/health.ts": {
+          "lines": {
+            "total": 16,
+            "covered": 16,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 20,
+            "covered": 19,
+            "skipped": 0,
+            "pct": 95
+          },
+          "branches": {
+            "total": 6,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 83.33
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/icons.tsx": {
+          "lines": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/main.tsx": {
+          "lines": {
+            "total": 3,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 4,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 2,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/mock-api.ts": {
+          "lines": {
+            "total": 59,
+            "covered": 46,
+            "skipped": 0,
+            "pct": 77.96
+          },
+          "functions": {
+            "total": 14,
+            "covered": 9,
+            "skipped": 0,
+            "pct": 64.28
+          },
+          "statements": {
+            "total": 68,
+            "covered": 49,
+            "skipped": 0,
+            "pct": 72.05
+          },
+          "branches": {
+            "total": 44,
+            "covered": 18,
+            "skipped": 0,
+            "pct": 40.9
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/use-health.ts": {
+          "lines": {
+            "total": 17,
+            "covered": 17,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 7,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 23,
+            "covered": 23,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 6,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 83.33
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/apps/web/src/use-mock-workbench.ts": {
+          "lines": {
+            "total": 138,
+            "covered": 104,
+            "skipped": 0,
+            "pct": 75.36
+          },
+          "functions": {
+            "total": 26,
+            "covered": 18,
+            "skipped": 0,
+            "pct": 69.23
+          },
+          "statements": {
+            "total": 152,
+            "covered": 112,
+            "skipped": 0,
+            "pct": 73.68
+          },
+          "branches": {
+            "total": 74,
+            "covered": 37,
+            "skipped": 0,
+            "pct": 50
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/agent-runtimes/src/mock/index.ts": {
+          "lines": {
+            "total": 59,
+            "covered": 59,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 11,
+            "covered": 10,
+            "skipped": 0,
+            "pct": 90.9
+          },
+          "statements": {
+            "total": 63,
+            "covered": 62,
+            "skipped": 0,
+            "pct": 98.41
+          },
+          "branches": {
+            "total": 33,
+            "covered": 31,
+            "skipped": 0,
+            "pct": 93.93
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/cli.ts": {
+          "lines": {
+            "total": 8,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 9,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 6,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/connection.ts": {
+          "lines": {
+            "total": 6,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 66.66
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 6,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 66.66
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/database-access.ts": {
+          "lines": {
+            "total": 20,
+            "covered": 19,
+            "skipped": 0,
+            "pct": 95
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 22,
+            "covered": 21,
+            "skipped": 0,
+            "pct": 95.45
+          },
+          "branches": {
+            "total": 17,
+            "covered": 16,
+            "skipped": 0,
+            "pct": 94.11
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/errors.ts": {
+          "lines": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/index.ts": {
+          "lines": {
+            "total": 34,
+            "covered": 34,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 39,
+            "covered": 38,
+            "skipped": 0,
+            "pct": 97.43
+          },
+          "branches": {
+            "total": 14,
+            "covered": 12,
+            "skipped": 0,
+            "pct": 85.71
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/migrate.ts": {
+          "lines": {
+            "total": 62,
+            "covered": 59,
+            "skipped": 0,
+            "pct": 95.16
+          },
+          "functions": {
+            "total": 10,
+            "covered": 10,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 66,
+            "covered": 63,
+            "skipped": 0,
+            "pct": 95.45
+          },
+          "branches": {
+            "total": 52,
+            "covered": 49,
+            "skipped": 0,
+            "pct": 94.23
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/mock-store.ts": {
+          "lines": {
+            "total": 163,
+            "covered": 148,
+            "skipped": 0,
+            "pct": 90.79
+          },
+          "functions": {
+            "total": 32,
+            "covered": 32,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 183,
+            "covered": 158,
+            "skipped": 0,
+            "pct": 86.33
+          },
+          "branches": {
+            "total": 191,
+            "covered": 163,
+            "skipped": 0,
+            "pct": 85.34
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/paths.ts": {
+          "lines": {
+            "total": 34,
+            "covered": 33,
+            "skipped": 0,
+            "pct": 97.05
+          },
+          "functions": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 40,
+            "covered": 38,
+            "skipped": 0,
+            "pct": 95
+          },
+          "branches": {
+            "total": 37,
+            "covered": 32,
+            "skipped": 0,
+            "pct": 86.48
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/workflow-store.ts": {
+          "lines": {
+            "total": 59,
+            "covered": 54,
+            "skipped": 0,
+            "pct": 91.52
+          },
+          "functions": {
+            "total": 23,
+            "covered": 22,
+            "skipped": 0,
+            "pct": 95.65
+          },
+          "statements": {
+            "total": 67,
+            "covered": 57,
+            "skipped": 0,
+            "pct": 85.07
+          },
+          "branches": {
+            "total": 54,
+            "covered": 44,
+            "skipped": 0,
+            "pct": 81.48
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/migrations/0001-foundation.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/migrations/0002-audit-guards.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/migrations/0003-workflow-controls.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/migrations/0004-mock-runs.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/migrations/index.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/db/src/migrations/types.ts": {
+          "lines": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/domain/src/index.ts": {
+          "lines": {
+            "total": 237,
+            "covered": 225,
+            "skipped": 0,
+            "pct": 94.93
+          },
+          "functions": {
+            "total": 21,
+            "covered": 21,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 264,
+            "covered": 248,
+            "skipped": 0,
+            "pct": 93.93
+          },
+          "branches": {
+            "total": 221,
+            "covered": 206,
+            "skipped": 0,
+            "pct": 93.21
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/domain/src/mock.ts": {
+          "lines": {
+            "total": 8,
+            "covered": 8,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 9,
+            "covered": 9,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 18,
+            "covered": 16,
+            "skipped": 0,
+            "pct": 88.88
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/orchestration/src/index.ts": {
+          "lines": {
+            "total": 37,
+            "covered": 36,
+            "skipped": 0,
+            "pct": 97.29
+          },
+          "functions": {
+            "total": 7,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 39,
+            "covered": 38,
+            "skipped": 0,
+            "pct": 97.43
+          },
+          "branches": {
+            "total": 58,
+            "covered": 56,
+            "skipped": 0,
+            "pct": 96.55
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/orchestration/src/mock-coordinator.ts": {
+          "lines": {
+            "total": 175,
+            "covered": 165,
+            "skipped": 0,
+            "pct": 94.28
+          },
+          "functions": {
+            "total": 45,
+            "covered": 44,
+            "skipped": 0,
+            "pct": 97.77
+          },
+          "statements": {
+            "total": 211,
+            "covered": 192,
+            "skipped": 0,
+            "pct": 90.99
+          },
+          "branches": {
+            "total": 133,
+            "covered": 106,
+            "skipped": 0,
+            "pct": 79.69
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared/src/index.ts": {
+          "lines": {
+            "total": 9,
+            "covered": 9,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 15,
+            "covered": 15,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 24,
+            "covered": 24,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared/src/local-http.ts": {
+          "lines": {
+            "total": 25,
+            "covered": 25,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 30,
+            "covered": 29,
+            "skipped": 0,
+            "pct": 96.66
+          },
+          "branches": {
+            "total": 42,
+            "covered": 41,
+            "skipped": 0,
+            "pct": 97.61
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/shared/src/mock.ts": {
+          "lines": {
+            "total": 78,
+            "covered": 75,
+            "skipped": 0,
+            "pct": 96.15
+          },
+          "functions": {
+            "total": 14,
+            "covered": 14,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 85,
+            "covered": 81,
+            "skipped": 0,
+            "pct": 95.29
+          },
+          "branches": {
+            "total": 181,
+            "covered": 175,
+            "skipped": 0,
+            "pct": 96.68
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/tooling/src/doctor.ts": {
+          "lines": {
+            "total": 3,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "statements": {
+            "total": 4,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 2,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/packages/tooling/src/environment.ts": {
+          "lines": {
+            "total": 16,
+            "covered": 16,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 19,
+            "covered": 18,
+            "skipped": 0,
+            "pct": 94.73
+          },
+          "branches": {
+            "total": 19,
+            "covered": 18,
+            "skipped": 0,
+            "pct": 94.73
+          }
+        },
+        "/Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os/scripts/serve.mjs": {
+          "lines": {
+            "total": 65,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 17,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "statements": {
+            "total": 77,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 36,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        }
+      },
+      "exitCode": 0
+    },
+    "node24": {
+      "node": "24.23.0",
+      "summary": {
+        "total": {
+          "lines": {
+            "total": 1640,
+            "covered": 1399,
+            "skipped": 0,
+            "pct": 85.3
+          },
+          "statements": {
+            "total": 1868,
+            "covered": 1551,
+            "skipped": 0,
+            "pct": 83.02
+          },
+          "functions": {
+            "total": 356,
+            "covered": 297,
+            "skipped": 0,
+            "pct": 83.42
+          },
+          "branches": {
+            "total": 1665,
+            "covered": 1342,
+            "skipped": 0,
+            "pct": 80.6
+          },
+          "branchesTrue": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/server/src/app.ts": {
+          "lines": {
+            "total": 23,
+            "covered": 20,
+            "skipped": 0,
+            "pct": 86.95
+          },
+          "functions": {
+            "total": 4,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 50
+          },
+          "statements": {
+            "total": 24,
+            "covered": 21,
+            "skipped": 0,
+            "pct": 87.5
+          },
+          "branches": {
+            "total": 26,
+            "covered": 22,
+            "skipped": 0,
+            "pct": 84.61
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/server/src/database-health.controller.ts": {
+          "lines": {
+            "total": 6,
+            "covered": 6,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 8,
+            "covered": 8,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/server/src/health.controller.ts": {
+          "lines": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/server/src/main.ts": {
+          "lines": {
+            "total": 11,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 11,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 2,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/server/src/mock-streams.ts": {
+          "lines": {
+            "total": 48,
+            "covered": 43,
+            "skipped": 0,
+            "pct": 89.58
+          },
+          "functions": {
+            "total": 7,
+            "covered": 6,
+            "skipped": 0,
+            "pct": 85.71
+          },
+          "statements": {
+            "total": 53,
+            "covered": 45,
+            "skipped": 0,
+            "pct": 84.9
+          },
+          "branches": {
+            "total": 22,
+            "covered": 17,
+            "skipped": 0,
+            "pct": 77.27
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/server/src/mock.controller.ts": {
+          "lines": {
+            "total": 46,
+            "covered": 40,
+            "skipped": 0,
+            "pct": 86.95
+          },
+          "functions": {
+            "total": 22,
+            "covered": 19,
+            "skipped": 0,
+            "pct": 86.36
+          },
+          "statements": {
+            "total": 51,
+            "covered": 45,
+            "skipped": 0,
+            "pct": 88.23
+          },
+          "branches": {
+            "total": 17,
+            "covered": 14,
+            "skipped": 0,
+            "pct": 82.35
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/server/src/workflow.controller.ts": {
+          "lines": {
+            "total": 28,
+            "covered": 27,
+            "skipped": 0,
+            "pct": 96.42
+          },
+          "functions": {
+            "total": 12,
+            "covered": 12,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 35,
+            "covered": 34,
+            "skipped": 0,
+            "pct": 97.14
+          },
+          "branches": {
+            "total": 25,
+            "covered": 24,
+            "skipped": 0,
+            "pct": 96
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/App.tsx": {
+          "lines": {
+            "total": 7,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 71.42
+          },
+          "functions": {
+            "total": 3,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 33.33
+          },
+          "statements": {
+            "total": 7,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 71.42
+          },
+          "branches": {
+            "total": 8,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 87.5
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/ConnectionCanvas.tsx": {
+          "lines": {
+            "total": 88,
+            "covered": 56,
+            "skipped": 0,
+            "pct": 63.63
+          },
+          "functions": {
+            "total": 38,
+            "covered": 23,
+            "skipped": 0,
+            "pct": 60.52
+          },
+          "statements": {
+            "total": 104,
+            "covered": 66,
+            "skipped": 0,
+            "pct": 63.46
+          },
+          "branches": {
+            "total": 140,
+            "covered": 85,
+            "skipped": 0,
+            "pct": 60.71
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/MockWorkbench.tsx": {
+          "lines": {
+            "total": 39,
+            "covered": 37,
+            "skipped": 0,
+            "pct": 94.87
+          },
+          "functions": {
+            "total": 14,
+            "covered": 12,
+            "skipped": 0,
+            "pct": 85.71
+          },
+          "statements": {
+            "total": 46,
+            "covered": 39,
+            "skipped": 0,
+            "pct": 84.78
+          },
+          "branches": {
+            "total": 152,
+            "covered": 116,
+            "skipped": 0,
+            "pct": 76.31
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/health.ts": {
+          "lines": {
+            "total": 16,
+            "covered": 16,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 20,
+            "covered": 19,
+            "skipped": 0,
+            "pct": 95
+          },
+          "branches": {
+            "total": 6,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 83.33
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/icons.tsx": {
+          "lines": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/main.tsx": {
+          "lines": {
+            "total": 3,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 4,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 2,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/mock-api.ts": {
+          "lines": {
+            "total": 59,
+            "covered": 46,
+            "skipped": 0,
+            "pct": 77.96
+          },
+          "functions": {
+            "total": 14,
+            "covered": 9,
+            "skipped": 0,
+            "pct": 64.28
+          },
+          "statements": {
+            "total": 68,
+            "covered": 49,
+            "skipped": 0,
+            "pct": 72.05
+          },
+          "branches": {
+            "total": 44,
+            "covered": 18,
+            "skipped": 0,
+            "pct": 40.9
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/use-health.ts": {
+          "lines": {
+            "total": 17,
+            "covered": 17,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 7,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 23,
+            "covered": 23,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 6,
+            "covered": 5,
+            "skipped": 0,
+            "pct": 83.33
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/apps/web/src/use-mock-workbench.ts": {
+          "lines": {
+            "total": 138,
+            "covered": 104,
+            "skipped": 0,
+            "pct": 75.36
+          },
+          "functions": {
+            "total": 26,
+            "covered": 18,
+            "skipped": 0,
+            "pct": 69.23
+          },
+          "statements": {
+            "total": 152,
+            "covered": 112,
+            "skipped": 0,
+            "pct": 73.68
+          },
+          "branches": {
+            "total": 74,
+            "covered": 37,
+            "skipped": 0,
+            "pct": 50
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/agent-runtimes/src/mock/index.ts": {
+          "lines": {
+            "total": 59,
+            "covered": 59,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 11,
+            "covered": 10,
+            "skipped": 0,
+            "pct": 90.9
+          },
+          "statements": {
+            "total": 63,
+            "covered": 62,
+            "skipped": 0,
+            "pct": 98.41
+          },
+          "branches": {
+            "total": 33,
+            "covered": 31,
+            "skipped": 0,
+            "pct": 93.93
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/cli.ts": {
+          "lines": {
+            "total": 8,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 9,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 6,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/connection.ts": {
+          "lines": {
+            "total": 6,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 66.66
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 6,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 66.66
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/database-access.ts": {
+          "lines": {
+            "total": 20,
+            "covered": 19,
+            "skipped": 0,
+            "pct": 95
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 22,
+            "covered": 21,
+            "skipped": 0,
+            "pct": 95.45
+          },
+          "branches": {
+            "total": 17,
+            "covered": 16,
+            "skipped": 0,
+            "pct": 94.11
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/errors.ts": {
+          "lines": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/index.ts": {
+          "lines": {
+            "total": 34,
+            "covered": 34,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 39,
+            "covered": 38,
+            "skipped": 0,
+            "pct": 97.43
+          },
+          "branches": {
+            "total": 14,
+            "covered": 12,
+            "skipped": 0,
+            "pct": 85.71
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/migrate.ts": {
+          "lines": {
+            "total": 62,
+            "covered": 59,
+            "skipped": 0,
+            "pct": 95.16
+          },
+          "functions": {
+            "total": 10,
+            "covered": 10,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 66,
+            "covered": 63,
+            "skipped": 0,
+            "pct": 95.45
+          },
+          "branches": {
+            "total": 52,
+            "covered": 49,
+            "skipped": 0,
+            "pct": 94.23
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/mock-store.ts": {
+          "lines": {
+            "total": 163,
+            "covered": 148,
+            "skipped": 0,
+            "pct": 90.79
+          },
+          "functions": {
+            "total": 32,
+            "covered": 32,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 183,
+            "covered": 158,
+            "skipped": 0,
+            "pct": 86.33
+          },
+          "branches": {
+            "total": 191,
+            "covered": 163,
+            "skipped": 0,
+            "pct": 85.34
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/paths.ts": {
+          "lines": {
+            "total": 34,
+            "covered": 33,
+            "skipped": 0,
+            "pct": 97.05
+          },
+          "functions": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 40,
+            "covered": 38,
+            "skipped": 0,
+            "pct": 95
+          },
+          "branches": {
+            "total": 37,
+            "covered": 32,
+            "skipped": 0,
+            "pct": 86.48
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/workflow-store.ts": {
+          "lines": {
+            "total": 59,
+            "covered": 54,
+            "skipped": 0,
+            "pct": 91.52
+          },
+          "functions": {
+            "total": 23,
+            "covered": 22,
+            "skipped": 0,
+            "pct": 95.65
+          },
+          "statements": {
+            "total": 67,
+            "covered": 57,
+            "skipped": 0,
+            "pct": 85.07
+          },
+          "branches": {
+            "total": 54,
+            "covered": 44,
+            "skipped": 0,
+            "pct": 81.48
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/migrations/0001-foundation.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/migrations/0002-audit-guards.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/migrations/0003-workflow-controls.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/migrations/0004-mock-runs.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/migrations/index.ts": {
+          "lines": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/db/src/migrations/types.ts": {
+          "lines": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/domain/src/index.ts": {
+          "lines": {
+            "total": 237,
+            "covered": 225,
+            "skipped": 0,
+            "pct": 94.93
+          },
+          "functions": {
+            "total": 21,
+            "covered": 21,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 264,
+            "covered": 248,
+            "skipped": 0,
+            "pct": 93.93
+          },
+          "branches": {
+            "total": 221,
+            "covered": 206,
+            "skipped": 0,
+            "pct": 93.21
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/domain/src/mock.ts": {
+          "lines": {
+            "total": 8,
+            "covered": 8,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 9,
+            "covered": 9,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 18,
+            "covered": 16,
+            "skipped": 0,
+            "pct": 88.88
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/orchestration/src/index.ts": {
+          "lines": {
+            "total": 37,
+            "covered": 36,
+            "skipped": 0,
+            "pct": 97.29
+          },
+          "functions": {
+            "total": 7,
+            "covered": 7,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 39,
+            "covered": 38,
+            "skipped": 0,
+            "pct": 97.43
+          },
+          "branches": {
+            "total": 58,
+            "covered": 56,
+            "skipped": 0,
+            "pct": 96.55
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/orchestration/src/mock-coordinator.ts": {
+          "lines": {
+            "total": 175,
+            "covered": 165,
+            "skipped": 0,
+            "pct": 94.28
+          },
+          "functions": {
+            "total": 45,
+            "covered": 44,
+            "skipped": 0,
+            "pct": 97.77
+          },
+          "statements": {
+            "total": 211,
+            "covered": 192,
+            "skipped": 0,
+            "pct": 90.99
+          },
+          "branches": {
+            "total": 133,
+            "covered": 106,
+            "skipped": 0,
+            "pct": 79.69
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/shared/src/index.ts": {
+          "lines": {
+            "total": 9,
+            "covered": 9,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 15,
+            "covered": 15,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 24,
+            "covered": 24,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/shared/src/local-http.ts": {
+          "lines": {
+            "total": 25,
+            "covered": 25,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 30,
+            "covered": 29,
+            "skipped": 0,
+            "pct": 96.66
+          },
+          "branches": {
+            "total": 42,
+            "covered": 41,
+            "skipped": 0,
+            "pct": 97.61
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/shared/src/mock.ts": {
+          "lines": {
+            "total": 78,
+            "covered": 75,
+            "skipped": 0,
+            "pct": 96.15
+          },
+          "functions": {
+            "total": 14,
+            "covered": 14,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 85,
+            "covered": 81,
+            "skipped": 0,
+            "pct": 95.29
+          },
+          "branches": {
+            "total": 181,
+            "covered": 175,
+            "skipped": 0,
+            "pct": 96.68
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/tooling/src/doctor.ts": {
+          "lines": {
+            "total": 3,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 1,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "statements": {
+            "total": 4,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 2,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/packages/tooling/src/environment.ts": {
+          "lines": {
+            "total": 16,
+            "covered": 16,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          },
+          "statements": {
+            "total": 19,
+            "covered": 18,
+            "skipped": 0,
+            "pct": 94.73
+          },
+          "branches": {
+            "total": 19,
+            "covered": 18,
+            "skipped": 0,
+            "pct": 94.73
+          }
+        },
+        "/private/var/folders/3f/xdy2576513x41zpbm65f2ls80000gn/T/ai-os-m006-clean-WueKVm/scripts/serve.mjs": {
+          "lines": {
+            "total": 65,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "functions": {
+            "total": 17,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "statements": {
+            "total": 77,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          },
+          "branches": {
+            "total": 36,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 0
+          }
+        }
+      },
+      "exitCode": 0
+    }
+  }
+}

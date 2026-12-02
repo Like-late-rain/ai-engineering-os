@@ -1,0 +1,108 @@
+{
+  "acceptedOn": "2026-12-02",
+  "notes": [
+    "Requested viewport sizes differ from effective CSS sizes due to browser scaling; metrics record actual DOM widths.",
+    "Failure wait initially hit selector deadline; refreshed state confirmed final FAILED result."
+  ],
+  "cases": [
+    {
+      "case": "success-reload",
+      "url": "http://127.0.0.1:3000/?run=ccba8ba1-10de-42d8-a075-3ae4e7052ed2",
+      "status": "模拟已完成\n已保存 22 条事件",
+      "report": "模拟检查通过"
+    },
+    {
+      "case": "verification-failure",
+      "url": "http://127.0.0.1:3000/?run=e8d37515-e059-4d56-ae4d-4d6c5a4dab31",
+      "status": "模拟未通过\n已保存 19 条事件",
+      "report": "未发布成功报告",
+      "exportLinks": 0
+    },
+    {
+      "case": "owner-cancel",
+      "url": "http://127.0.0.1:3000/?run=9f59eb6e-a166-4a69-a8a6-17151dfc0d85",
+      "status": "模拟已停止\n已保存 6 条事件",
+      "report": "模拟已停止"
+    },
+    {
+      "case": "mobile-390",
+      "scrollWidth": 433,
+      "stages": [
+        {
+          "rect": {
+            "left": 32.552085876464844,
+            "right": 400.7812728881836,
+            "width": 368.2291870117187
+          },
+          "text": "✓需求保存模拟目标已记录"
+        },
+        {
+          "rect": {
+            "left": 32.552085876464844,
+            "right": 400.7812728881836,
+            "width": 368.2291870117187
+          },
+          "text": "02模拟开发确定性 Mock 会话已中断"
+        },
+        {
+          "rect": {
+            "left": 32.552085876464844,
+            "right": 400.7812728881836,
+            "width": 368.2291870117187
+          },
+          "text": "03模拟验证固定规则检查等待前序"
+        },
+        {
+          "rect": {
+            "left": 32.552085876464844,
+            "right": 400.7812728881836,
+            "width": 368.2291870117187
+          },
+          "text": "04Lead 评审服务端模拟评审等待前序"
+        },
+        {
+          "rect": {
+            "left": 32.552085876464844,
+            "right": 400.7812728881836,
+            "width": 368.2291870117187
+          },
+          "text": "05模拟报告保存与校验报告等待前序"
+        }
+      ],
+      "width": 433
+    },
+    {
+      "case": "small-phone",
+      "metrics": {
+        "clientWidth": 416,
+        "scrollWidth": 416
+      },
+      "selectedStage": "true"
+    },
+    {
+      "case": "narrow-effective-width",
+      "requestedWidth": 338,
+      "clientWidth": 375,
+      "scrollWidth": 375
+    },
+    {
+      "case": "tablet-default-and-keyboard",
+      "metrics": {
+        "activeLabel": "mock-scenario",
+        "scrollWidth": 690,
+        "width": 690
+      }
+    },
+    {
+      "case": "desktop-breakpoint",
+      "metrics": {
+        "scrollWidth": 1600,
+        "width": 1600
+      }
+    },
+    {
+      "case": "console-errors",
+      "entries": []
+    }
+  ]
+}

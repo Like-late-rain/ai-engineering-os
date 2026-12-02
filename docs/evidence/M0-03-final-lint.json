@@ -1,0 +1,9 @@
+{
+  "task": "M0-03",
+  "command": "pnpm lint",
+  "chunk_id": "cdc887",
+  "wall_time_seconds": 3.931892958,
+  "exit_code": 0,
+  "original_token_count": 17,
+  "output": "\n> ai-engineering-os@0.0.0 lint /Users/yuechunyu/Documents/project/newWorld/创业项目/ai-engineering-os\n> eslint . && prettier --check .\n\nChecking formatting...\nAll matched files use Prettier code style!\n"
+}

@@ -1,0 +1,58 @@
+{
+  "task": "M0-03",
+  "database": "data/ai-engineering-os.db",
+  "node": "v22.16.0",
+  "sqlite": "3.49.1",
+  "journalMode": {
+    "journal_mode": "wal"
+  },
+  "tables": [
+    {
+      "name": "approvals"
+    },
+    {
+      "name": "artifacts"
+    },
+    {
+      "name": "projects"
+    },
+    {
+      "name": "runs"
+    },
+    {
+      "name": "schema_migrations"
+    },
+    {
+      "name": "tasks"
+    },
+    {
+      "name": "workflow_events"
+    }
+  ],
+  "migrations": [
+    {
+      "version": 1,
+      "name": "0001-foundation",
+      "checksum": "c87a982dcaec8d2e6823c48a085b392e247e4658818b728b8f339db2cc9f5577",
+      "applied_at": "2026-12-01T08:07:39.242Z"
+    },
+    {
+      "version": 2,
+      "name": "0002-audit-guards",
+      "checksum": "96871c62b73bd8f3889ac1342ad88fd0d3b18f17b9edccc6436378a5be97136a",
+      "applied_at": "2026-12-01T08:07:39.242Z"
+    }
+  ],
+  "rowCounts": {
+    "projects": 0,
+    "runs": 0,
+    "tasks": 0,
+    "workflow_events": 0,
+    "approvals": 0,
+    "artifacts": 0
+  },
+  "foreignKeyCheck": [],
+  "fileMode": "600",
+  "directoryMode": "700",
+  "sha256AfterRepeat": "c5f146ceb7ec38ad9ad64f88c4ae0d68f602e56b16adcd1ad39d8fe5c65408ab"
+}
