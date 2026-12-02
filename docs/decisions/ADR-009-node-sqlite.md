@@ -25,3 +25,7 @@ node:sqlite 在实际 Node 22.16 仍明确输出 ExperimentalWarning，不能当
 ## M0-06 补充（2026-12-02）
 
 在同一 macOS arm64 主机的新目录/空依赖缓存上，独立 Node 24.23.0 / SQLite 3.54.1 的 640 项测试、覆盖率、构建及真实启动/重启验收通过；系统 Node 仍为 22.16.0，没有更改其安装。Node24 发行包已核对官方 SHA256；源码与固定 @types/node 22.18.6 的已有 API 子集保持兼容。目标版本[官方 SQLite 文档](https://github.com/nodejs/node/blob/v24.23.0/doc/api/sqlite.md)将其列为 Stability 1.2（release candidate），不宣称稳定生产 API。远端 Linux/macOS 尚未运行，具体证据见 [M0-06](../evidence/M0-06.md)。
+
+## M0-06 远端并发缺陷修复（2026-12-02）
+
+负向 CI 的 macOS/Node22 除指定失败断言外，额外发现并发初始化在 `PRAGMA journal_mode=WAL` 返回 SQLITE_BUSY（errcode=5），原 busy_timeout 并未等待。仅对迁移 DDL 之前的幂等 journal/synchronous 配置增加最多 5 秒的有界 BUSY 等待；每次 SQLite 等待不超过剩余预算，最终恢复常规 5 秒 busy_timeout。非 BUSY 错误原样失败，不重放迁移或业务 SQL，不改变既有迁移及所有权校验顺序。新增立即 BUSY、真实读锁超时、I/O 错误与预算限制回归，并将双进程迁移用例重复为四轮；原负向分支仍只包含指定失败文件。

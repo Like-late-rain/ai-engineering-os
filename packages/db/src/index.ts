@@ -1,6 +1,6 @@
 import type { DatabaseHealthResponse } from '@ai-engineering-os/shared';
 import { DatabaseError } from './errors.js';
-import { openConnection } from './connection.js';
+import { openConnection, configureJournal } from './connection.js';
 import {
   assertManagedOrEmpty,
   hasLedger,
@@ -38,7 +38,7 @@ export function migrateManagedDatabase(scope: DatabaseScope): MigrationResult {
       // Check ownership before any persistent PRAGMA can modify an existing database.
       assertManagedOrEmpty(database);
       readHistory(database);
-      database.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL;');
+      configureJournal(database);
       return runMigrations(database);
     } finally {
       database.close();

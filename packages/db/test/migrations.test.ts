@@ -233,30 +233,34 @@ describe('real SQLite migrations', () => {
     expect(database.prepare('SELECT name FROM sqlite_schema').all()).toEqual([]);
   });
 
-  it('serializes two processes migrating the same fresh database', async () => {
-    const scope = fixtureScope();
-    const entry = new URL('../dist/index.js', import.meta.url).href;
-    const code = `import {migrateManagedDatabase} from ${JSON.stringify(entry)}; console.log(JSON.stringify(migrateManagedDatabase({repositoryRoot:process.argv[1]})));`;
-    const execute = promisify(execFile);
-    const results = await Promise.all(
-      [0, 1].map(async () => {
-        const { stdout } = await execute(
-          process.execPath,
-          ['--input-type=module', '-e', code, scope.repositoryRoot],
-          { timeout: 15000 },
-        );
-        const parsed: unknown = JSON.parse(stdout);
-        if (
-          typeof parsed !== 'object' ||
-          parsed === null ||
-          !('appliedVersions' in parsed) ||
-          !Array.isArray(parsed.appliedVersions)
-        )
-          throw new Error('Invalid migration output.');
-        return parsed.appliedVersions.length;
-      }),
-    );
-    expect(results.sort()).toEqual([0, 4]);
-    expect(readDatabaseHealth(scope)).toMatchObject({ status: 'ready', schemaVersion: 4 });
-  }, 20000);
+  it.each([1, 2, 3, 4])(
+    'serializes two processes migrating the same fresh database (%s)',
+    async () => {
+      const scope = fixtureScope();
+      const entry = new URL('../dist/index.js', import.meta.url).href;
+      const code = `import {migrateManagedDatabase} from ${JSON.stringify(entry)}; console.log(JSON.stringify(migrateManagedDatabase({repositoryRoot:process.argv[1]})));`;
+      const execute = promisify(execFile);
+      const results = await Promise.all(
+        [0, 1].map(async () => {
+          const { stdout } = await execute(
+            process.execPath,
+            ['--input-type=module', '-e', code, scope.repositoryRoot],
+            { timeout: 15000 },
+          );
+          const parsed: unknown = JSON.parse(stdout);
+          if (
+            typeof parsed !== 'object' ||
+            parsed === null ||
+            !('appliedVersions' in parsed) ||
+            !Array.isArray(parsed.appliedVersions)
+          )
+            throw new Error('Invalid migration output.');
+          return parsed.appliedVersions.length;
+        }),
+      );
+      expect(results.sort()).toEqual([0, 4]);
+      expect(readDatabaseHealth(scope)).toMatchObject({ status: 'ready', schemaVersion: 4 });
+    },
+    20000,
+  );
 });
