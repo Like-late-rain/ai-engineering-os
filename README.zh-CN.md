@@ -2,13 +2,13 @@
 
 [English](README.md)
 
-本地优先、模型无关的 AI 研发交付平台。**M0-06 本地复验**：macOS 下 Node 22.16.0 与独立 Node 24.23.0 的严格检查、640 项测试、覆盖率门槛、新目录空缓存安装和 dev/preview 重启验收已通过。Linux/macOS CI 矩阵已配置，远端运行及故意失败 PR 尚未验证，**M0 整体仍未完成**。现有科技风工作台仅运行明确标识的模拟流程；见 [M0-06 证据](docs/evidence/M0-06.md)与[模拟闭环验收](docs/evidence/M0-05.md)。
+本地优先、模型无关的 AI 研发交付平台。**M0 已验收**：SQLite、确定性状态规则、科技风 Mock 闭环已通过本地及[Linux/macOS 四格 CI](https://github.com/Like-late-rain/ai-engineering-os/actions/runs/46879065272)。每格 647 项测试、覆盖率、构建、真实 dev/preview 重启验收均通过；[故意失败 PR](https://github.com/Like-late-rain/ai-engineering-os/pull/2)被 CI 拒绝并已关闭。[正向 PR](https://github.com/Like-late-rain/ai-engineering-os/pull/1)保留草稿，main 尚未合并。**当前仍是明确模拟流程，真实 Agent/模型/工具执行属于尚未开始的 M1。** 详见 [M0-06 证据](docs/evidence/M0-06.md)。
 
 ## 开发环境与实际命令
 
-见[双语安装与故障定位指南](docs/INSTALL.md)。M0-06 的覆盖率与隔离启动本地检查已通过；远端 CI 验收仍待授权后观察。
+见[双语安装与故障定位指南](docs/INSTALL.md)。M0-06 的覆盖率与隔离启动本地检查已通过；远端四格与失败门禁已实际验收，M1 尚未开始。
 
-目标 Node 24.x；当前也接受稳定版 Node 22.16+（限 22.x），env:check 会给出兼容提示。已在当前 macOS arm64 主机验证独立 Node 24.23.0 和新目录空缓存安装；全新操作系统及其他平台仍需实际 CI 证据。固定 pnpm 10.26.2，并需要 Git；不自动修改系统工具链。
+目标 Node 24.x；当前也接受稳定版 Node 22.16+（限 22.x），env:check 会给出兼容提示。已在当前 macOS arm64 主机验证独立 Node 24.23.0 和新目录空缓存安装；GitHub 新运行环境 Ubuntu 26.04.1 / macOS 15.8.2 的 Node22.16.0、24.22.3 也已通过；Windows 和其他版本仍未验证。固定 pnpm 10.26.2，并需要 Git；不自动修改系统工具链。
 
 仓库规则要求依赖安装和联网先获 Owner 批准。先审阅 package.json，批准后执行：
 
@@ -49,7 +49,7 @@ pnpm start
 | pnpm start        | build 后启动本地预览，不用于部署                                     |
 | pnpm db:migrate   | 经当次批准后，显式迁移仓库 data/ 内的 SQLite                         |
 
-使用 `env:check` 避开 pnpm 自带的 `doctor` 命令。`pnpm test:coverage` 使用 V8 生成 coverage/ 报告并执行门槛；build 后、获批新临时库迁移时，`pnpm verify:local dev` 和 `pnpm verify:local preview` 验证真实启动器、HTTP/代理、模拟流程和重启，不使用默认库或原端口。它们不等同浏览器自动化。目前没有 `test:e2e` 脚本；CI 配置已编写，远端运行仍未验证。M0 不需要真实模型密钥；当前没有项目导入、真实 Agent/模型执行或正式 Owner 交付报告。
+使用 `env:check` 避开 pnpm 自带的 `doctor` 命令。`pnpm test:coverage` 使用 V8 生成 coverage/ 报告并执行门槛；build 后、获批新临时库迁移时，`pnpm verify:local dev` 和 `pnpm verify:local preview` 验证真实启动器、HTTP/代理、模拟流程和重启，不使用默认库或原端口。它们不等同浏览器自动化。目前没有 `test:e2e` 脚本；Linux/macOS 矩阵与失败门禁已实际观察通过；没有配置分支保护强制合并限制。M0 不需要真实模型密钥；当前没有项目导入、真实 Agent/模型执行或正式 Owner 交付报告。
 
 ## 本地 SQLite 初始化
 

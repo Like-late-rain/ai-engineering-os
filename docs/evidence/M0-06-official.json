@@ -64,7 +64,9 @@
     "observedWorkflowRunCount": 0,
     "mutationsPerformed": false
   },
-  "notClaimed": [
+  "remoteSnapshotNote": "Before first publication; final remote state and runner pin are recorded in M0-06-remote.json",
+  "runnerImagesSource": "https://github.com/actions/runner-images#available-images",
+  "beforePublicationNotClaimed": [
     "Remote Actions success",
     "Merge blocking by branch protection",
     "Full fresh operating system",

@@ -1,8 +1,8 @@
 # Local installation / 本地安装与故障定位
 
-M0-06 reproduction guide; local Node 22.16.0/24.23.0 checks passed on macOS arm64. Remote Linux/macOS CI acceptance is pending. The repository contains a **simulated** workflow. Real model, Shell, project import and formal Owner reports are not implemented.
+M0-06 reproduction guide; local Node 22.16.0/24.23.0 checks passed on macOS arm64. Remote Ubuntu26.04.1/macOS15.8.2 × Node22.16.0/24.22.3 checks also passed with647 tests; see M0-06 evidence. The repository contains a **simulated** workflow. Real model, Shell, project import and formal Owner reports are not implemented.
 
-M0-06 本地 macOS arm64 / Node 22.16.0、24.23.0 已复验，远端 Linux/macOS CI 尚待验收。当前仅有**模拟**研发闭环，不包含真实模型、Shell、项目导入或正式 Owner 报告。
+M0-06 本地 macOS arm64 / Node 22.16.0、24.23.0 已复验，远端 Ubuntu26.04.1/macOS15.8.2 × Node22.16.0/24.22.3 的647项测试等检查也已通过。当前仅有**模拟**研发闭环，不包含真实模型、Shell、项目导入或正式 Owner 报告。
 
 ## Prerequisites / 环境
 
@@ -77,4 +77,4 @@ Each invocation selects two free loopback ports and a new data/m0-06-UUID/smoke.
 
 ## Verification status / 验证状态
 
-See the M0-06 task/evidence for actual commands and exit codes. A new directory with an empty store on this host is distinct from a new operating system. A workflow file alone is distinct from observed Linux/macOS jobs and a rejected failing PR. Until all required evidence is observed, M0 remains unaccepted and M1 must not start.
+See the M0-06 task/evidence for actual commands and exit codes. A new directory with an empty store on this host is distinct from a new operating system. A workflow file alone is distinct from observed Linux/macOS jobs and a rejected failing PR. The required M0 evidence has now been observed and recorded; M1 has not started. Later changes still need their own actual verification.
