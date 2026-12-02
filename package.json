@@ -11,13 +11,15 @@
   "scripts": {
     "dev": "node scripts/serve.mjs dev",
     "start": "node scripts/serve.mjs preview",
+    "verify:local": "node scripts/verify-local.mjs",
     "env:check": "pnpm --filter @ai-engineering-os/tooling build && node packages/tooling/dist/doctor.js",
-    "lint": "eslint . && prettier --check .",
+    "lint": "pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && eslint . && prettier --check .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && tsc --noEmit && pnpm -r typecheck",
     "test": "pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && vitest run",
     "db:migrate": "pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && node packages/db/dist/cli.js",
-    "build": "pnpm -r build"
+    "build": "pnpm -r build",
+    "test:coverage": "pnpm --filter @ai-engineering-os/domain build && pnpm --filter @ai-engineering-os/shared build && pnpm --filter @ai-engineering-os/db build && pnpm --filter @ai-engineering-os/orchestration build && pnpm --filter @ai-engineering-os/agent-runtimes build && vitest run --coverage"
   },
   "devDependencies": {
     "@ai-engineering-os/db": "workspace:*",
@@ -32,6 +34,7 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.46.4",
     "vitest": "4.0.18",
+    "@vitest/coverage-v8": "4.0.18",
     "@ai-engineering-os/domain": "workspace:*",
     "@ai-engineering-os/orchestration": "workspace:*",
     "@ai-engineering-os/agent-runtimes": "workspace:*"

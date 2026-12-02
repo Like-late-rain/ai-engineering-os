@@ -16,6 +16,36 @@ import { closeFixtures, fixtureScope } from './helpers.js';
 afterEach(closeFixtures);
 
 describe('managed database path scope', () => {
+  it.each(['missing', 'file'] as const)(
+    'rejects a repository root that is a %s instead of an authorized directory',
+    (kind) => {
+      const parent = fixtureScope().repositoryRoot;
+      const repositoryRoot = join(parent, 'invalid-root');
+      if (kind === 'file') writeFileSync(repositoryRoot, 'must not change');
+      const scope = { repositoryRoot };
+      expect(() => migrateManagedDatabase(scope)).toThrow('DATABASE_URL');
+      expect(readDatabaseHealth(scope)).toMatchObject({
+        status: 'unavailable',
+        code: 'DB_PATH_INVALID',
+      });
+      if (kind === 'file') expect(readFileSync(repositoryRoot, 'utf8')).toBe('must not change');
+      else expect(existsSync(repositoryRoot)).toBe(false);
+    },
+  );
+
+  it.each(['file-as-parent', 'directory-as-database'] as const)(
+    'rejects conflicting path types (%s) without overwriting them',
+    (kind) => {
+      const scope = fixtureScope();
+      const path = join(scope.repositoryRoot, 'data');
+      if (kind === 'file-as-parent') writeFileSync(path, 'must not change');
+      else mkdirSync(join(path, 'ai-engineering-os.db'), { recursive: true });
+      expect(() => migrateManagedDatabase(scope)).toThrow('DATABASE_URL');
+      if (kind === 'file-as-parent') expect(readFileSync(path, 'utf8')).toBe('must not change');
+      else expect(statSync(join(path, 'ai-engineering-os.db')).isDirectory()).toBe(true);
+    },
+  );
+
   it('does not create directories or files for a missing read-only health check', () => {
     const scope = fixtureScope();
     expect(readDatabaseHealth(scope)).toEqual({ status: 'not_initialized', schemaVersion: 0 });

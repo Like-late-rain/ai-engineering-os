@@ -2,11 +2,13 @@
 
 [English](README.md)
 
-本地优先、模型无关的 AI 研发交付平台。**M0-05**：确定性 Mock Runtime 已贯通“需求 → 模拟开发 → 检查 → Lead 评审 → 模拟报告”，科技风工作台展示真实入库的状态和事件，并保留连接拓扑。M0 整体未完成，M0-06 尚未开始。见[模拟闭环验收](docs/evidence/M0-05.md)与[状态机验收](docs/evidence/M0-04.md)。
+本地优先、模型无关的 AI 研发交付平台。**M0-06 本地复验**：macOS 下 Node 22.16.0 与独立 Node 24.23.0 的严格检查、640 项测试、覆盖率门槛、新目录空缓存安装和 dev/preview 重启验收已通过。Linux/macOS CI 矩阵已配置，远端运行及故意失败 PR 尚未验证，**M0 整体仍未完成**。现有科技风工作台仅运行明确标识的模拟流程；见 [M0-06 证据](docs/evidence/M0-06.md)与[模拟闭环验收](docs/evidence/M0-05.md)。
 
 ## 开发环境与实际命令
 
-目标 Node 24.x；当前也接受稳定版 Node 22.16+（限 22.x），env:check 会给出兼容提示。Node 24 与全新操作系统安装需分别验证。固定 pnpm 10.26.2，并需要 Git；不自动修改系统工具链。
+见[双语安装与故障定位指南](docs/INSTALL.md)。M0-06 的覆盖率与隔离启动本地检查已通过；远端 CI 验收仍待授权后观察。
+
+目标 Node 24.x；当前也接受稳定版 Node 22.16+（限 22.x），env:check 会给出兼容提示。已在当前 macOS arm64 主机验证独立 Node 24.23.0 和新目录空缓存安装；全新操作系统及其他平台仍需实际 CI 证据。固定 pnpm 10.26.2，并需要 Git；不自动修改系统工具链。
 
 仓库规则要求依赖安装和联网先获 Owner 批准。先审阅 package.json，批准后执行：
 
@@ -26,6 +28,7 @@ pnpm dev
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm test:coverage
 pnpm build
 pnpm start
 ```
@@ -37,7 +40,7 @@ pnpm start
 | 命令              | 当前实际作用                                                         |
 | ----------------- | -------------------------------------------------------------------- |
 | pnpm env:check    | 构建并运行本地环境检查，版本不兼容时退出 1                           |
-| pnpm lint         | ESLint 检查源码/配置，然后检查 Prettier 格式                         |
+| pnpm lint         | 先构建内部公共类型，再执行 ESLint/Prettier                           |
 | pnpm format:check | 只检查格式，保留用户原始方案文件                                     |
 | pnpm typecheck    | 检查源码、测试、Vite/Vitest 配置与启动器                             |
 | pnpm test         | 离线单元、组件与真实 HTTP 测试；无测试时失败                         |
@@ -46,7 +49,7 @@ pnpm start
 | pnpm start        | build 后启动本地预览，不用于部署                                     |
 | pnpm db:migrate   | 经当次批准后，显式迁移仓库 data/ 内的 SQLite                         |
 
-使用 `env:check` 避开 pnpm 自带的 `doctor` 命令。目前没有 `test:e2e` 脚本；M0-05 已完成确定性 Mock 演示，CI 留待 M0-06。M0 不需要真实模型密钥；当前没有项目导入、真实 Agent/模型执行或正式 Owner 交付报告。
+使用 `env:check` 避开 pnpm 自带的 `doctor` 命令。`pnpm test:coverage` 使用 V8 生成 coverage/ 报告并执行门槛；build 后、获批新临时库迁移时，`pnpm verify:local dev` 和 `pnpm verify:local preview` 验证真实启动器、HTTP/代理、模拟流程和重启，不使用默认库或原端口。它们不等同浏览器自动化。目前没有 `test:e2e` 脚本；CI 配置已编写，远端运行仍未验证。M0 不需要真实模型密钥；当前没有项目导入、真实 Agent/模型执行或正式 Owner 交付报告。
 
 ## 本地 SQLite 初始化
 
@@ -60,7 +63,7 @@ pnpm db:migrate
 
 `GET /health/database` 就绪返回 200、`status: ready`、`schemaVersion`、`sqliteVersion`；未就绪返回 503 与 `not_initialized`、`migration_required` 或经脱敏的 `unavailable` 错误码。Web 代理 `/api/health/database` 也可访问。读取不初始化缺失的数据库或自动迁移，SQLite 可能维护 WAL/SHM 辅助文件；原 `/health` 保持 API 连接协议。没有 HTTP 任意 SQL 或迁移入口，当前页面尚未展示数据库就绪状态。
 
-数据库使用内置 `node:sqlite`，实测 Node 22.16.0 / SQLite 3.49.1 / @types/node 22.18.6。**该 Node 版本的 API 仍为实验状态**，保留实际警告；Node 24 未实测，详见 [ADR-009](docs/decisions/ADR-009-node-sqlite.md)。schema 4 具备六张基础业务表、新增 mock_runs、事件不可改写触发器，以及 Run 控制字段与请求唯一索引。M0-05 已校验实际内联报告字节；通用工件路径和摘要约束不代表已校验磁盘文件内容。
+数据库使用内置 `node:sqlite`，实测 Node 22.16.0 / SQLite 3.49.1 / @types/node 22.18.6。**Node 22.16.0 的 API 仍为实验状态**，保留实际警告；Node 24.23.0 / SQLite 3.54.1 也已本地复验，其 SQLite API 为候选发布状态，不作稳定生产保证，详见 [ADR-009](docs/decisions/ADR-009-node-sqlite.md)。schema 4 具备六张基础业务表、新增 mock_runs、事件不可改写触发器，以及 Run 控制字段与请求唯一索引。M0-05 已校验实际内联报告字节；通用工件路径和摘要约束不代表已校验磁盘文件内容。
 
 ## 状态与审计基础
 

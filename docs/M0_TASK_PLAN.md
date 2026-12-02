@@ -4,7 +4,7 @@
 
 ## 当前范围与事实
 
-- 最新任务：**M0-05**，已本地验收，636 项测试通过。M0-04 已以 0397477 提交，M0-01～03 基线为 b6778bc。本次完成独立 Mock Runtime、固定一个 Task 的服务器流程、SQLite 内联模拟报告、SSE 与科技风可视化工作台；详情见 docs/tasks/M0-05.md 和 docs/evidence/M0-05.md。M0-06 未开始，M0 整体未完成。
+- 最新任务：**M0-06**，本地实现及 Node 22.16.0/独立 Node 24.23.0 复验通过：640 项测试、覆盖率、空缓存安装、dev/preview 真实重启验收。远端 Linux/macOS 矩阵和错误 PR 尚未获发表授权，结果为 PARTIAL；M0 整体未验收，不开始 M1。M0-05 已提交 b4b93b6，M0-04 为 0397477，M0-01～03 基线为 b6778bc。详见 docs/tasks/M0-06.md、docs/evidence/M0-06.md。
 - 首次 M0-01 开始时：分支 `main`，HEAD `0c7d7a1`；只有 `.gitignore` 已跟踪。`AGENTS.md`、使用说明及 `docs/plan/` 是用户已有的未跟踪资料，保留原文，不代为提交。
 - 工作分支：`codex/m0-01-foundation`。Owner 于 2026-12-01 要求每次任务完成后提交代码：先核对变更与验收结果，再创建本地 Git commit 并报告 SHA；不自动合并或推送。先补交已验收的 M0-01～03 基线，再按任务分别提交。
 - 实测环境：macOS / Darwin arm64；Node `22.16.0`；npm `10.9.2`；pnpm `10.26.2`；Corepack `0.32.0`；Git `2.50.1 (Apple Git-155)`。
@@ -31,7 +31,7 @@ packages/verification    真实命令验收（M1，不提前创建）
 packages/tracing         后续专用审计/脱敏模块，M0 审计随 DB 实现
 packages/memory          M1/M2 按阶段启用
 packages/evaluation      M1/M2 按阶段启用
-docs/decisions           ADR-001～011
+docs/decisions           ADR-001～012
 docs/evidence            实际检查记录
 ```
 
@@ -152,16 +152,17 @@ M0-04 将行版本 CAS 更新与事件 seq 分配放在同一写事务；同一�
 - **回滚**：禁用 Mock 启动入口，保留既有事件/工件，回退本任务代码。
 - **状态**：lint/typecheck/test/build 退出 0，636 项测试/23 个文件通过。默认库迁移 4 后重跑无新增；浏览器成功 22 条事件、验证失败 19 条、停止 6 条，全部保留。模拟报告真实内联存储并校验导出字节摘要；375/690/1600 CSS 像素无横向溢出。独立包契约、SQLite/HTTP 重启、并发驱动、越权拒绝与 SSE 补拉均已验证，见 docs/evidence/M0-05.md。Node 24、全新环境和远端 CI 仍未验证。
 
-## M0-06 — CI、覆盖与干净安装文档（未开始）
+## M0-06 — CI、覆盖与干净安装文档（进行中，未验收）
 
 - **Goal / DoD**：Linux/macOS matrix 同样执行冻结安装、lint/typecheck/test/build；关键负向用例纳入 CI；新环境可按双语说明启动。必须实际观察远端 CI 后才声称 CI 通过。
 - **文件**：.github/workflows/ci.yml、README 双语、测试覆盖配置、安装/故障说明和 M0 验收记录。
 - **验收命令**：完整四项检查、经批准的干净环境冻结安装、`pnpm dev`、Mock 创建/持久/恢复完整复验；CI 失败样例在隔离分支验证，不向主分支提交故意错误。
 - **风险**：远端 CI 未授权、平台可选依赖、浏览器下载；本地通过与 CI 通过分别记录；覆盖率不替代安全用例。
 - **回滚**：回退 CI/文档；不降低本地质量门禁。
+- **当前进展（2026-12-02）**：固定 SHA 的四格 CI、覆盖率、真实 launcher 验收和安装指南已实现。官方核验、安装与新临时库批次已获批准，本地 Node 22/24 全部正向检查退出 0，640 项测试通过，故意失败/不足覆盖均预期退出 1。新目录下载 341 包、复用 0。没有发表远端变更；远端仍运行数 0、main 未保护。先提交本地代码，再申请具体 PR/CI 验收授权，M0 状态仍为 PARTIAL。
 
 ## 当前脚本与最终验收门槛
 
-当前 package.json 提供已实现命令：`dev`、`start`、`env:check`、`lint`、`format:check`、`typecheck`、`test`、`build`、`db:migrate`。dev 构建 domain/shared/db/orchestration/agent-runtimes/server 并启动 API 与 Vite，start 在 build 后启动本地预览；服务端或包源码更改需要重启，前端由 Vite 更新。db:migrate 只在当次获批后显式执行，服务启动不自动迁移。`test:e2e` 尚未实现，不创建 echo 成功的占位命令。
+当前 package.json 提供已实现命令：`dev`、`start`、`env:check`、`lint`、`format:check`、`typecheck`、`test`、`test:coverage`、`build`、`db:migrate`、`verify:local`。dev 构建 domain/shared/db/orchestration/agent-runtimes/server 并启动 API 与 Vite，start 在 build 后启动本地预览；服务端或包源码更改需要重启，前端由 Vite 更新。db:migrate 只在当次获批后显式执行，服务启动不自动迁移；verify:local 只在明确获批后使用新建 UUID 测试库执行现有迁移和真实进程验收，不使用默认库。`test:e2e` 尚未实现，不创建 echo 成功的占位命令。
 
 只有干净环境安装/启动、前后端/SQLite 联通、Mock 流程 UI 可见、事件重启可查、非法转换拒绝、四项检查全部通过，才能标记 **M0 完成**。任一任务 PARTIAL 不推进下一任务。M0 未验收前不开始 M1；M1 未验收前不开始 M2。

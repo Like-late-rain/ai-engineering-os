@@ -2,11 +2,13 @@
 
 [简体中文](README.zh-CN.md)
 
-Local-first, model-independent software delivery orchestration. **M0-05:** a deterministic Mock Runtime now drives a visual requirement → simulated development → checks → Lead review → simulated report flow. Events and reports are persisted in SQLite; the dark technology-style workspace also retains its connection topology. M0 is not complete; M0-06 has not started. See [Mock workflow evidence](docs/evidence/M0-05.md) and [state-machine evidence](docs/evidence/M0-04.md).
+Local-first, model-independent software delivery orchestration. **M0-06 local verification:** strict checks, 640 tests, coverage thresholds, clean-directory installation and real dev/preview restart acceptance pass on macOS with Node 22.16.0 and an isolated Node 24.23.0. A pinned Linux/macOS CI matrix is prepared; remote jobs and a failing PR have not yet been observed. **M0 remains incomplete.** The visual Mock workflow is simulated; no real model or Shell execution is connected. See [M0-06 evidence](docs/evidence/M0-06.md) and [Mock workflow evidence](docs/evidence/M0-05.md).
 
 ## Development environment
 
-Target Node 24.x; M0-01 also accepts stable Node 22.16+ in the 22.x line and reports a compatibility warning. Node 24 and clean-machine installation must be verified separately. Use pinned pnpm 10.26.2 and Git. Do not change system tooling automatically.
+See the [bilingual installation and troubleshooting guide](docs/INSTALL.md) for reviewed installation, coverage and isolated acceptance commands. M0-06 has passed local checks; remote acceptance remains pending.
+
+Target Node 24.x; M0-01 also accepts stable Node 22.16+ in the 22.x line and reports a compatibility warning. Node 24.23.0 has now been tested on this macOS arm64 host, including a new directory with an empty dependency store. Fresh operating systems and other platforms still need observed CI evidence. Use pinned pnpm 10.26.2 and Git. Do not change system tooling automatically.
 
 Dependency installation and network access require Owner approval under the repository rules. Review package.json first. After approval, use the pinned package manager:
 
@@ -26,6 +28,7 @@ The frontend updates through Vite. Restart `pnpm dev` after server or package so
 pnpm lint
 pnpm typecheck
 pnpm test
+pnpm test:coverage
 pnpm build
 pnpm start
 ```
@@ -34,7 +37,7 @@ pnpm start
 
 After the lockfile exists, subsequent installs use `pnpm install --frozen-lockfile --ignore-scripts`. If pnpm 10.26.2 is unavailable, provision it with Owner approval; do not silently download or globally install a package manager. `.npmrc` disables dependency lifecycle scripts and keeps the store inside this ignored workspace directory. Audit requests are disabled during installation to avoid an additional network action; no vulnerability audit is implied.
 
-`env:check` builds and runs the environment checker (avoiding pnpm's built-in `doctor` command). `lint` checks TS/TSX, scripts and formatting. `typecheck` checks source, tests, Vite/Vitest configuration and the startup script. `test` runs unit, component and real HTTP tests and fails if none exist. `build` compiles shared packages, the NestJS server and the React application.
+`env:check` builds and runs the environment checker (avoiding pnpm's built-in `doctor` command). `lint` first builds public workspace declarations so clean installs can resolve types, then checks TS/TSX, scripts and formatting. `typecheck` checks source, tests, Vite/Vitest configuration and the startup script. `test` runs unit, component and real HTTP tests and fails if none exist. `build` compiles shared packages, the NestJS server and the React application. `test:coverage` adds V8 thresholds and reports under coverage/. After build and approval for new temporary test databases, `pnpm verify:local dev` and `pnpm verify:local preview` verify the real launchers using fresh UUID databases and free loopback ports; see the installation guide. These are HTTP/process checks, not browser automation.
 
 ## Local SQLite initialization
 
@@ -48,7 +51,7 @@ The default is `DATABASE_URL=file:./data/ai-engineering-os.db`; only relative SQ
 
 `GET /health/database` returns 200 with `status: ready`, `schemaVersion` and `sqliteVersion`, or 503 with `not_initialized`, `migration_required` or a sanitized `unavailable` code. It is also available through `/api/health/database` on the Web server. Reads do not initialize a missing database or run migrations; SQLite may maintain WAL/SHM sidecars. `/health` retains its existing API-connectivity protocol. There is no HTTP SQL or migration endpoint. The page does not yet display database readiness.
 
-The DB package uses built-in `node:sqlite`, tested on Node 22.16.0 / SQLite 3.49.1 with @types/node 22.18.6. **The API is experimental on this Node version** and emits its warning; Node 24 is not yet verified. See [ADR-009](docs/decisions/ADR-009-node-sqlite.md). Schema version 4 includes the six foundation business tables and `mock_runs`, append-only guards, and Run controls/request indexes. M0-05 verifies actual inline report bytes; general artifact path/digest constraints do not verify disk files.
+The DB package uses built-in `node:sqlite`, tested on Node 22.16.0 / SQLite 3.49.1 with @types/node 22.18.6. **The API is experimental on Node 22.16.0** and emits its warning. Node 24.23.0 / SQLite 3.54.1 also passed locally; its SQLite API is a release candidate, not a stable-production guarantee. See [ADR-009](docs/decisions/ADR-009-node-sqlite.md). Schema version 4 includes the six foundation business tables and `mock_runs`, append-only guards, and Run controls/request indexes. M0-05 verifies actual inline report bytes; general artifact path/digest constraints do not verify disk files.
 
 ## State and audit foundation
 
@@ -56,7 +59,7 @@ The DB package uses built-in `node:sqlite`, tested on Node 22.16.0 / SQLite 3.49
 
 API routes are `GET /runs/:id`, `/runs/:id/tasks`, `/runs/:id/events`, and `POST /runs/:id/actions`; Web proxy routes add `/api`. A POST accepts only `action`, `expectedVersion`, `requestId` and optional `reason`. Use the same-origin Web proxy; both layers require the exact local Origin, JSON and the narrow action path. Cross-origin preflight remains read-only. HTTP always uses the server's `local-owner`; it cannot claim Lead/System/Worker roles or submit passing verification flags. Owner actions include plan, pause, block, resume and request_cancel when their preconditions pass. Trusted stop/recovery/verification gates default to rejection until implemented; tests inject explicitly simulated facts.
 
-These general workflow routes query existing Runs. New Runs can be created only through the separate simulated flow below; project import and general Task writes are not exposed. This is a single-user local trust model, not login authentication against other local processes. Approval binding/expiry and retry limits are enforced, but approval creation/decision UI, automatic scheduling/recovery, full execution budgets and the real verification engine remain future work. M0-05 supplies only simulated Runtime execution and SSE. Real Agent execution, model integration, actual command verification and formal Owner reports remain unimplemented. No model keys are needed for M0. `pnpm test:e2e` is not implemented; CI remains M0-06 work.
+These general workflow routes query existing Runs. New Runs can be created only through the separate simulated flow below; project import and general Task writes are not exposed. This is a single-user local trust model, not login authentication against other local processes. Approval binding/expiry and retry limits are enforced, but approval creation/decision UI, automatic scheduling/recovery, full execution budgets and the real verification engine remain future work. M0-05 supplies only simulated Runtime execution and SSE. Real Agent execution, model integration, actual command verification and formal Owner reports remain unimplemented. No model keys are needed for M0. `pnpm test:e2e` is not implemented. CI configuration exists, but remote Linux/macOS jobs and failing-PR acceptance remain unverified.
 
 ## Simulated workflow (M0-05)
 

@@ -21,3 +21,7 @@ node:sqlite 在实际 Node 22.16 仍明确输出 ExperimentalWarning，不能当
 已核验 [Node 22.16 SQLite API](https://nodejs.org/download/release/v22.16.0/docs/api/sqlite.html)、SQLite 官方 [事务](https://www.sqlite.org/lang_transaction.html)、[触发器](https://www.sqlite.org/lang_createtrigger.html)、[外键](https://www.sqlite.org/foreignkeys.html)，及安装的 @types/node 22.18.6；不使用较新版本才加入的 API。209 项测试及 lint/typecheck/build 退出 0，默认库重复执行无新增迁移且主文件摘要一致，真实 API 就绪。详见 `docs/evidence/M0-03.md`。
 
 边界：就绪检查核对迁移历史摘要、必需对象和外键一致性，不等于对整个物理 schema 的防篡改证明；本机文件所有者仍可绕过应用。路径检查存在文件系统并发替换的限制，不构成 OS 沙箱。只读连接不执行写 SQL或自动建库，SQLite 仍可能维护 WAL/SHM 辅助文件。
+
+## M0-06 补充（2026-12-02）
+
+在同一 macOS arm64 主机的新目录/空依赖缓存上，独立 Node 24.23.0 / SQLite 3.54.1 的 640 项测试、覆盖率、构建及真实启动/重启验收通过；系统 Node 仍为 22.16.0，没有更改其安装。Node24 发行包已核对官方 SHA256；源码与固定 @types/node 22.18.6 的已有 API 子集保持兼容。目标版本[官方 SQLite 文档](https://github.com/nodejs/node/blob/v24.23.0/doc/api/sqlite.md)将其列为 Stability 1.2（release candidate），不宣称稳定生产 API。远端 Linux/macOS 尚未运行，具体证据见 [M0-06](../evidence/M0-06.md)。
